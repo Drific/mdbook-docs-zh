@@ -12,6 +12,8 @@ LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\n]+)(\))")
 CODE_FENCE_RE = re.compile(r"```.*?```", re.S)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_EXTS = {".md"}
+SYMLINK_MODE = "120000"
+MAX_SYMLINK_DEPTH = 5
 
 
 def run(cmd, cwd=None, check=True):
@@ -116,9 +118,34 @@ def call_model(chunk, translator, model, endpoint):
         return data.get("response", "")
     raise ValueError(f"未知翻译器: {translator}")
 
+
 def git_show(ref, path):
-    r = run(["git", "show", f"{ref}:{path}"])
+    return run(["git", "show", f"{ref}:{path}"]).stdout
+
+
+def git_show_bytes(ref, path):
+    r = subprocess.run(["git", "show", f"{ref}:{path}"], check=True, capture_output=True)
     return r.stdout
+
+
+def file_mode(ref, path):
+    out = run(["git", "ls-tree", ref, "--", path]).stdout.strip()
+    if not out:
+        return None
+    return out.split()[0]
+
+
+def resolve_symlink_content(ref, path):
+    """沿着符号链接展开，返回最终文件的字节内容。"""
+    current = path
+    for _ in range(MAX_SYMLINK_DEPTH):
+        mode = file_mode(ref, current)
+        if mode != SYMLINK_MODE:
+            return git_show_bytes(ref, current)
+        target = git_show(ref, current).strip()
+        base = os.path.dirname(current)
+        current = os.path.normpath(os.path.join(base, target))
+    raise RuntimeError(f"符号链接层数超过 {MAX_SYMLINK_DEPTH}: {path}")
 
 
 def target_path(guide_path):
@@ -148,12 +175,16 @@ def main():
     if first_run:
         prev = None
         print("首次运行：全量同步 guide/")
-        listing = run(["git", "ls-tree", "-r", "--name-only", "upstream/main", "--", "guide/"]).stdout.splitlines()
+        listing = run(
+            ["git", "ls-tree", "-r", "--name-only", "upstream/main", "--", "guide/"]
+        ).stdout.splitlines()
         changes = [("A", p, None) for p in listing if p]
     else:
         prev = open(prev_path).read().strip()
         run(["git", "fetch", "upstream", prev])
-        raw = run(["git", "diff", "--name-status", prev, "upstream/main", "--", "guide/"]).stdout
+        raw = run(
+            ["git", "diff", "--name-status", prev, "upstream/main", "--", "guide/"]
+        ).stdout
         changes = []
         for line in raw.splitlines():
             parts = line.split("\t")
@@ -172,20 +203,33 @@ def main():
         print("guide/ 无变更")
     else:
         for status, guide_path, _ in changes:
-            rel = target_path(guide_path)
+            rel = target_path(guide_path).strip()
             dest = os.path.join(repo_root, rel)
+
             if status == "D":
-                if os.path.exists(dest):
+                if os.path.exists(dest) or os.path.islink(dest):
                     os.remove(dest)
                     print(f"删除 {rel}")
                 continue
-            os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
-            content = git_show("upstream/main", guide_path)
+
+            parent = os.path.dirname(dest)
+            os.makedirs(parent, exist_ok=True)
+
+            mode = file_mode("upstream/main", guide_path)
+            raw = resolve_symlink_content("upstream/main", guide_path)
+            suffix = " [symlink]"
+            if mode != SYMLINK_MODE:
+                suffix = ""
+
             if os.path.splitext(dest)[1] in MD_EXTS:
+                content = raw.decode("utf-8")
                 content = translate_text(content, args.translator, args.model, args.endpoint)
-            with open(dest, "w", encoding="utf-8") as f:
-                f.write(content)
-            print(f"{status} {rel}")
+                with open(dest, "w", encoding="utf-8") as f:
+                    f.write(content)
+            else:
+                with open(dest, "wb") as f:
+                    f.write(raw)
+            print(f"{status} {rel}{suffix}")
 
     latest = run(["git", "rev-parse", "upstream/main"]).stdout.strip()
     with open(prev_path, "w", encoding="utf-8") as f:
