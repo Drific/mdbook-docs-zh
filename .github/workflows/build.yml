@@ -22,13 +22,30 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Setup mdBook
-        uses: peaceiris/actions-mdbook@v2
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry and mdbook binary
+        uses: actions/cache@v4
         with:
-          mdbook-version: "latest"
+          path: |
+            ~/.cargo/bin/mdbook
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-mdbook-0.5.4
+
+      - name: Install mdBook 0.5.4 from source
+        run: |
+          if ! command -v mdbook >/dev/null || [[ "$(mdbook --version)" != *"0.5.4"* ]]; then
+            cargo install mdbook --version 0.5.4 --locked
+          fi
+          mdbook --version
 
       - name: Sync and translate
         run: python scripts/sync_translate.py --translator mock
+
+      - name: Install guide-helper preprocessor
+        run: cargo install --path guide-helper
 
       - name: Build
         run: mdbook build
