@@ -64,7 +64,7 @@ PROMPT = """You are a professional technical translator.
 Translate the following Markdown content from English to Simplified Chinese.
 
 Rules:
-- Keep every placeholder like [[P_0]] exactly unchanged, including brackets and numbers.
+- Placeholders are tokens wrapped in double square brackets, containing "P_", a digit, and nothing else. Keep every such placeholder exactly unchanged.
 - Keep Markdown structure: heading levels, list markers, tables, blockquotes.
 - Do not add explanations, notes, or extra whitespace.
 - Output only the translated Markdown.
@@ -78,7 +78,7 @@ def translate_text(text, translator, model, endpoint):
     chunks = split_chunks(text, 5000)
     out_chunks = []
     for chunk in chunks:
-        translated = call_model(PROMPT + "\n\n" + chunk, translator, model, endpoint)
+        translated = call_model(chunk, translator, model, endpoint)
         out_chunks.append(translated.strip())
     result = "\n\n".join(out_chunks)
     return restore(result, store)
@@ -100,9 +100,10 @@ def split_chunks(text, max_len):
     return chunks
 
 
-def call_model(prompt, translator, model, endpoint):
+def call_model(chunk, translator, model, endpoint):
     if translator == "mock":
-        return prompt.split("\n\n", 1)[1]
+        return chunk
+    prompt = PROMPT + "\n\n" + chunk
     if translator == "ollama":
         payload = {"model": model, "prompt": prompt, "stream": False}
         req = urllib.request.Request(
@@ -114,7 +115,6 @@ def call_model(prompt, translator, model, endpoint):
             data = json.loads(resp.read().decode())
         return data.get("response", "")
     raise ValueError(f"未知翻译器: {translator}")
-
 
 def git_show(ref, path):
     r = run(["git", "show", f"{ref}:{path}"])
