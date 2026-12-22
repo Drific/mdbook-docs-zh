@@ -58,11 +58,10 @@ jobs:
       - name: Install ollama
         run: curl -fsSL https://ollama.com/install.sh | sh
 
-      - name: Start ollama and pull model
+      - name: Pull model
         run: |
-          ollama serve &
           sleep 5
-          ollama pull hunyuan-mt:7b-q4_K_M || ollama pull hunyuan-mt
+          ollama pull hf.co/notcaleb/Hunyuan-MT-7B-Q4_K_M-GGUF:Q4_K_M
           ollama list
 
       - name: Translate
