@@ -25,7 +25,7 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache cargo registry and mdbook binary
+      - name: Cache cargo
         uses: actions/cache@v4
         with:
           path: |
@@ -44,17 +44,26 @@ jobs:
       - name: Sync and translate
         run: python scripts/sync_translate.py --translator mock
 
-      - name: Install guide-helper preprocessor
+      - name: Prepare build environment
+        run: |
+          mkdir -p /tmp/mdbook-build
+          git archive upstream/main | tar -x -C /tmp/mdbook-build
+          rm -rf /tmp/mdbook-build/guide
+          cp -r guide /tmp/mdbook-build/guide
+
+      - name: Install guide-helper
+        working-directory: /tmp/mdbook-build
         run: cargo install --path guide-helper
 
       - name: Build
-        run: mdbook build
+        working-directory: /tmp/mdbook-build
+        run: mdbook build guide/
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add guide .latest_build_source_commit
           if git diff --cached --quiet; then
             echo "无变更"
           else

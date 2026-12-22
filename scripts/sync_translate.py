@@ -150,8 +150,7 @@ def resolve_symlink_content(ref, path):
 
 def target_path(guide_path):
     assert guide_path.startswith("guide/")
-    rel = guide_path[len("guide/"):]
-    return rel
+    return guide_path  # 保留 guide/ 前缀
 
 
 def main():
