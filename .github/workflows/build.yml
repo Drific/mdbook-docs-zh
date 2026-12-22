@@ -60,6 +60,7 @@ jobs:
 
       - name: Pull model
         run: |
+          ollama serve &
           sleep 5
           ollama pull hf.co/notcaleb/Hunyuan-MT-7B-Q4_K_M-GGUF:Q4_K_M
           ollama list
