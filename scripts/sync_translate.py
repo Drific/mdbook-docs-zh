@@ -13,7 +13,6 @@ CODE_FENCE_RE = re.compile(r"```.*?```", re.S)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
-MAX_SYMLINK_DEPTH = 5
 
 
 def run(cmd, cwd=None, check=True):
@@ -135,44 +134,104 @@ def file_mode(ref, path):
     return out.split()[0]
 
 
-def resolve_symlink_content(ref, path):
-    """沿着符号链接展开，返回最终文件的字节内容。"""
-    current = path
-    for _ in range(MAX_SYMLINK_DEPTH):
-        mode = file_mode(ref, current)
-        if mode != SYMLINK_MODE:
-            return git_show_bytes(ref, current)
-        target = git_show(ref, current).strip()
-        base = os.path.dirname(current)
-        current = os.path.normpath(os.path.join(base, target))
-    raise RuntimeError(f"符号链接层数超过 {MAX_SYMLINK_DEPTH}: {path}")
-
-
 def target_path(guide_path):
     assert guide_path.startswith("guide/")
-    return guide_path  # 保留 guide/ 前缀
+    return guide_path
+
+
+def do_sync(repo_root, changes, changed_files_path):
+    changed_md = []
+
+    for status, guide_path, _ in changes:
+        rel = target_path(guide_path).strip()
+        dest = os.path.join(repo_root, rel)
+
+        if status == "D":
+            if os.path.lexists(dest):
+                os.remove(dest)
+                print(f"删除 {rel}")
+            continue
+
+        parent = os.path.dirname(dest)
+        os.makedirs(parent, exist_ok=True)
+        if os.path.lexists(dest):
+            os.remove(dest)
+
+        mode = file_mode("upstream/main", guide_path)
+
+        if mode == SYMLINK_MODE:
+            link_target = git_show("upstream/main", guide_path).strip()
+            os.symlink(link_target, dest)
+            print(f"{status} {rel} [symlink -> {link_target}]")
+            continue
+
+        raw = git_show_bytes("upstream/main", guide_path)
+
+        if os.path.splitext(dest)[1] in MD_EXTS:
+            with open(dest, "w", encoding="utf-8") as f:
+                f.write(raw.decode("utf-8"))
+            changed_md.append(rel)
+            print(f"{status} {rel} [md]")
+        else:
+            with open(dest, "wb") as f:
+                f.write(raw)
+            print(f"{status} {rel}")
+
+    with open(changed_files_path, "w", encoding="utf-8") as f:
+        for rel in changed_md:
+            f.write(rel + "\n")
+    print(f"记录变更 md: {len(changed_md)} 个 -> {changed_files_path}")
+
+
+def do_translate(args):
+    changed_file = args.changed_files
+    if not os.path.exists(changed_file):
+        print(f"没有 {changed_file}，跳过翻译")
+        return
+
+    with open(changed_file, encoding="utf-8") as f:
+        md_files = [line.strip() for line in f if line.strip()]
+
+    if not md_files:
+        print("无待翻译文件")
+        return
+
+    for rel in md_files:
+        if not os.path.exists(rel):
+            print(f"跳过（不存在）: {rel}")
+            continue
+        with open(rel, encoding="utf-8") as f:
+            content = f.read()
+        translated = translate_text(content, args.translator, args.model, args.endpoint)
+        with open(rel, "w", encoding="utf-8") as f:
+            f.write(translated)
+        print(f"翻译: {rel}")
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", default="sync", choices=["sync", "translate"])
     ap.add_argument("--upstream-url", default="https://github.com/rust-lang/mdBook.git")
     ap.add_argument("--translator", default="mock", choices=["mock", "ollama"])
     ap.add_argument("--model", default="hunyuan-mt")
     ap.add_argument("--endpoint", default="http://127.0.0.1:11434/api/generate")
     ap.add_argument("--commit-file", default=".latest_build_source_commit")
+    ap.add_argument("--changed-files", default=".changed_md_files")
     args = ap.parse_args()
+
+    if args.mode == "translate":
+        do_translate(args)
+        return
 
     repo_root = os.getcwd()
     run(["git", "remote", "add", "upstream", args.upstream_url], check=False)
     run(["git", "remote", "set-url", "upstream", args.upstream_url])
-
     run(["git", "fetch", "upstream", "main"])
 
     prev_path = os.path.join(repo_root, args.commit_file)
     first_run = not os.path.exists(prev_path)
 
     if first_run:
-        prev = None
         print("首次运行：全量同步 guide/")
         listing = run(
             ["git", "ls-tree", "-r", "--name-only", "upstream/main", "--", "guide/"]
@@ -200,35 +259,8 @@ def main():
 
     if not changes:
         print("guide/ 无变更")
-    else:
-        for status, guide_path, _ in changes:
-            rel = target_path(guide_path).strip()
-            dest = os.path.join(repo_root, rel)
 
-            if status == "D":
-                if os.path.exists(dest) or os.path.islink(dest):
-                    os.remove(dest)
-                    print(f"删除 {rel}")
-                continue
-
-            parent = os.path.dirname(dest)
-            os.makedirs(parent, exist_ok=True)
-
-            mode = file_mode("upstream/main", guide_path)
-            raw = resolve_symlink_content("upstream/main", guide_path)
-            suffix = " [symlink]"
-            if mode != SYMLINK_MODE:
-                suffix = ""
-
-            if os.path.splitext(dest)[1] in MD_EXTS:
-                content = raw.decode("utf-8")
-                content = translate_text(content, args.translator, args.model, args.endpoint)
-                with open(dest, "w", encoding="utf-8") as f:
-                    f.write(content)
-            else:
-                with open(dest, "wb") as f:
-                    f.write(raw)
-            print(f"{status} {rel}{suffix}")
+    do_sync(repo_root, changes, os.path.join(repo_root, args.changed_files))
 
     latest = run(["git", "rev-parse", "upstream/main"]).stdout.strip()
     with open(prev_path, "w", encoding="utf-8") as f:

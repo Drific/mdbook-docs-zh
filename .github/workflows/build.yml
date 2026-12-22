@@ -41,8 +41,8 @@ jobs:
           fi
           mdbook --version
 
-      - name: Sync and translate
-        run: python scripts/sync_translate.py --translator mock
+      - name: Sync
+        run: python scripts/sync_translate.py --mode sync
 
       - name: Prepare build environment
         run: |
@@ -50,6 +50,11 @@ jobs:
           git archive upstream/main | tar -x -C /tmp/mdbook-build
           rm -rf /tmp/mdbook-build/guide
           cp -r guide /tmp/mdbook-build/guide
+          cp .changed_md_files /tmp/mdbook-build/
+
+      - name: Translate
+        working-directory: /tmp/mdbook-build
+        run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator mock
 
       - name: Install guide-helper
         working-directory: /tmp/mdbook-build
@@ -58,6 +63,12 @@ jobs:
       - name: Build
         working-directory: /tmp/mdbook-build
         run: mdbook build guide/
+
+      - name: Move back
+        run: |
+          rm -rf guide
+          cp -r /tmp/mdbook-build/guide guide
+          rm -f .changed_md_files
 
       - name: Commit changes
         run: |
