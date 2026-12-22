@@ -57,7 +57,7 @@ jobs:
         run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator mock
 
       - name: Install guide-helper
-        working-directory: /tmp/mdbook-build
+        working-directory: /tmp/mdbook-build/guide
         run: cargo install --path guide-helper
 
       - name: Build
