@@ -47,6 +47,24 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-mdbook-target-
 
+      - name: Cache ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-${{ runner.os }}-hunyuan-mt-q4
+          restore-keys: |
+            ollama-${{ runner.os }}
+
+      - name: Install ollama
+        run: curl -fsSL https://ollama.com/install.sh | sh
+
+      - name: Start ollama and pull model
+        run: |
+          ollama serve &
+          sleep 5
+          ollama pull hunyuan-mt:7b-q4_K_M || ollama pull hunyuan-mt
+          ollama list
+
       - name: Translate
         working-directory: /tmp/mdbook-build
         run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator mock
