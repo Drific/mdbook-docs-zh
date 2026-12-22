@@ -213,28 +213,7 @@ def do_translate(args):
     with open(changed_file, "w", encoding="utf-8") as f:
         for rel in remaining:
             f.write(rel + "\n")
-    print(f"本批完成 {len(batch)} 个，剩余 {len(remaining)} 个")    changed_file = args.changed_files
-    if not os.path.exists(changed_file):
-        print(f"没有 {changed_file}，跳过翻译")
-        return
-
-    with open(changed_file, encoding="utf-8") as f:
-        md_files = [line.strip() for line in f if line.strip()]
-
-    if not md_files:
-        print("无待翻译文件")
-        return
-
-    for rel in md_files:
-        if not os.path.exists(rel):
-            print(f"跳过（不存在）: {rel}")
-            continue
-        with open(rel, encoding="utf-8") as f:
-            content = f.read()
-        translated = translate_text(content, args.translator, args.model, args.endpoint)
-        with open(rel, "w", encoding="utf-8") as f:
-            f.write(translated)
-        print(f"翻译: {rel}")
+    print(f"本批完成 {len(batch)} 个，剩余 {len(remaining)} 个")
 
 
 def main():
@@ -247,7 +226,7 @@ def main():
     ap.add_argument("--commit-file", default=".latest_build_source_commit")
     ap.add_argument("--changed-files", default=".changed_md_files")
     ap.add_argument("--max-files", type=int, default=0,
-                help="本次最多翻译的文件数，0 表示不限制")
+                    help="本次最多翻译的文件数，0 表示不限制")
     args = ap.parse_args()
 
     if args.mode == "translate":
