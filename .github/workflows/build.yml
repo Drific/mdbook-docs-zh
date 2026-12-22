@@ -25,22 +25,6 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/mdbook
-            ~/.cargo/registry
-            ~/.cargo/git
-          key: ${{ runner.os }}-mdbook-0.5.4
-
-      - name: Install mdBook 0.5.4 from source
-        run: |
-          if ! command -v mdbook >/dev/null || [[ "$(mdbook --version)" != *"0.5.4"* ]]; then
-            cargo install mdbook --version 0.5.4 --locked
-          fi
-          mdbook --version
-
       - name: Sync
         run: python scripts/sync_translate.py --mode sync
 
@@ -52,17 +36,28 @@ jobs:
           cp -r guide /tmp/mdbook-build/guide
           cp .changed_md_files /tmp/mdbook-build/
 
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            /tmp/mdbook-build/target
+          key: ${{ runner.os }}-mdbook-target-${{ hashFiles('.latest_build_source_commit') }}
+          restore-keys: |
+            ${{ runner.os }}-mdbook-target-
+
       - name: Translate
         working-directory: /tmp/mdbook-build
         run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator mock
 
       - name: Install guide-helper
-        working-directory: /tmp/mdbook-build/guide
-        run: cargo install --path guide-helper
+        working-directory: /tmp/mdbook-build
+        run: cargo install --path guide/guide-helper
 
       - name: Build
         working-directory: /tmp/mdbook-build
-        run: mdbook build guide/
+        run: cargo run --no-default-features -F search -- build guide
 
       - name: Move back
         run: |
