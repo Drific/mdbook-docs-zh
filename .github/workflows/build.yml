@@ -67,7 +67,7 @@ jobs:
 
       - name: Translate
         working-directory: /tmp/mdbook-build
-        run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator ollama --model hf.co/notcaleb/Hunyuan-MT-7B-Q4_K_M-GGUF:Q4_K_M --endpoint http://127.0.0.1:11434/api/generate --max-files 1
+        run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator ollama --model hf.co/notcaleb/Hunyuan-MT-7B-Q4_K_M-GGUF:Q4_K_M --endpoint http://127.0.0.1:11434/api/generate --max-files 4
 
       - name: Install guide-helper
         working-directory: /tmp/mdbook-build
