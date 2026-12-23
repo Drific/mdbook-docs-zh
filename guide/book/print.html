@@ -38,10 +38,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ce29ac55.js";
+            window.path_to_searchindex_js = "searchindex-74c8faff.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7f50246e.js"></script>
+        <script src="toc-ae5d3d95.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -181,7 +181,36 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+                        <h1 id="介绍"><a class="header" href="#介绍">介绍</a></h1>
+<style>
+    .mdbook-version {
+        position: absolute;
+        right: 20px;
+        top: 60px;
+        background-color: var(--theme-popup-bg);
+        border-radius: 8px;
+        padding: 2px 5px 2px 5px;
+        border: 1px solid var(--theme-popup-border);
+        font-size: 0.9em;
+    }
+</style>
+<p><strong>mdBook</strong> 是一个命令行工具，用于使用 Markdown 格式创建书籍。它非常适合用于编写产品文档、API 文档、教程、课程资料等需要清晰、易于导航且可定制的文档。</p>
+<ul>
+<li><strong>轻量级的 Markdown 语法</strong>：让你能够更专注于内容本身。</li>
+<li><strong>内置的代码高亮支持</strong>：可为多种编程语言的代码块添加颜色高亮效果。</li>
+<li><strong>自定义输出格式</strong>：支持通过配置文件来调整输出内容的格式。</li>
+<li><strong>扩展性</strong>：支持添加自定义语法和修改内容结构。</li>
+<li><strong>多种输出格式</strong>：能够将生成的内容渲染为多种不同的格式。</li>
+<li><strong>高效且安全</strong>：使用 Rust 语言编写，兼具高性能与安全性。</li>
+<li><strong>自动化测试</strong>：具备完善的自动化测试机制。</li>
+</ul>
+<p>本指南展示了 mdBook 的实际使用效果。Rust 编程语言项目就使用了 mdBook；另一本名为 “<a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a>” 的书也是 mdBook 功能的绝佳示例。</p>
+<h2 id="贡献方式"><a class="header" href="#贡献方式">贡献方式</a></h2>
+<p>mdBook 是免费且开源的项目。你可以在 <a href="https://github.com/rust-lang/mdBook">GitHub</a> 上找到其源代码，也可以在 <a href="https://github.com/rust-lang/mdBook/issues">GitHub 问题跟踪器</a> 上提交问题或提出功能请求。mdBook 的开发依赖于社区的支持——如果你想要贡献自己的力量，请阅读 <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">贡献指南</a>，并考虑提交一个 <a href="https://github.com/rust-lang/mdBook/pulls">Pull Request</a>。</p>
+<h2 id="许可协议"><a class="header" href="#许可协议">许可协议</a></h2>
+<p>mdBook 的源代码及文档遵循 <a href="https://www.mozilla.org/MPL/2.0/">Mozilla 公共许可证 v2.0</a> 的规定进行发布。</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
 <p>There are multiple ways to install the mdBook CLI tool.
 Choose any one of the methods below that best suit your needs.
 If you are installing mdBook for automatic deployment, check out the <a href="#running-mdbook-in-continuous-integration">continuous integration</a> chapter for more examples on how to install.</p>
@@ -306,7 +335,7 @@ After answering the questions, you can change the current directory into the new
 </code></pre>
 <p>The <code>--open</code> option will open your default web browser to view your new book.
 You can leave the server running even while you edit the content of the book, and <code>mdbook</code> will automatically rebuild the output <em>and</em> automatically refresh your web browser.</p>
-<p>Check out the <a href="#命令行工具">CLI Guide</a> for more information about other <code>mdbook</code> commands and CLI options.</p>
+<p>Check out the <a href="#command-line-tool">CLI Guide</a> for more information about other <code>mdbook</code> commands and CLI options.</p>
 <h2 id="anatomy-of-a-book"><a class="header" href="#anatomy-of-a-book">Anatomy of a book</a></h2>
 <p>A book is built from several files which define the settings and layout of the book.</p>
 <h3 id="booktoml"><a class="header" href="#booktoml"><code>book.toml</code></a></h3>
@@ -359,17 +388,18 @@ This can be done with the <code>mdbook build</code> command in the same director
 You can then place this directory on any web server to host it.</p>
 <p>For more information about publishing and deploying, check out the <a href="#running-mdbook-in-continuous-integration">Continuous Integration chapter</a> for more.</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="命令行工具"><a class="header" href="#命令行工具">命令行工具</a></h1>
-<p><code>mdbook</code> 命令行工具用于创建和构建书籍。在您安装了 ../guide/installation.md <code>mdbook</code> 之后，可以在终端中运行 <code>mdbook help</code> 命令来查看可用的命令。</p>
-<p>以下各节将详细介绍各种可用的命令：</p>
+<h1 id="command-line-tool"><a class="header" href="#command-line-tool">Command-line tool</a></h1>
+<p>The <code>mdbook</code> command-line tool is used to create and build books.
+After you have <a href="#installation">installed</a> <code>mdbook</code>, you can run the <code>mdbook help</code> command in your terminal to view the available commands.</p>
+<p>This following sections provide in-depth information on the different commands available.</p>
 <ul>
-<li><a href="#the-init-command"><code>mdbook init &lt;directory&gt;</code></a> —— 使用最少的样板代码创建一本新书。</li>
-<li>[<code>mdbook build</code>(build.md) —— 生成书籍的最终输出（即电子书或网页格式）。</li>
-<li>[<code>mdbook watch</code>(watch.md) —— 每当源文件发生变化时自动重新构建书籍。</li>
-<li>[<code>mdbook serve</code>(serve.md) —— 运行 Web 服务器以查看书籍内容，并在文件修改时自动重新生成页面。</li>
-<li>[<code>mdbook test</code>(test.md) —— 测试 Rust 代码示例。</li>
-<li>[<code>mdbook clean</code>(clean.md) —— 删除生成的书籍文件。</li>
-<li>[<code>mdbook completions</code>(completions.md) —— 支持 shell 的自动补全功能。</li>
+<li><a href="#the-init-command"><code>mdbook init &lt;directory&gt;</code></a> — Creates a new book with minimal boilerplate to start with.</li>
+<li><a href="#the-build-command"><code>mdbook build</code></a> — Renders the book.</li>
+<li><a href="#the-watch-command"><code>mdbook watch</code></a> — Rebuilds the book any time a source file changes.</li>
+<li><a href="#the-serve-command"><code>mdbook serve</code></a> — Runs a web server to view the book, and rebuilds on changes.</li>
+<li><a href="#the-test-command"><code>mdbook test</code></a> — Tests Rust code samples.</li>
+<li><a href="#the-clean-command"><code>mdbook clean</code></a> — Deletes the rendered output.</li>
+<li><a href="#the-completions-command"><code>mdbook completions</code></a> — Support for shell auto-completion.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-init-command"><a class="header" href="#the-init-command">The init command</a></h1>
@@ -714,48 +744,50 @@ a line containing exclusively dashes and at least three of them: <code>---</code
 <h3 id="example"><a class="header" href="#example">Example</a></h3>
 <p>Below is the markdown source for the <code>SUMMARY.md</code> for this guide, with the resulting table
 of contents as rendered to the left.</p>
-<pre><code class="language-markdown"># 总结
+<pre><code class="language-markdown"># Summary
 
-## 介绍  
-README.md)
+[Introduction](README.md)
 
-## 用户指南  
-- [安装](guide/installation.md)  
-- [阅读书籍](guide/reading.md)  
-- [创建书籍](guide/creating.md)  
+# User guide
 
-## 参考指南  
-- [命令行工具](cli/README.md)  
-  - [init](cli/init.md)  
-  - [build](cli/build.md)  
-  - [watch](cli/watch.md)  
-  - [serve](cli/serve.md)  
-  - [test](cli/test.md)  
-  - [clean](cli/clean.md)  
-  - [completions](cli/completions.md)  
-- [格式设置](format/README.md)  
-  - [SUMMARY.md](format/summary.md)  
-    - [章节草稿]()  
-  - [配置选项](format/configuration/README.md)  
-    - [通用设置](format/configuration/general.md)  
-    - [预处理器](format/configuration/preprocessors.md)  
-    - [渲染器](format/configuration/renderers.md)  
-    - [环境变量](format/configuration/environment-variables.md)  
-  - [主题样式](format/theme/README.md)  
-    - [index.hbs](format/theme/index-hbs.md)  
-    - [语法高亮显示](format/theme/syntax-highlighting.md)  
-    - [编辑器](format/theme/editor.md)  
-    - [自定义字体](format/theme/fonts.md)  
-  - [MathJax 支持](format/mathjax.md)  
-  - [mdBook 的特定功能](format/mdbook.md)  
-  - [Markdown 格式规范](format/markdown.md)  
-- [持续集成](continuous-integration.md)  
-- [开发者指南](for_developers/README.md)  
-  - [预处理器的使用](for_developers/preprocessors.md)  
-  - [其他可用的后端框架](for_developers/backends.md)  
+- [安装](guide/installation.md)
+- [读书](guide/reading.md)
+- [创建一本书](guide/creating.md)
 
-## 贡献者  
-misc/contributors.md
+# Reference guide
+
+- [命令行工具](cli/README.md)
+    - [“init” 是一个常见的计算机术语，通常指“初始化”（initialization）过程。在编程中，初始化指的是为程序中的变量、数据结构或对象分配初始值的过程，以确保它们在程序运行前处于可用的状态。例如，在 C 或 C++ 语言中，使用 `int x = 0;` 这样的语句可以对变量 `x` 进行初始化。](cli/init.md)
+    - [建造；开发；创建](cli/build.md)
+    - [观看；留意（某个情况或变化）](cli/watch.md)
+    - [“Serve” 的意思是“提供食物或服务；服役；工作”。例如：“The waiter served the dishes promptly.”（服务员迅速端上了菜肴。）](cli/serve.md)
+    - [测试。](cli/test.md)
+    - [“clean”这个词的意思是“干净的”或“整洁的”。](cli/clean.md)
+    - [（“completions”在计算机领域通常指“程序或任务的完成结果”；在日常语境中也可指“完成的行为或动作”）](cli/completions.md)
+- [（注：根据用户提供的要求，我将文本内容直接翻译为中文，省略了任何额外的格式或说明。）  **格式：**   （由于用户未提供具体的“格式”要求，因此此部分保持为空。）](format/README.md)
+    - [SUMMARY.md](format/summary.md)
+        - [Draft chapter]()
+    - [配置](format/configuration/README.md)
+        - [普通的；一般的](format/configuration/general.md)
+        - [预处理器（Preprocessors）](format/configuration/preprocessors.md)
+        - [渲染器（Renderers）](format/configuration/renderers.md)
+        - [环境变量](format/configuration/environment-variables.md)
+    - [主题](format/theme/README.md)
+        - [index.hbs](format/theme/index-hbs.md)
+        - [（仅用于显示代码或文本的格式：语法高亮。）](format/theme/syntax-highlighting.md)
+        - [编辑（Editor）](format/theme/editor.md)
+        - [自定义字体](format/theme/fonts.md)
+    - [MathJax支持](format/mathjax.md)
+    - [专为 mdBook 设计的功能](format/mdbook.md)
+    - [Markdown](format/markdown.md)
+- [持续集成（Continuous Integration，简称 CI）](continuous-integration.md)
+- [专为开发者设计](for_developers/README.md)
+    - [预处理器（Preprocessors）](for_developers/preprocessors.md)
+    - [（Alternative backends）](for_developers/backends.md)
+
+-----------
+
+[Contributors](misc/contributors.md)
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="configuration"><a class="header" href="#configuration">Configuration</a></h1>
@@ -2781,6 +2813,30 @@ guide.</p>
 <p>The existing backends mentioned towards the start of this chapter should serve
 as a good example of how it’s done in real life, so feel free to skim through
 the source code or ask questions.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="contributors"><a class="header" href="#contributors">Contributors</a></h1>
+<p>Here is a list of the contributors who have helped improving mdBook. Big
+shout-out to them!</p>
+<ul>
+<li><a href="https://github.com/mdinger">mdinger</a></li>
+<li>Kevin (<a href="https://github.com/kbknapp">kbknapp</a>)</li>
+<li>Steve Klabnik (<a href="https://github.com/steveklabnik">steveklabnik</a>)</li>
+<li>Adam Solove (<a href="https://github.com/asolove">asolove</a>)</li>
+<li>Wayne Nilsen (<a href="https://github.com/waynenilsen">waynenilsen</a>)</li>
+<li><a href="https://github.com/funkill">funnkill</a></li>
+<li>Fu Gangqiang (<a href="https://github.com/FuGangqiang">FuGangqiang</a>)</li>
+<li><a href="https://github.com/Michael-F-Bryan">Michael-F-Bryan</a></li>
+<li>Chris Spiegel (<a href="https://github.com/cspiegel">cspiegel</a>)</li>
+<li><a href="https://github.com/projektir">projektir</a></li>
+<li><a href="https://github.com/Phaiax">Phaiax</a></li>
+<li>Matt Ickstadt (<a href="https://github.com/mattico">mattico</a>)</li>
+<li>Weihang Lo (<a href="https://github.com/weihanglo">weihanglo</a>)</li>
+<li>Avision Ho (<a href="https://github.com/avisionh">avisionh</a>)</li>
+<li>Vivek Akupatni (<a href="https://github.com/apatniv">apatniv</a>)</li>
+<li>Eric Huss (<a href="https://github.com/ehuss">ehuss</a>)</li>
+<li>Josh Rotenberg (<a href="https://github.com/joshrotenberg">joshrotenberg</a>)</li>
+</ul>
+<p>If you feel you’re missing from this list, feel free to add yourself in a PR.</p>
 
                     </main>
 
