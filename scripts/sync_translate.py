@@ -7,10 +7,15 @@ import subprocess
 import sys
 import urllib.request
 
-PLACEHOLDER_RE = re.compile(r"\[\[P_(\d+)\]\]")
+PLACEHOLDER_RE = re.compile(r"⟦P_(\d+)⟧")
 LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\n]+)(\))")
 CODE_FENCE_RE = re.compile(r"```.*?```", re.S)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+STYLE_SCRIPT_RE = re.compile(r"<(style|script)\b[^>]*>.*?</\1>", re.S | re.I)
+REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S.*)$", re.M)
+HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?/?>")
+REF_LINK_FULL_RE = re.compile(r"\[[^\]]+\]\[[^\]]*\]")
+REF_LINK_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\()")
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
@@ -22,32 +27,63 @@ def run(cmd, cwd=None, check=True):
 def add_placeholder(store, text):
     idx = len(store)
     store.append(text)
-    return f"[[P_{idx}]]"
+    return f"⟦P_{idx}⟧"
 
 
 def protect(text):
     store = []
 
-    def sub_code_fence(m):
-        return add_placeholder(store, m.group(0))
+    def ph(s):
+        return add_placeholder(store, s)
 
-    def sub_inline_code(m):
-        return add_placeholder(store, m.group(0))
+    # 先收集所有引用式链接定义的 id
+    ref_ids = set()
+    for m in REF_DEF_RE.finditer(text):
+        ref_ids.add(m.group(1).strip().lower())
 
+    # 1. <style>/<script> 块整块保护
+    text = STYLE_SCRIPT_RE.sub(lambda m: ph(m.group(0)), text)
+
+    # 2. 代码围栏整块保护
+    text = CODE_FENCE_RE.sub(lambda m: ph(m.group(0)), text)
+
+    # 3. 行内代码
+    text = INLINE_CODE_RE.sub(lambda m: ph(m.group(0)), text)
+
+    # 4. 引用式链接定义整行保护
+    text = REF_DEF_RE.sub(lambda m: ph(m.group(0)), text)
+
+    # 5. HTML 标签（只保护标签本身，标签内文本留给模型翻译）
+    text = HTML_TAG_RE.sub(lambda m: ph(m.group(0)), text)
+
+    # 6. 行内链接 [text](url)，只保护 url
     def sub_link(m):
-        return m.group(1) + add_placeholder(store, m.group(2)) + m.group(3)
+        return m.group(1) + ph(m.group(2)) + m.group(3)
 
-    text = CODE_FENCE_RE.sub(sub_code_fence, text)
-    text = INLINE_CODE_RE.sub(sub_inline_code, text)
     text = LINK_RE.sub(sub_link, text)
+
+    # 7. 完整引用式链接 [text][ref]，整体保护
+    text = REF_LINK_FULL_RE.sub(lambda m: ph(m.group(0)), text)
+
+    # 8. shortcut 引用 [ref]，仅当 ref 是已定义 id 时保护
+    def sub_ref_short(m):
+        id_ = m.group(1).strip().lower()
+        if id_ in ref_ids:
+            return ph(m.group(0))
+        return m.group(0)
+
+    text = REF_LINK_SHORT_RE.sub(sub_ref_short, text)
+
     return text, store
 
 
 def restore(text, store):
     missing = []
+    used = set()
 
     def repl(m):
         i = int(m.group(1))
+        used.add(i)
         if i >= len(store):
             missing.append(m.group(0))
             return m.group(0)
@@ -55,9 +91,15 @@ def restore(text, store):
 
     out = PLACEHOLDER_RE.sub(repl, text)
     if missing:
-        raise RuntimeError(f"模型破坏了占位符: {missing[:5]}")
+        raise RuntimeError(f"模型生成了不存在的占位符: {missing[:5]}")
     if PLACEHOLDER_RE.search(out):
         raise RuntimeError("还原后仍残留占位符")
+    unused = [i for i in range(len(store)) if i not in used]
+    if unused:
+        print(
+            f"⚠️ 有 {len(unused)} 个占位符未出现在译文中: "
+            + ", ".join(store[i][:40].replace("\n", "\\n") for i in unused[:3])
+        )
     return out
 
 
@@ -65,10 +107,12 @@ PROMPT = """You are a professional technical translator.
 Translate the following Markdown content from English to Simplified Chinese.
 
 Rules:
-- Placeholders are tokens wrapped in double square brackets, containing "P_", a digit, and nothing else. Keep every such placeholder exactly unchanged.
-- Keep Markdown structure: heading levels, list markers, tables, blockquotes.
-- Do not add explanations, notes, or extra whitespace.
-- Output only the translated Markdown.
+- Placeholders are tokens wrapped in ⟦ and ⟧ containing "P_" and a digit. Keep every placeholder exactly unchanged.
+- Do NOT rewrite or restructure the document. Preserve every list marker (*, -, +, 1.), heading level (#, ##, ###), table alignment, and blockquote.
+- Do NOT wrap HTML tags in code fences. If you see raw HTML like <style> or <div>, leave it as-is.
+- Do NOT add or remove blank lines, list items, or paragraphs.
+- Keep template syntax like {{ ... }} and {{# ... }} unchanged.
+- Output only the translated Markdown. Do not add explanations or notes.
 """
 
 
@@ -177,29 +221,44 @@ def do_sync(repo_root, changes, changed_files_path):
                 f.write(raw)
             print(f"{status} {rel}")
 
+    # 与已有的 .changed_md_files 合并去重，避免覆盖掉尚未翻完的队列
+    existing = []
+    if os.path.exists(changed_files_path):
+        with open(changed_files_path, encoding="utf-8") as f:
+            existing = [line.strip() for line in f if line.strip()]
+    merged = existing + [r for r in changed_md if r not in existing]
+
     with open(changed_files_path, "w", encoding="utf-8") as f:
-        for rel in changed_md:
+        for rel in merged:
             f.write(rel + "\n")
-    print(f"记录变更 md: {len(changed_md)} 个 -> {changed_files_path}")
+    print(f"记录变更 md: 新增 {len(changed_md)} 个，队列共 {len(merged)} 个")
 
 
 def do_translate(args):
     changed_file = args.changed_files
-    if not os.path.exists(changed_file):
-        print(f"没有 {changed_file}，跳过翻译")
-        return
 
-    with open(changed_file, encoding="utf-8") as f:
-        md_files = [line.strip() for line in f if line.strip()]
+    if args.force_files:
+        md_files = [line.strip() for line in args.force_files.split(",") if line.strip()]
+        remaining = []
+        persist = False
+    else:
+        if not os.path.exists(changed_file):
+            print(f"没有 {changed_file}，跳过翻译")
+            return
+        with open(changed_file, encoding="utf-8") as f:
+            all_files = [line.strip() for line in f if line.strip()]
+        if not all_files:
+            print("无待翻译文件")
+            return
+        if args.max_files > 0:
+            md_files = all_files[: args.max_files]
+            remaining = all_files[args.max_files :]
+        else:
+            md_files = all_files
+            remaining = []
+        persist = True
 
-    if not md_files:
-        print("无待翻译文件")
-        return
-
-    batch = md_files if args.max_files <= 0 else md_files[:args.max_files]
-    remaining = md_files[len(batch):]
-
-    for rel in batch:
+    for rel in md_files:
         if not os.path.exists(rel):
             print(f"跳过（不存在）: {rel}")
             continue
@@ -210,10 +269,11 @@ def do_translate(args):
             f.write(translated)
         print(f"翻译: {rel}")
 
-    with open(changed_file, "w", encoding="utf-8") as f:
-        for rel in remaining:
-            f.write(rel + "\n")
-    print(f"本批完成 {len(batch)} 个，剩余 {len(remaining)} 个")
+    if persist:
+        with open(changed_file, "w", encoding="utf-8") as f:
+            for rel in remaining:
+                f.write(rel + "\n")
+        print(f"本批完成 {len(md_files)} 个，剩余 {len(remaining)} 个")
 
 
 def main():
@@ -227,6 +287,8 @@ def main():
     ap.add_argument("--changed-files", default=".changed_md_files")
     ap.add_argument("--max-files", type=int, default=0,
                     help="本次最多翻译的文件数，0 表示不限制")
+    ap.add_argument("--force-files", default="",
+                    help="逗号分隔的文件列表，跳过队列直接翻译，不写回进度文件")
     args = ap.parse_args()
 
     if args.mode == "translate":
