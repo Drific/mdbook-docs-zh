@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Introduction - mdBook Documentation</title>
+        <title>安装 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-dea8d335.js";
+            window.path_to_searchindex_js = "searchindex-ce29ac55.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-a34b6601.js"></script>
+        <script src="toc-7f50246e.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -149,7 +149,7 @@
                         <a href="https://github.com/rust-lang/mdBook/tree/main/guide" title="Git repository" aria-label="Git repository">
                             <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></span>
                         </a>
-                        <a href="https://github.com/rust-lang/mdBook/edit/main/guide/src/README.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                        <a href="https://github.com/rust-lang/mdBook/edit/main/guide/src/guide/installation.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
                             <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg></span>
                         </a>
 
@@ -183,55 +183,42 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
-<style>
-    .mdbook-version {
-        position: absolute;
-        right: 20px;
-        top: 60px;
-        background-color: var(--theme-popup-bg);
-        border-radius: 8px;
-        padding: 2px 5px 2px 5px;
-        border: 1px solid var(--theme-popup-border);
-        font-size: 0.9em;
-    }
-</style>
-<div class="mdbook-version">
-Version: 0.5.4
-</div>
-
-<p><strong>mdBook</strong> is a command line tool to create books with Markdown.
-It is ideal for creating product or API documentation, tutorials, course materials or anything that requires a clean,
-easily navigable and customizable presentation.</p>
-<ul>
-<li>Lightweight <a href="format/markdown.html">Markdown</a> syntax helps you focus more on your content</li>
-<li>Integrated <a href="guide/reading.html#search">search</a> support</li>
-<li>Color <a href="format/theme/syntax-highlighting.html">syntax highlighting</a> for code blocks for many different languages</li>
-<li><a href="format/theme/index.html">Theme</a> files allow customizing the formatting of the output</li>
-<li><a href="format/configuration/preprocessors.html">Preprocessors</a> can provide extensions for custom syntax and modifying content</li>
-<li><a href="format/configuration/renderers.html">Backends</a> can render the output to multiple formats</li>
-<li>Written in <a href="https://www.rust-lang.org/">Rust</a> for speed, safety, and simplicity</li>
-<li>Automated testing of <a href="cli/test.html">Rust code samples</a></li>
-</ul>
-<p>This guide is an example of what mdBook produces.
-mdBook is used by the Rust programming language project, and <a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> book is another fine example of mdBook in action.</p>
-<h2 id="contributing"><a class="header" href="#contributing">Contributing</a></h2>
-<p>mdBook is free and open source. You can find the source code on
-<a href="https://github.com/rust-lang/mdBook">GitHub</a> and issues and feature requests can be posted on
-the <a href="https://github.com/rust-lang/mdBook/issues">GitHub issue tracker</a>. mdBook relies on the community to fix bugs and
-add features: if you’d like to contribute, please read
-the <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> guide and consider opening
-a <a href="https://github.com/rust-lang/mdBook/pulls">pull request</a>.</p>
-<h2 id="license"><a class="header" href="#license">License</a></h2>
-<p>The mdBook source and documentation are released under
-the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License v2.0</a>.</p>
+                        <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+<p>There are multiple ways to install the mdBook CLI tool.
+Choose any one of the methods below that best suit your needs.
+If you are installing mdBook for automatic deployment, check out the <a href="../continuous-integration.html">continuous integration</a> chapter for more examples on how to install.</p>
+<h2 id="pre-compiled-binaries"><a class="header" href="#pre-compiled-binaries">Pre-compiled binaries</a></h2>
+<p>Executable binaries are available for download on the <a href="https://github.com/rust-lang/mdBook/releases">GitHub Releases page</a>.
+Download the binary for your platform (Windows, macOS, or Linux) and extract the archive.
+The archive contains an <code>mdbook</code> executable which you can run to build your books.</p>
+<p>To make it easier to run, put the path to the binary into your <code>PATH</code>.</p>
+<h2 id="build-from-source-using-rust"><a class="header" href="#build-from-source-using-rust">Build from source using Rust</a></h2>
+<p>To build the <code>mdbook</code> executable from source, you will first need to install Rust and Cargo.
+Follow the instructions on the <a href="https://www.rust-lang.org/tools/install">Rust installation page</a>.
+mdBook currently requires at least Rust version 1.91.</p>
+<p>Once you have installed Rust, the following command can be used to build and install mdBook:</p>
+<pre><code class="language-sh">cargo install mdbook
+</code></pre>
+<p>This will automatically download mdBook from <a href="https://crates.io/">crates.io</a>, build it, and install it in Cargo’s global binary directory (<code>~/.cargo/bin/</code> by default).</p>
+<p>You can run <code>cargo install mdbook</code> again whenever you want to update to a new version.
+That command will check if there is a newer version, and re-install mdBook if a newer version is found.</p>
+<p>To uninstall, run the command <code>cargo uninstall mdbook</code>.</p>
+<h3 id="installing-the-latest-main-version"><a class="header" href="#installing-the-latest-main-version">Installing the latest main version</a></h3>
+<p>The version published to crates.io will ever so slightly be behind the version hosted on GitHub.
+If you need the latest version you can build the git version of mdBook yourself.
+Cargo makes this <em><strong>super easy</strong></em>!</p>
+<pre><code class="language-sh">cargo install --git https://github.com/rust-lang/mdBook.git mdbook
+</code></pre>
+<p>Again, make sure to add the Cargo bin directory to your <code>PATH</code>.</p>
+<h2 id="modifying-and-contributing"><a class="header" href="#modifying-and-contributing">Modifying and contributing</a></h2>
+<p>If you are interested in making modifications to mdBook itself, check out the <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">Contributing Guide</a> for more information.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
 
-                            <a rel="next prefetch" href="guide/installation.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="guide/reading.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -242,7 +229,7 @@ the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License v2.0</a>.<
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
 
-                    <a rel="next prefetch" href="guide/installation.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="guide/reading.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

@@ -38,10 +38,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-dea8d335.js";
+            window.path_to_searchindex_js = "searchindex-ce29ac55.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-a34b6601.js"></script>
+        <script src="toc-7f50246e.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -181,50 +181,7 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
-<style>
-    .mdbook-version {
-        position: absolute;
-        right: 20px;
-        top: 60px;
-        background-color: var(--theme-popup-bg);
-        border-radius: 8px;
-        padding: 2px 5px 2px 5px;
-        border: 1px solid var(--theme-popup-border);
-        font-size: 0.9em;
-    }
-</style>
-<div class="mdbook-version">
-Version: 0.5.4
-</div>
-
-<p><strong>mdBook</strong> is a command line tool to create books with Markdown.
-It is ideal for creating product or API documentation, tutorials, course materials or anything that requires a clean,
-easily navigable and customizable presentation.</p>
-<ul>
-<li>Lightweight <a href="#markdown">Markdown</a> syntax helps you focus more on your content</li>
-<li>Integrated <a href="#search">search</a> support</li>
-<li>Color <a href="#syntax-highlighting">syntax highlighting</a> for code blocks for many different languages</li>
-<li><a href="#theme">Theme</a> files allow customizing the formatting of the output</li>
-<li><a href="#configuring-preprocessors">Preprocessors</a> can provide extensions for custom syntax and modifying content</li>
-<li><a href="#configuring-renderers">Backends</a> can render the output to multiple formats</li>
-<li>Written in <a href="https://www.rust-lang.org/">Rust</a> for speed, safety, and simplicity</li>
-<li>Automated testing of <a href="#the-test-command">Rust code samples</a></li>
-</ul>
-<p>This guide is an example of what mdBook produces.
-mdBook is used by the Rust programming language project, and <a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> book is another fine example of mdBook in action.</p>
-<h2 id="contributing"><a class="header" href="#contributing">Contributing</a></h2>
-<p>mdBook is free and open source. You can find the source code on
-<a href="https://github.com/rust-lang/mdBook">GitHub</a> and issues and feature requests can be posted on
-the <a href="https://github.com/rust-lang/mdBook/issues">GitHub issue tracker</a>. mdBook relies on the community to fix bugs and
-add features: if you’d like to contribute, please read
-the <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> guide and consider opening
-a <a href="https://github.com/rust-lang/mdBook/pulls">pull request</a>.</p>
-<h2 id="license"><a class="header" href="#license">License</a></h2>
-<p>The mdBook source and documentation are released under
-the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License v2.0</a>.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+                        <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
 <p>There are multiple ways to install the mdBook CLI tool.
 Choose any one of the methods below that best suit your needs.
 If you are installing mdBook for automatic deployment, check out the <a href="#running-mdbook-in-continuous-integration">continuous integration</a> chapter for more examples on how to install.</p>
@@ -349,7 +306,7 @@ After answering the questions, you can change the current directory into the new
 </code></pre>
 <p>The <code>--open</code> option will open your default web browser to view your new book.
 You can leave the server running even while you edit the content of the book, and <code>mdbook</code> will automatically rebuild the output <em>and</em> automatically refresh your web browser.</p>
-<p>Check out the <a href="#command-line-tool">CLI Guide</a> for more information about other <code>mdbook</code> commands and CLI options.</p>
+<p>Check out the <a href="#命令行工具">CLI Guide</a> for more information about other <code>mdbook</code> commands and CLI options.</p>
 <h2 id="anatomy-of-a-book"><a class="header" href="#anatomy-of-a-book">Anatomy of a book</a></h2>
 <p>A book is built from several files which define the settings and layout of the book.</p>
 <h3 id="booktoml"><a class="header" href="#booktoml"><code>book.toml</code></a></h3>
@@ -402,18 +359,17 @@ This can be done with the <code>mdbook build</code> command in the same director
 You can then place this directory on any web server to host it.</p>
 <p>For more information about publishing and deploying, check out the <a href="#running-mdbook-in-continuous-integration">Continuous Integration chapter</a> for more.</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="command-line-tool"><a class="header" href="#command-line-tool">Command-line tool</a></h1>
-<p>The <code>mdbook</code> command-line tool is used to create and build books.
-After you have <a href="#installation">installed</a> <code>mdbook</code>, you can run the <code>mdbook help</code> command in your terminal to view the available commands.</p>
-<p>This following sections provide in-depth information on the different commands available.</p>
+<h1 id="命令行工具"><a class="header" href="#命令行工具">命令行工具</a></h1>
+<p><code>mdbook</code> 命令行工具用于创建和构建书籍。在您安装了 ../guide/installation.md <code>mdbook</code> 之后，可以在终端中运行 <code>mdbook help</code> 命令来查看可用的命令。</p>
+<p>以下各节将详细介绍各种可用的命令：</p>
 <ul>
-<li><a href="#the-init-command"><code>mdbook init &lt;directory&gt;</code></a> — Creates a new book with minimal boilerplate to start with.</li>
-<li><a href="#the-build-command"><code>mdbook build</code></a> — Renders the book.</li>
-<li><a href="#the-watch-command"><code>mdbook watch</code></a> — Rebuilds the book any time a source file changes.</li>
-<li><a href="#the-serve-command"><code>mdbook serve</code></a> — Runs a web server to view the book, and rebuilds on changes.</li>
-<li><a href="#the-test-command"><code>mdbook test</code></a> — Tests Rust code samples.</li>
-<li><a href="#the-clean-command"><code>mdbook clean</code></a> — Deletes the rendered output.</li>
-<li><a href="#the-completions-command"><code>mdbook completions</code></a> — Support for shell auto-completion.</li>
+<li><a href="#the-init-command"><code>mdbook init &lt;directory&gt;</code></a> —— 使用最少的样板代码创建一本新书。</li>
+<li>[<code>mdbook build</code>(build.md) —— 生成书籍的最终输出（即电子书或网页格式）。</li>
+<li>[<code>mdbook watch</code>(watch.md) —— 每当源文件发生变化时自动重新构建书籍。</li>
+<li>[<code>mdbook serve</code>(serve.md) —— 运行 Web 服务器以查看书籍内容，并在文件修改时自动重新生成页面。</li>
+<li>[<code>mdbook test</code>(test.md) —— 测试 Rust 代码示例。</li>
+<li>[<code>mdbook clean</code>(clean.md) —— 删除生成的书籍文件。</li>
+<li>[<code>mdbook completions</code>(completions.md) —— 支持 shell 的自动补全功能。</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-init-command"><a class="header" href="#the-init-command">The init command</a></h1>
@@ -758,50 +714,48 @@ a line containing exclusively dashes and at least three of them: <code>---</code
 <h3 id="example"><a class="header" href="#example">Example</a></h3>
 <p>Below is the markdown source for the <code>SUMMARY.md</code> for this guide, with the resulting table
 of contents as rendered to the left.</p>
-<pre><code class="language-markdown"># Summary
+<pre><code class="language-markdown"># 总结
 
-[Introduction](README.md)
+## 介绍  
+README.md)
 
-# User guide
+## 用户指南  
+- [安装](guide/installation.md)  
+- [阅读书籍](guide/reading.md)  
+- [创建书籍](guide/creating.md)  
 
-- [Installation](guide/installation.md)
-- [Reading books](guide/reading.md)
-- [Creating a book](guide/creating.md)
+## 参考指南  
+- [命令行工具](cli/README.md)  
+  - [init](cli/init.md)  
+  - [build](cli/build.md)  
+  - [watch](cli/watch.md)  
+  - [serve](cli/serve.md)  
+  - [test](cli/test.md)  
+  - [clean](cli/clean.md)  
+  - [completions](cli/completions.md)  
+- [格式设置](format/README.md)  
+  - [SUMMARY.md](format/summary.md)  
+    - [章节草稿]()  
+  - [配置选项](format/configuration/README.md)  
+    - [通用设置](format/configuration/general.md)  
+    - [预处理器](format/configuration/preprocessors.md)  
+    - [渲染器](format/configuration/renderers.md)  
+    - [环境变量](format/configuration/environment-variables.md)  
+  - [主题样式](format/theme/README.md)  
+    - [index.hbs](format/theme/index-hbs.md)  
+    - [语法高亮显示](format/theme/syntax-highlighting.md)  
+    - [编辑器](format/theme/editor.md)  
+    - [自定义字体](format/theme/fonts.md)  
+  - [MathJax 支持](format/mathjax.md)  
+  - [mdBook 的特定功能](format/mdbook.md)  
+  - [Markdown 格式规范](format/markdown.md)  
+- [持续集成](continuous-integration.md)  
+- [开发者指南](for_developers/README.md)  
+  - [预处理器的使用](for_developers/preprocessors.md)  
+  - [其他可用的后端框架](for_developers/backends.md)  
 
-# Reference guide
-
-- [Command-line tool](cli/README.md)
-    - [init](cli/init.md)
-    - [build](cli/build.md)
-    - [watch](cli/watch.md)
-    - [serve](cli/serve.md)
-    - [test](cli/test.md)
-    - [clean](cli/clean.md)
-    - [completions](cli/completions.md)
-- [Format](format/README.md)
-    - [SUMMARY.md](format/summary.md)
-        - [Draft chapter]()
-    - [Configuration](format/configuration/README.md)
-        - [General](format/configuration/general.md)
-        - [Preprocessors](format/configuration/preprocessors.md)
-        - [Renderers](format/configuration/renderers.md)
-        - [Environment variables](format/configuration/environment-variables.md)
-    - [Theme](format/theme/README.md)
-        - [index.hbs](format/theme/index-hbs.md)
-        - [Syntax highlighting](format/theme/syntax-highlighting.md)
-        - [Editor](format/theme/editor.md)
-        - [Custom fonts](format/theme/fonts.md)
-    - [MathJax support](format/mathjax.md)
-    - [mdBook-specific features](format/mdbook.md)
-    - [Markdown](format/markdown.md)
-- [Continuous integration](continuous-integration.md)
-- [For developers](for_developers/README.md)
-    - [Preprocessors](for_developers/preprocessors.md)
-    - [Alternative backends](for_developers/backends.md)
-
------------
-
-[Contributors](misc/contributors.md)
+## 贡献者  
+misc/contributors.md
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="configuration"><a class="header" href="#configuration">Configuration</a></h1>
@@ -2827,30 +2781,6 @@ guide.</p>
 <p>The existing backends mentioned towards the start of this chapter should serve
 as a good example of how it’s done in real life, so feel free to skim through
 the source code or ask questions.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="contributors"><a class="header" href="#contributors">Contributors</a></h1>
-<p>Here is a list of the contributors who have helped improving mdBook. Big
-shout-out to them!</p>
-<ul>
-<li><a href="https://github.com/mdinger">mdinger</a></li>
-<li>Kevin (<a href="https://github.com/kbknapp">kbknapp</a>)</li>
-<li>Steve Klabnik (<a href="https://github.com/steveklabnik">steveklabnik</a>)</li>
-<li>Adam Solove (<a href="https://github.com/asolove">asolove</a>)</li>
-<li>Wayne Nilsen (<a href="https://github.com/waynenilsen">waynenilsen</a>)</li>
-<li><a href="https://github.com/funkill">funnkill</a></li>
-<li>Fu Gangqiang (<a href="https://github.com/FuGangqiang">FuGangqiang</a>)</li>
-<li><a href="https://github.com/Michael-F-Bryan">Michael-F-Bryan</a></li>
-<li>Chris Spiegel (<a href="https://github.com/cspiegel">cspiegel</a>)</li>
-<li><a href="https://github.com/projektir">projektir</a></li>
-<li><a href="https://github.com/Phaiax">Phaiax</a></li>
-<li>Matt Ickstadt (<a href="https://github.com/mattico">mattico</a>)</li>
-<li>Weihang Lo (<a href="https://github.com/weihanglo">weihanglo</a>)</li>
-<li>Avision Ho (<a href="https://github.com/avisionh">avisionh</a>)</li>
-<li>Vivek Akupatni (<a href="https://github.com/apatniv">apatniv</a>)</li>
-<li>Eric Huss (<a href="https://github.com/ehuss">ehuss</a>)</li>
-<li>Josh Rotenberg (<a href="https://github.com/joshrotenberg">joshrotenberg</a>)</li>
-</ul>
-<p>If you feel you’re missing from this list, feel free to add yourself in a PR.</p>
 
                     </main>
 
