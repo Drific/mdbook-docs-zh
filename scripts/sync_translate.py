@@ -7,7 +7,7 @@ import subprocess
 import sys
 import urllib.request
 
-PLACEHOLDER_RE = re.compile(r"⟦P_(\d+)⟧")
+PLACEHOLDER_RE = re.compile(r"@@P_(\d+)@@")
 LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\n]+)(\))")
 CODE_FENCE_RE = re.compile(r"```.*?```", re.S)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
@@ -16,6 +16,7 @@ REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S.*)$", re.M)
 HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?/?>")
 REF_LINK_FULL_RE = re.compile(r"\[[^\]]+\]\[[^\]]*\]")
 REF_LINK_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\()")
+SUMMARY_LINE_RE = re.compile(r"^(\s*[-*]\s*\[)([^\]]+)(\]\([^)]+\))(\s*)$", re.M)
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
@@ -27,7 +28,7 @@ def run(cmd, cwd=None, check=True):
 def add_placeholder(store, text):
     idx = len(store)
     store.append(text)
-    return f"⟦P_{idx}⟧"
+    return f"@@P_{idx}@@"
 
 
 def protect(text):
@@ -36,36 +37,22 @@ def protect(text):
     def ph(s):
         return add_placeholder(store, s)
 
-    # 先收集所有引用式链接定义的 id
     ref_ids = set()
     for m in REF_DEF_RE.finditer(text):
         ref_ids.add(m.group(1).strip().lower())
 
-    # 1. <style>/<script> 块整块保护
     text = STYLE_SCRIPT_RE.sub(lambda m: ph(m.group(0)), text)
-
-    # 2. 代码围栏整块保护
     text = CODE_FENCE_RE.sub(lambda m: ph(m.group(0)), text)
-
-    # 3. 行内代码
     text = INLINE_CODE_RE.sub(lambda m: ph(m.group(0)), text)
-
-    # 4. 引用式链接定义整行保护
     text = REF_DEF_RE.sub(lambda m: ph(m.group(0)), text)
-
-    # 5. HTML 标签（只保护标签本身，标签内文本留给模型翻译）
     text = HTML_TAG_RE.sub(lambda m: ph(m.group(0)), text)
 
-    # 6. 行内链接 [text](url)，只保护 url
     def sub_link(m):
         return m.group(1) + ph(m.group(2)) + m.group(3)
 
     text = LINK_RE.sub(sub_link, text)
-
-    # 7. 完整引用式链接 [text][ref]，整体保护
     text = REF_LINK_FULL_RE.sub(lambda m: ph(m.group(0)), text)
 
-    # 8. shortcut 引用 [ref]，仅当 ref 是已定义 id 时保护
     def sub_ref_short(m):
         id_ = m.group(1).strip().lower()
         if id_ in ref_ids:
@@ -73,7 +60,6 @@ def protect(text):
         return m.group(0)
 
     text = REF_LINK_SHORT_RE.sub(sub_ref_short, text)
-
     return text, store
 
 
@@ -107,8 +93,11 @@ PROMPT = """You are a professional technical translator.
 Translate the following Markdown content from English to Simplified Chinese.
 
 Rules:
-- Placeholders are tokens wrapped in ⟦ and ⟧ containing "P_" and a digit. Keep every placeholder exactly unchanged.
-- Do NOT rewrite or restructure the document. Preserve every list marker (*, -, +, 1.), heading level (#, ##, ###), table alignment, and blockquote.
+- Placeholders are tokens wrapped in @@ and @@ containing "P_" and a digit. 
+  For example: @@P_0@@. Keep every placeholder EXACTLY unchanged, 
+  including the @@ delimiters and the number. Never delete or translate them.
+- Do NOT rewrite or restructure the document. Preserve every list marker (*, -, +, 1.), 
+  heading level (#, ##, ###), table alignment, and blockquote.
 - Do NOT wrap HTML tags in code fences. If you see raw HTML like <style> or <div>, leave it as-is.
 - Do NOT add or remove blank lines, list items, or paragraphs.
 - Keep template syntax like {{ ... }} and {{# ... }} unchanged.
@@ -146,9 +135,13 @@ def split_chunks(text, max_len):
 
 
 def call_model(chunk, translator, model, endpoint):
-    if translator == "mock":
-        return chunk
     prompt = PROMPT + "\n\n" + chunk
+    return call_model_direct(prompt, translator, model, endpoint)
+
+
+def call_model_direct(prompt, translator, model, endpoint):
+    if translator == "mock":
+        return prompt.rsplit("\n\n", 1)[-1]
     if translator == "ollama":
         payload = {"model": model, "prompt": prompt, "stream": False}
         req = urllib.request.Request(
@@ -160,6 +153,43 @@ def call_model(chunk, translator, model, endpoint):
             data = json.loads(resp.read().decode())
         return data.get("response", "")
     raise ValueError(f"未知翻译器: {translator}")
+
+
+def translate_summary_title(text, translator, model, endpoint):
+    """翻译单个 SUMMARY 链接标题，输出纯文本。"""
+    prompt = (
+        "Translate the following English title to Simplified Chinese. "
+        "Output ONLY the translation. "
+        "No quotes, no asterisks, no brackets, no parentheses, no explanations, "
+        "no markdown formatting.\n\n"
+        f"{text}"
+    )
+    translated = call_model_direct(prompt, translator, model, endpoint).strip()
+    translated = translated.replace("\n", " ").strip()
+    translated = translated.strip("\"'`")
+    # 去掉可能的粗体/斜体包裹
+    while len(translated) > 4 and (
+        (translated.startswith("**") and translated.endswith("**"))
+        or (translated.startswith("*") and translated.endswith("*"))
+    ):
+        if translated.startswith("**"):
+            translated = translated[2:-2].strip()
+        else:
+            translated = translated[1:-1].strip()
+    # 防止破坏链接语法的字符
+    translated = translated.replace("[", "【").replace("]", "】")
+    translated = translated.replace("(", "（").replace(")", "）")
+    return translated or text
+
+
+def translate_summary(content, translator, model, endpoint):
+    """只替换 SUMMARY 行的链接文字，其余字符完全不动。"""
+    def repl(m):
+        prefix, text, suffix, tail = m.groups()
+        translated = translate_summary_title(text, translator, model, endpoint)
+        return prefix + translated + suffix + tail
+
+    return SUMMARY_LINE_RE.sub(repl, content)
 
 
 def git_show(ref, path):
@@ -221,7 +251,6 @@ def do_sync(repo_root, changes, changed_files_path):
                 f.write(raw)
             print(f"{status} {rel}")
 
-    # 与已有的 .changed_md_files 合并去重，避免覆盖掉尚未翻完的队列
     existing = []
     if os.path.exists(changed_files_path):
         with open(changed_files_path, encoding="utf-8") as f:
@@ -232,6 +261,17 @@ def do_sync(repo_root, changes, changed_files_path):
         for rel in merged:
             f.write(rel + "\n")
     print(f"记录变更 md: 新增 {len(changed_md)} 个，队列共 {len(merged)} 个")
+
+
+def translate_one(rel, args):
+    with open(rel, encoding="utf-8") as f:
+        content = f.read()
+    if os.path.basename(rel) == "SUMMARY.md":
+        translated = translate_summary(content, args.translator, args.model, args.endpoint)
+    else:
+        translated = translate_text(content, args.translator, args.model, args.endpoint)
+    with open(rel, "w", encoding="utf-8") as f:
+        f.write(translated)
 
 
 def do_translate(args):
@@ -262,11 +302,7 @@ def do_translate(args):
         if not os.path.exists(rel):
             print(f"跳过（不存在）: {rel}")
             continue
-        with open(rel, encoding="utf-8") as f:
-            content = f.read()
-        translated = translate_text(content, args.translator, args.model, args.endpoint)
-        with open(rel, "w", encoding="utf-8") as f:
-            f.write(translated)
+        translate_one(rel, args)
         print(f"翻译: {rel}")
 
     if persist:
