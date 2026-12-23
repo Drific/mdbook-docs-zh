@@ -16,6 +16,8 @@ REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S.*)$", re.M)
 HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?/?>")
 REF_LINK_FULL_RE = re.compile(r"\[[^\]]+\]\[[^\]]*\]")
 REF_LINK_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\()")
+TEMPLATE_RE = re.compile(r"\{\{[^}]+\}\}")
+LINE_MARKER_RE = re.compile(r"^([ \t]*(?:[-*+]|\d+\.|#{1,6}))(?=\s+)", re.M)
 SUMMARY_LINE_RE = re.compile(r"^(\s*[-*]\s*\[)([^\]]+)(\]\([^)]+\))(\s*)$", re.M)
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
@@ -44,6 +46,7 @@ def protect(text):
     text = STYLE_SCRIPT_RE.sub(lambda m: ph(m.group(0)), text)
     text = CODE_FENCE_RE.sub(lambda m: ph(m.group(0)), text)
     text = INLINE_CODE_RE.sub(lambda m: ph(m.group(0)), text)
+    text = TEMPLATE_RE.sub(lambda m: ph(m.group(0)), text)
     text = REF_DEF_RE.sub(lambda m: ph(m.group(0)), text)
     text = HTML_TAG_RE.sub(lambda m: ph(m.group(0)), text)
 
@@ -60,6 +63,7 @@ def protect(text):
         return m.group(0)
 
     text = REF_LINK_SHORT_RE.sub(sub_ref_short, text)
+    text = LINE_MARKER_RE.sub(lambda m: ph(m.group(1)), text)
     return text, store
 
 
@@ -93,50 +97,27 @@ PROMPT = """You are a professional technical translator.
 Translate the following Markdown content from English to Simplified Chinese.
 
 Rules:
-- Placeholders are tokens wrapped in @@ and @@ containing "P_" and a digit. 
-  For example: @@P_0@@. Keep every placeholder EXACTLY unchanged, 
-  including the @@ delimiters and the number. Never delete or translate them.
-- Do NOT rewrite or restructure the document. Preserve every list marker (*, -, +, 1.), 
-  heading level (#, ##, ###), table alignment, and blockquote.
-- Do NOT wrap HTML tags in code fences. If you see raw HTML like <style> or <div>, leave it as-is.
+- The input contains placeholder tokens that begin with "@@P_", followed by digits, and end with "@@".
+  Keep every such token EXACTLY unchanged. Never delete, translate, modify, or reorder them.
+  The count of these tokens in the output MUST equal the count in the input.
+- Do NOT rewrite or restructure the document. Preserve list markers (*, -, +, 1.), heading levels (#, ##, ###), tables, and blockquotes.
+- Do NOT wrap raw HTML like <style> or <div> in code fences. Leave them as-is.
 - Do NOT add or remove blank lines, list items, or paragraphs.
-- Keep template syntax like {{ ... }} and {{# ... }} unchanged.
 - Output only the translated Markdown. Do not add explanations or notes.
 """
 
+PROMPT_STRICT = """You are a professional technical translator.
+Translate the following Markdown from English to Simplified Chinese.
 
-def translate_text(text, translator, model, endpoint):
-    text, store = protect(text)
-    if not text.strip():
-        return text
-    chunks = split_chunks(text, 5000)
-    out_chunks = []
-    for chunk in chunks:
-        translated = call_model(chunk, translator, model, endpoint)
-        out_chunks.append(translated.strip())
-    result = "\n\n".join(out_chunks)
-    return restore(result, store)
-
-
-def split_chunks(text, max_len):
-    if len(text) <= max_len:
-        return [text]
-    parts = text.split("\n\n")
-    chunks, cur = [], ""
-    for p in parts:
-        if len(cur) + len(p) + 2 > max_len and cur:
-            chunks.append(cur)
-            cur = p
-        else:
-            cur = f"{cur}\n\n{p}" if cur else p
-    if cur:
-        chunks.append(cur)
-    return chunks
-
-
-def call_model(chunk, translator, model, endpoint):
-    prompt = PROMPT + "\n\n" + chunk
-    return call_model_direct(prompt, translator, model, endpoint)
+ABSOLUTE REQUIREMENTS - violating any is a critical failure:
+1. The input contains tokens starting with "@@P_", then digits, then "@@". These are placeholders.
+2. EVERY placeholder in the input MUST appear in the output.
+3. The number of placeholders in the output MUST be IDENTICAL to the input.
+4. NEVER delete, translate, modify, or reorder any placeholder.
+5. Everything else must be translated to Simplified Chinese.
+6. Preserve all Markdown structure: list markers, heading levels, blank lines, indentation.
+7. Output ONLY the translation. No explanations, notes, or commentary.
+"""
 
 
 def call_model_direct(prompt, translator, model, endpoint):
@@ -155,8 +136,90 @@ def call_model_direct(prompt, translator, model, endpoint):
     raise ValueError(f"未知翻译器: {translator}")
 
 
+def translate_ws_preserved(text, translator, model, endpoint):
+    lead_m = re.match(r"^(\s*)", text)
+    lead = lead_m.group(1) if lead_m else ""
+    trail_m = re.search(r"(\s*)$", text)
+    trail = trail_m.group(1) if trail_m else ""
+    end = len(text) - len(trail) if trail else len(text)
+    core = text[len(lead):end]
+    if not core.strip():
+        return text
+    translated = call_model_direct(
+        PROMPT + "\n\n" + core, translator, model, endpoint
+    ).strip()
+    return lead + translated + trail
+
+
+def translate_chunk_by_split(chunk, translator, model, endpoint):
+    parts = PLACEHOLDER_RE.split(chunk)
+    result = []
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            result.append(f"@@P_{part}@@")
+        else:
+            if part.strip():
+                result.append(translate_ws_preserved(part, translator, model, endpoint))
+            else:
+                result.append(part)
+    return "".join(result)
+
+
+def translate_chunk(chunk, translator, model, endpoint):
+    expected = sorted(int(m) for m in PLACEHOLDER_RE.findall(chunk))
+    if not expected:
+        return call_model_direct(
+            PROMPT + "\n\n" + chunk, translator, model, endpoint
+        ).strip()
+    for prompt_variant in (PROMPT, PROMPT_STRICT):
+        translated = call_model_direct(
+            prompt_variant + "\n\n" + chunk, translator, model, endpoint
+        )
+        found = sorted(int(m) for m in PLACEHOLDER_RE.findall(translated))
+        if found == expected:
+            return translated.strip()
+    print(f"⚠️ 占位符不匹配，降级拆分翻译 (期望 {len(expected)} 个)")
+    return translate_chunk_by_split(chunk, translator, model, endpoint).strip()
+
+
+def normalize_lists(text):
+    text = re.sub(r"^(#{1,6})(?=[^\s#])", r"\1 ", text, flags=re.M)
+    text = re.sub(r"^([ \t]*(?:[-*+]|\d+\.))(?=[^\s])", r"\1 ", text, flags=re.M)
+    return text
+
+
+def split_chunks(text, max_len):
+    if len(text) <= max_len:
+        return [text]
+    parts = text.split("\n\n")
+    chunks, cur = [], ""
+    for p in parts:
+        if len(cur) + len(p) + 2 > max_len and cur:
+            chunks.append(cur)
+            cur = p
+        else:
+            cur = f"{cur}\n\n{p}" if cur else p
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def translate_text(text, translator, model, endpoint):
+    text, store = protect(text)
+    if not text.strip():
+        return text
+    chunks = split_chunks(text, 5000)
+    out_chunks = []
+    for chunk in chunks:
+        translated = translate_chunk(chunk, translator, model, endpoint)
+        out_chunks.append(translated.strip())
+    result = "\n\n".join(out_chunks)
+    result = restore(result, store)
+    result = normalize_lists(result)
+    return result
+
+
 def translate_summary_title(text, translator, model, endpoint):
-    """翻译单个 SUMMARY 链接标题，输出纯文本。"""
     prompt = (
         "Translate the following English title to Simplified Chinese. "
         "Output ONLY the translation. "
@@ -167,7 +230,6 @@ def translate_summary_title(text, translator, model, endpoint):
     translated = call_model_direct(prompt, translator, model, endpoint).strip()
     translated = translated.replace("\n", " ").strip()
     translated = translated.strip("\"'`")
-    # 去掉可能的粗体/斜体包裹
     while len(translated) > 4 and (
         (translated.startswith("**") and translated.endswith("**"))
         or (translated.startswith("*") and translated.endswith("*"))
@@ -176,14 +238,12 @@ def translate_summary_title(text, translator, model, endpoint):
             translated = translated[2:-2].strip()
         else:
             translated = translated[1:-1].strip()
-    # 防止破坏链接语法的字符
     translated = translated.replace("[", "【").replace("]", "】")
     translated = translated.replace("(", "（").replace(")", "）")
     return translated or text
 
 
 def translate_summary(content, translator, model, endpoint):
-    """只替换 SUMMARY 行的链接文字，其余字符完全不动。"""
     def repl(m):
         prefix, text, suffix, tail = m.groups()
         translated = translate_summary_title(text, translator, model, endpoint)
