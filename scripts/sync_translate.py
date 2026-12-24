@@ -20,36 +20,37 @@ PLACEHOLDER_RE = re.compile(r"\{(\d+)\}")
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
-BODY_PROMPT = (
-    "Translate the following Markdown to Simplified Chinese.\n"
+BODY_SYSTEM = (
+    "You are a professional translator. "
+    "Translate the user's Markdown content from English to Simplified Chinese.\n"
     "Rules:\n"
-    "- Tokens wrapped in curly braces with a number inside are placeholders for protected content. "
-    "Keep every placeholder exactly as-is.\n"
+    "- Tokens wrapped in curly braces with a number inside are placeholders. Keep them exactly as-is.\n"
     "- Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.\n"
-    "- Output only the translated Markdown. No explanations, no notes, no preamble."
+    "- Output only the translation. No explanations, no notes, no preamble."
 )
 
-REF_ID_PROMPT = (
-    "Below are link reference identifiers from mdBook documentation. "
-    "Each identifier is used as link text in the body.\n"
-    "Translate each to a natural Simplified Chinese link label.\n"
+REF_ID_SYSTEM = (
+    "You are a professional translator. "
+    "The user gives you link reference identifiers from mdBook documentation. "
+    "Translate each identifier to a natural Simplified Chinese link label.\n"
     "Rules:\n"
-    "- Keep the leading numbering.\n"
+    "- Keep the leading numbering in your output.\n"
     "- Keep proper nouns unchanged: Rust, Markdown, MathJax, mdBook, GitHub, trpl.\n"
-    "- Keep code-like identifiers unchanged (trpl, init, index.hbs, etc.).\n"
-    "- Output ONE line per input line, format: N. translation\n"
-    "- No alternatives (搜索；查找), no explanations, no bracketed English."
+    "- Keep code-like identifiers unchanged (trpl, init, index.hbs).\n"
+    "- Output one line per input line, format: N. translation\n"
+    "- No alternatives, no explanations, no bracketed English."
 )
 
-SUMMARY_PROMPT = (
-    "This is the table of contents of an mdBook guide. "
-    "Each line is an English chapter title. Translate each to concise Simplified Chinese.\n"
+SUMMARY_SYSTEM = (
+    "You are a professional translator. "
+    "The user gives you chapter titles from the table of contents of an mdBook guide. "
+    "Translate each title to concise Simplified Chinese.\n"
     "Rules:\n"
-    "- Keep the leading numbering.\n"
-    "- ONE short Chinese title per line.\n"
+    "- Keep the leading numbering in your output.\n"
+    "- One short Chinese title per line.\n"
     "- Keep proper nouns unchanged: mdBook, Rust, MathJax, SUMMARY.md, index.hbs, init, Markdown.\n"
     "- No alternatives, no explanations, no bracketed English.\n"
-    "- Output ONE line per input line, format: N. translation"
+    "- Output one line per input line, format: N. translation"
 )
 
 PROMPT_ECHO_MARKERS = [
@@ -75,24 +76,28 @@ def has_english(text):
     return any(("a" <= c <= "z") or ("A" <= c <= "Z") for c in text)
 
 
-def call_model(prompt, translator, model, endpoint):
+def call_model(system_prompt, user_content, translator, model, endpoint):
     if translator == "mock":
-        return prompt.rsplit("\n\n", 1)[-1]
+        return user_content
     if translator == "ollama":
+        chat_endpoint = endpoint.replace("/api/generate", "/api/chat")
         payload = {
             "model": model,
-            "prompt": prompt,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
             "stream": False,
             "think": False,
         }
         req = urllib.request.Request(
-            endpoint,
+            chat_endpoint,
             data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json"},
         )
         with urllib.request.urlopen(req, timeout=600) as resp:
             data = json.loads(resp.read().decode())
-        return data.get("response", "")
+        return data.get("message", {}).get("content", "")
     raise ValueError(f"未知翻译器: {translator}")
 
 
@@ -118,7 +123,7 @@ def translate_ref_ids(text, translator, model, endpoint):
     unique_ids = list(dict.fromkeys(ids))
     numbered = "\n".join(f"{i+1}. {id_}" for i, id_ in enumerate(unique_ids))
     response = call_model(
-        REF_ID_PROMPT + "\n\n" + numbered, translator, model, endpoint
+        REF_ID_SYSTEM, numbered, translator, model, endpoint
     )
     parsed = parse_numbered(response, len(unique_ids))
     if len(parsed) < len(unique_ids):
@@ -159,7 +164,7 @@ def translate_summary(text, translator, model, endpoint):
 
     numbered = "\n".join(f"{i+1}. {t[2]}" for i, t in enumerate(items))
     response = call_model(
-        SUMMARY_PROMPT + "\n\n" + numbered, translator, model, endpoint
+        SUMMARY_SYSTEM, numbered, translator, model, endpoint
     )
     parsed = parse_numbered(response, len(items))
     if len(parsed) < len(items):
@@ -243,8 +248,12 @@ def translate_body(text, translator, model, endpoint):
         if not has_english(remaining):
             out.append(block)
             continue
-        prompt = BODY_PROMPT + "\n\n" + protected
-        translated = call_model(prompt, translator, model, endpoint).strip()
+        if len(remaining.strip()) < 30:
+            out.append(block)
+            continue
+        translated = call_model(
+            BODY_SYSTEM, protected, translator, model, endpoint
+        ).strip()
         if looks_like_prompt_echo(translated):
             print(f"    ⚠️ prompt echo detected, using original block")
             out.append(block)
