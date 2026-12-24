@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-8d1819b0.js";
+            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-f6fe08ae.js"></script>
+        <script src="../toc-fe778693.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,45 +184,36 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="for-developers"><a class="header" href="#for-developers">For developers</a></h1>
-<p>While <code>mdbook</code> is mainly used as a command line tool, you can also import the
-underlying libraries directly and use those to manage a book. It also has a fairly
-flexible plugin mechanism, allowing you to create your own custom tooling and
-consumers (often referred to as <em>backends</em>) if you need to do some analysis of
-the book or render it in a different format.</p>
-<p>The <em>For Developers</em> chapters are here to show you the more advanced usage of
-<code>mdbook</code>.</p>
-<p>The two main ways a developer can hook into the book’s build process are:</p>
+<p>虽然 <code>mdbook</code> 主要用作命令行工具，但你也可以直接导入其底层库并使用它们来管理一本书。它还具有相当灵活的插件机制，允许你创建自己的自定义工具和消费者（通常称为 <em>后端</em>），如果你需要对书进行一些分析或以不同的格式呈现书的内容的话。</p>
+<p><em>开发者指南</em>章节在这里展示了如何更高级地使用<code>mdbook</code>。</p>
+<p>开发者可以参与书籍构建过程的两种主要方式是：</p>
 <ul>
-<li><a href="preprocessors.html">Preprocessors</a></li>
-<li><a href="backends.html">Alternative Backends</a></li>
+<li><a href="preprocessors.html">预处理器</a></li>
+<li><a href="backends.html">替代后端</a></li>
 </ul>
 <h2 id="the-build-process"><a class="header" href="#the-build-process">The build process</a></h2>
-<p>The process of rendering a book project goes through several steps.</p>
+<p>渲染一个书项目的过程要经过几个步骤。</p>
 <ol>
-<li>Load the book
+<li>加载书籍
 <ul>
-<li>Parse the <code>book.toml</code>, falling back to the default <code>Config</code> if it doesn’t
-exist</li>
-<li>Load the book chapters into memory</li>
-<li>Discover which preprocessors/backends should be used</li>
+<li>解析 <code>book.toml</code>，如果不存在则回退到默认的 <code>Config</code></li>
+<li>将书籍章节加载到内存中</li>
+<li>发现应该使用哪些预处理器/后端</li>
 </ul>
 </li>
-<li>For each backend:
+<li>对每个后端：
 <ol>
-<li>Run all the preprocessors.</li>
-<li>Call the backend to render the processed result.</li>
+<li>运行所有预处理器。</li>
+<li>调用后端来渲染处理后的结果。</li>
 </ol>
 </li>
 </ol>
 <h2 id="using-mdbook-as-a-library"><a class="header" href="#using-mdbook-as-a-library">Using <code>mdbook</code> as a library</a></h2>
-<p>The <code>mdbook</code> binary is just a wrapper around the underlying mdBook crates,
-exposing their functionality as a command-line program. If you want to
-programmatically drive mdBook, you can use the <a href="https://crates.io/crates/mdbook-driver"><code>mdbook-driver</code></a> crate.
-This can be used to add your own functionality or tweak the build process.</p>
-<p>The easiest way to find out how to use the <code>mdbook-driver</code> crate is by looking at the
-<a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/">API Docs</a>. The top level documentation explains how one would use the
-<a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/struct.MDBook.html"><code>MDBook</code></a> type to load and build a book, while the <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/config/index.html">config</a> module gives a good
-explanation on the configuration system.</p>
+<p><code>mdbook</code>二进制文件只是一个围绕底层 mdBook crate 的包装器，
+将它们的功能作为命令行程序暴露出来。如果你想
+以编程方式驱动 mdBook，可以使用 <a href="https://crates.io/crates/mdbook-driver"><code>mdbook-driver</code></a> crate。
+这可以用来添加自己的功能或调整构建过程。</p>
+<p>了解如何使用 <code>mdbook-driver</code> crate 的最简单方法是查看 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/">API 文档</a>。顶层文档解释了如何使用 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/struct.MDBook.html">MDBook</a> 类型来加载和构建书籍，而 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/config/index.html">配置</a> 模块则对配置系统进行了良好的解释。</p>
 
                     </main>
 

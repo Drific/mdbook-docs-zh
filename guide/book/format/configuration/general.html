@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-8d1819b0.js";
+            window.path_to_searchindex_js = "../../searchindex-b57bd3ba.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-f6fe08ae.js"></script>
+        <script src="../../toc-fe778693.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,19 +184,19 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="general-configuration"><a class="header" href="#general-configuration">General configuration</a></h1>
-<p>You can configure the parameters for your book in the <em><strong>book.toml</strong></em> file.</p>
-<p>Here is an example of what a <em><strong>book.toml</strong></em> file might look like:</p>
+<p>你可以在 <em><strong>book.toml</strong></em> 文件中配置书籍的参数。</p>
+<p>以下是一个 <em><strong>book.toml</strong></em> 文件的示例：</p>
 <pre><code class="language-toml">[book]
-title = "Example book"
+title = "示例书籍"
 authors = ["John Doe"]
-description = "The example book covers examples."
+description = "这本示例书籍涵盖了示例。"
 
 [rust]
 edition = "2018"
 
-[build]
-build-dir = "my-example-book"
-create-missing = false
+[构建]
+构建目录 = "my-example-book"
+创建缺失目录 = false
 
 [preprocessor.index]
 
@@ -208,25 +208,19 @@ additional-css = ["custom.css"]
 [output.html.search]
 limit-results = 15
 </code></pre>
-<h2 id="supported-configuration-options"><a class="header" href="#supported-configuration-options">Supported configuration options</a></h2>
-<p>It is important to note that <strong>any</strong> relative path specified in the
-configuration will always be taken relative from the root of the book where the
-configuration file is located.</p>
+<h2 id="支持的配置选项"><a class="header" href="#支持的配置选项">支持的配置选项</a></h2>
+<p>需要注意的是，<strong>任何</strong>在配置中指定的相对路径都会相对于书籍根目录（即配置文件所在的位置）进行解析。</p>
 <h3 id="general-metadata"><a class="header" href="#general-metadata">General metadata</a></h3>
-<p>This is general information about your book.</p>
+<p>这是关于您书籍的一般信息。</p>
 <ul>
-<li><strong>title:</strong> The title of the book</li>
-<li><strong>authors:</strong> The author(s) of the book</li>
-<li><strong>description:</strong> A description for the book, which is added as meta
-information in the html <code>&lt;head&gt;</code> of each page</li>
-<li><strong>src:</strong> By default, the source directory is found in the directory named
-<code>src</code> directly under the root folder. But this is configurable with the <code>src</code>
-key in the configuration file.</li>
-<li><strong>language:</strong> The main language of the book, which is used as a language attribute <code>&lt;html lang="en"&gt;</code> for example.
-This is also used to derive the direction of text (RTL, LTR) within the book.</li>
-<li><strong>text-direction</strong>: The direction of text in the book: Left-to-right (LTR) or Right-to-left (RTL). Possible values: <code>ltr</code>, <code>rtl</code>.
-When not specified, the text direction is derived from the book’s <code>language</code> attribute.</li>
-<li><strong>logo:</strong> Path to a logo to displayed at the top of the navigation bar, relative to <code>&lt;book_root&gt;/&lt;src&gt;/</code>.</li>
+<li><strong>title:</strong> 书籍的标题</li>
+<li><strong>authors:</strong> 书籍的作者</li>
+<li><strong>description:</strong> 书籍的描述，作为每页 html <code>&lt;head&gt;</code> 中的元信息</li>
+<li><strong>src:</strong> 默认情况下，源目录位于根文件夹下直接命名的 <code>src</code> 文件夹中。但可以通过配置文件中的 <code>src</code> 键进行配置。</li>
+<li><strong>language:</strong> 书籍的主要语言，用作语言属性 <code>&lt;html lang="en"&gt;</code>，例如。这也用于在书籍中推导文本的方向（RTL，LTR）。</li>
+<li><strong>text-direction:</strong> 书籍中文本的方向：从左到右（LTR）或从右到左（RTL）。可能的值：<code>ltr</code>, <code>rtl</code>。
+如果未指定，文本方向将根据书籍的 <code>language</code> 属性推导。</li>
+<li><strong>logo:</strong> 显示在导航栏顶部的徽标路径，相对于 <code>&lt;book_root&gt;/&lt;src&gt;/</code>。</li>
 </ul>
 <p><strong>book.toml</strong></p>
 <pre><code class="language-toml">[book]
@@ -239,16 +233,13 @@ text-direction = "ltr"
 logo = "static/logo.svg"  # logo lives at `root/my-src/static/logo.svg`
 </code></pre>
 <h3 id="rust-options"><a class="header" href="#rust-options">Rust options</a></h3>
-<p>Options for the Rust language, relevant to running tests and playground
-integration.</p>
+<p>Rust语言与运行测试和playground集成相关的选项</p>
 <pre><code class="language-toml">[rust]
 edition = "2015"   # the default edition for code blocks
 </code></pre>
 <ul>
 <li>
-<p><strong>edition</strong>: Rust edition to use by default for the code snippets. Default
-is <code>"2015"</code>. Individual code blocks can be controlled with the <code>edition2015</code>,
-<code>edition2018</code>, <code>edition2021</code> or <code>edition2024</code> annotations, such as:</p>
+<p><strong>版本</strong>：代码片段默认使用的 Rust 版本。默认值为 <code>"2015"</code>。单个代码块可以通过 <code>edition2015</code>、<code>edition2018</code>、<code>edition2021</code> 或 <code>edition2024</code> 注解进行控制，例如：/no_think</p>
 <pre><code class="language-text">```rust,edition2015
 // This only works in 2015.
 let try = true;
@@ -257,7 +248,7 @@ let try = true;
 </li>
 </ul>
 <h3 id="build-options"><a class="header" href="#build-options">Build options</a></h3>
-<p>This controls the build process of your book.</p>
+<p>这控制着你书的构建过程。</p>
 <pre><code class="language-toml">[build]
 build-dir = "book"                # the directory where the output is placed
 create-missing = true             # whether or not to create missing pages
@@ -266,42 +257,26 @@ extra-watch-dirs = []             # directories to watch for triggering builds
 ignore = []                       # globs to ignore when building
 </code></pre>
 <ul>
-<li>
-<p><strong>build-dir:</strong> The directory to put the rendered book in. By default this is
-<code>book/</code> in the book’s root directory.
-This can overridden with the <code>--dest-dir</code> CLI option.</p>
-</li>
-<li>
-<p><strong>create-missing:</strong> By default, any missing files specified in <code>SUMMARY.md</code>
-will be created when the book is built (i.e. <code>create-missing = true</code>). If this
-is <code>false</code> then the build process will instead exit with an error if any files
-do not exist.</p>
-</li>
-<li>
-<p><strong>use-default-preprocessors:</strong> Disable the default preprocessors (of <code>links</code> &amp;
-<code>index</code>) by setting this option to <code>false</code>.</p>
-<p>If you have the same, and/or other preprocessors declared via their table
-of configuration, they will run instead.</p>
+<li><strong>build-dir:</strong> 生成的书籍将放置的目录。默认情况下，这是书籍根目录下的 <code>book/</code>。
+可以通过 <code>--dest-dir</code> CLI 选项覆盖此设置。</li>
+<li><strong>create-missing:</strong> 默认情况下，如果 <code>SUMMARY.md</code> 中指定了缺失的文件，构建书籍时（即 <code>create-missing = true</code>）会自动创建这些文件。如果设置为 <code>false</code>，则构建过程会在遇到任何缺失文件时退出并报错。</li>
+<li><strong>use-default-preprocessors:</strong> 通过将此选项设置为 <code>false</code> 来禁用默认预处理器（<code>links</code> 和 <code>index</code>）。</li>
+</ul>
+<p>如果你有相同的，和/或通过配置表声明的其他预处理器，它们将运行代替。</p>
 <ul>
-<li>For clarity, with no preprocessor configuration, the default <code>links</code> and
-<code>index</code> will run.</li>
-<li>Setting <code>use-default-preprocessors = false</code> will disable these
-default preprocessors from running.</li>
-<li>Adding <code>[preprocessor.links]</code>, for example, will ensure, regardless of
-<code>use-default-preprocessors</code> that <code>links</code> it will run.</li>
+<li>为了清晰起见，不进行预处理器配置时，默认的 <code>links</code> 和
+<code>index</code> 将会运行。
+<ul>
+<li>设置 <code>use-default-preprocessors = false</code> 将会禁用这些
+默认预处理器的运行。</li>
+<li>添加 <code>[preprocessor.links]</code>，例如，将确保无论
+<code>use-default-preprocessors</code> 是否启用，<code>links</code> 都会运行。</li>
 </ul>
 </li>
-<li>
-<p><strong>extra-watch-dirs</strong>: A list of paths to directories that will be watched in
-the <code>watch</code> and <code>serve</code> commands. Changes to files under these directories will
-trigger rebuilds. Useful if your book depends on files outside its <code>src</code> directory.</p>
-</li>
-<li>
-<p><strong>ignore</strong>: A list of globs that will be ignored when copying files from the source
-directory to the book’s output directory. All globs will be interpreted after preppending
-the source directory specified in the <code>[book]</code> config (<code>src/</code> by default).
-<code>mdbook</code> will panic if a glob is invalid.</p>
-</li>
+<li><strong>extra-watch-dirs</strong>：一个路径列表，用于指定在
+<code>watch</code> 和 <code>serve</code> 命令中要监视的目录。这些目录下的文件更改将触发重新构建。如果你的书依赖于其 <code>src</code> 目录之外的文件，这会很有用。</li>
+<li><strong>ignore</strong>：一个忽略模式列表，用于在从源目录复制文件到书的输出目录时忽略这些模式。所有模式将在预处理前加上
+<code>[book]</code> 配置中指定的源目录（默认为 <code>src/</code>）。如果模式无效，<code>mdbook</code> 将会 panic。</li>
 </ul>
 
                     </main>

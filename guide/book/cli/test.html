@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-8d1819b0.js";
+            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-f6fe08ae.js"></script>
+        <script src="../toc-fe778693.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,48 +184,36 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="the-test-command"><a class="header" href="#the-test-command">The test command</a></h1>
-<p>When writing a book, you sometimes need to automate some tests. For example,
-<a href="https://doc.rust-lang.org/stable/book/">The Rust Programming Book</a> uses a lot
-of code examples that could get outdated. Therefore it is very important for
-them to be able to automatically test these code examples.</p>
-<p>mdBook supports a <code>test</code> command that will run all available tests in a book. At
-the moment, only Rust tests are supported.</p>
-<h4 id="disable-tests-on-a-code-block"><a class="header" href="#disable-tests-on-a-code-block">Disable tests on a code block</a></h4>
-<p>rustdoc doesn’t test code blocks which contain the <code>ignore</code> attribute:</p>
+<p>在编写书籍时，有时需要自动化一些测试。例如，
+<a href="https://doc.rust-lang.org/stable/book/">Rust 编程书</a> 使用了很多代码示例，这些示例可能会过时。因此，能够自动测试这些代码示例非常重要。</p>
+<p>mdBook 支持一个 <code>test</code> 命令，该命令会在书中运行所有可用的测试。目前，仅支持 Rust 测试。</p>
+<h4 id="在代码块中禁用测试"><a class="header" href="#在代码块中禁用测试">在代码块中禁用测试</a></h4>
+<p>rustdoc 不会测试包含 <code>ignore</code> 属性的代码块：</p>
 <pre><code>```rust,ignore
 fn main() {}
 ```
 </code></pre>
-<p>rustdoc also doesn’t test code blocks which specify a language other than Rust:</p>
+<p>rustdoc 也不测试指定语言不是 Rust 的代码块：</p>
 <pre><code>```markdown
 **Foo**: _bar_
 ```
 </code></pre>
-<p>rustdoc <em>does</em> test code blocks which have no language specified:</p>
+<p>rustdoc <em>会</em> 测试未指定语言的代码块：</p>
 <pre><code>```
 This is going to cause an error!
 ```
 </code></pre>
 <h4 id="specify-a-directory"><a class="header" href="#specify-a-directory">Specify a directory</a></h4>
-<p>The <code>test</code> command can take a directory as an argument to use as the book’s root
-instead of the current working directory.</p>
+<p><code>test</code> 命令可以接受一个目录作为参数，用作书的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook test path/to/book
 </code></pre>
 <h4 id="--library-path"><a class="header" href="#--library-path"><code>--library-path</code></a></h4>
-<p>The <code>--library-path</code> (<code>-L</code>) option allows you to add directories to the library
-search path used by <code>rustdoc</code> when it builds and tests the examples. Multiple
-directories can be specified with multiple options (<code>-L foo -L bar</code>) or with a
-comma-delimited list (<code>-L foo,bar</code>). The path should point to the Cargo
-<a href="https://doc.rust-lang.org/cargo/guide/build-cache.html">build cache</a> <code>deps</code> directory that
-contains the build output of your project. For example, if your Rust project’s book is in a directory
-named <code>my-book</code>, the following command would include the crate’s dependencies when running <code>test</code>:</p>
+<p><code>--library-path</code> (<code>-L</code>)选项允许你将目录添加到<code>rustdoc</code>在构建和测试示例时使用的库搜索路径中。可以使用多个选项(<code>-L foo -L bar</code>)或使用逗号分隔的列表(<code>-L foo,bar</code>)来指定多个目录。路径应指向Cargo的<a href="https://doc.rust-lang.org/cargo/guide/build-cache.html">构建缓存</a> <code>deps</code>目录，该目录包含你项目的构建输出。例如，如果你的Rust项目的书在名为<code>my-book</code>的目录中，那么以下命令将在运行<code>test</code>时包含crate的依赖项：</p>
 <pre><code class="language-shell">mdbook test my-book -L target/debug/deps/
 </code></pre>
-<p>See the <code>rustdoc</code> command-line <a href="https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies">documentation</a>
-for more information.</p>
+<p>查看 <code>rustdoc</code> 命令行 <a href="https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies">文档</a> 获取更多信息。</p>
 <h4 id="--chapter"><a class="header" href="#--chapter"><code>--chapter</code></a></h4>
-<p>The <code>--chapter</code> (<code>-c</code>) option allows you to test a specific chapter of the
-book using the chapter name or the relative path to the chapter.</p>
+<p><code>--chapter</code> (<code>-c</code>) 选项允许您通过章节名称或相对于本书的路径来测试书中的特定章节。</p>
 
                     </main>
 

@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-8d1819b0.js";
+            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-f6fe08ae.js"></script>
+        <script src="../toc-fe778693.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,73 +184,83 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="creating-a-book"><a class="header" href="#creating-a-book">Creating a book</a></h1>
-<p>Once you have the <code>mdbook</code> CLI tool installed, you can use it to create and render a book.</p>
+<p>一旦你安装了 <code>mdbook</code> CLI 工具，就可以用它来创建和渲染一本书。</p>
 <h2 id="initializing-a-book"><a class="header" href="#initializing-a-book">Initializing a book</a></h2>
-<p>The <code>mdbook init</code> command will create a new directory containing an empty book for you to get started.
-Give it the name of the directory that you want to create:</p>
+<p><code>mdbook init</code>命令将为您创建一个包含空书的新目录，以便开始。<br>请输入您要创建的目录名称：</p>
 <pre><code class="language-sh">mdbook init my-first-book
 </code></pre>
-<p>It will ask a few questions before generating the book.
-After answering the questions, you can change the current directory into the new book:</p>
+<p>在生成书籍之前，它会询问几个问题。
+回答完问题后，您可以将当前目录更改为新生成的书籍目录：</p>
 <pre><code class="language-sh">cd my-first-book
 </code></pre>
-<p>There are several ways to render a book, but one of the easiest methods is to use the <code>serve</code> command, which will build your book and start a local webserver:</p>
+<p>渲染一本书有几种方法，但其中最容易的方法之一是使用 <code>serve</code> 命令，它将构建你的书并启动一个本地 web 服务器：</p>
 <pre><code class="language-sh">mdbook serve --open
 </code></pre>
-<p>The <code>--open</code> option will open your default web browser to view your new book.
-You can leave the server running even while you edit the content of the book, and <code>mdbook</code> will automatically rebuild the output <em>and</em> automatically refresh your web browser.</p>
-<p>Check out the <a href="../cli/index.html">CLI Guide</a> for more information about other <code>mdbook</code> commands and CLI options.</p>
+<p><code>--open</code>选项将会打开您的默认网页浏览器以查看您的新书。您可以在编辑书籍内容的同时继续运行服务器，<code>mdbook</code>将会自动重新构建输出<em>并</em>自动刷新您的网页浏览器。</p>
+<p>查看 <a href="../cli/index.html">CLI 指南</a> 以获取有关其他 <code>mdbook</code> 命令和 CLI 选项的更多信息。</p>
 <h2 id="anatomy-of-a-book"><a class="header" href="#anatomy-of-a-book">Anatomy of a book</a></h2>
-<p>A book is built from several files which define the settings and layout of the book.</p>
+<p>一本书由多个文件组成，这些文件定义了书的设置和布局。</p>
 <h3 id="booktoml"><a class="header" href="#booktoml"><code>book.toml</code></a></h3>
-<p>In the root of your book, there is a <code>book.toml</code> file which contains settings for describing how to build your book.
-This is written in the <a href="https://toml.io/">TOML markup language</a>.
-The default settings are usually good enough to get you started.
-When you are interested in exploring more features and options that mdBook provides, check out the <a href="../format/configuration/index.html">Configuration chapter</a> for more details.</p>
-<p>A very basic <code>book.toml</code> can be as simple as this:</p>
+<p>在你的书的根目录中，有一个 <code>book.toml</code> 文件，其中包含用于描述如何构建你的书的设置。
+这是用 <a href="https://toml.io/">TOML 标记语言</a> 编写的。
+默认设置通常足以让你开始。
+当你想了解更多 mdBook 提供的功能和选项时，请查看 <a href="../format/configuration/index.html">配置章节</a> 以获取更多详细信息。</p>
+<p>一个非常基础的<code>book.toml</code>可以简单到如下这样：</p>
 <pre><code class="language-toml">[book]
 title = "My First Book"
 </code></pre>
 <h3 id="summarymd"><a class="header" href="#summarymd"><code>SUMMARY.md</code></a></h3>
-<p>The next major part of a book is the summary file located at <code>src/SUMMARY.md</code>.
-This file contains a list of all the chapters in the book.
-Before a chapter can be viewed, it must be added to this list.</p>
-<p>Here’s a basic summary file with a few chapters:</p>
+<p>书籍的下一部分是位于 <code>src/SUMMARY.md</code> 的摘要文件。
+此文件包含书籍中所有章节的列表。
+在章节可以被查看之前，必须将其添加到此列表中。</p>
+<p>这里是一个包含几个章节的基本摘要文件：</p>
 <pre><code class="language-md"># Summary
 
 [Introduction](README.md)
 
-- [My First Chapter](my-first-chapter.md)
-- [Nested example](nested/README.md)
-    - [Sub-chapter](nested/sub-chapter.md)
-</code></pre>
-<p>Try opening up <code>src/SUMMARY.md</code> in your editor and adding a few chapters.
-If any of the chapter files do not exist, <code>mdbook</code> will automatically create them for you.</p>
-<p>For more details on other formatting options for the summary file, check out the <a href="../format/summary.html">Summary chapter</a>.</p>
-<h3 id="source-files"><a class="header" href="#source-files">Source files</a></h3>
-<p>The content of your book is all contained in the <code>src</code> directory.
-Each chapter is a separate Markdown file.
-Typically, each chapter starts with a level 1 heading with the title of the chapter.</p>
-<pre><code class="language-md"># My First Chapter
+- [我的第一章](my-first-chapter.md)
+- [嵌套示例](nested/README.md)
+    - [子章节](nested/sub-chapter.md)
 
-Fill out your content here.
+尝试在你的编辑器中打开 `src/SUMMARY.md`，并添加几个章节。
+如果任何章节文件不存在，`mdbook` 会自动为你创建它们。
+
+如需了解摘要文件的其他格式化选项的详细信息，请查看[摘要章节](../format/summary.md)。
+
+### Source files
+
+你书籍的内容全部包含在 `src` 目录中。
+每一章都是一个独立的 Markdown 文件。
+通常，每一章以一个一级标题开始，标题是该章的标题。
+
+```md
+# My First Chapter
+
+在此填写您的内容。
+
+文件的精确布局由你决定。
+文件的组织方式将对应生成的 HTML 文件，因此请记住文件布局是每个章节 URL 的一部分。
+
+在`mdbook serve`命令运行期间，您可以打开任意一章的文件并开始编辑。
+每次保存文件后，`mdbook`将重新构建书籍并刷新您的网页浏览器。
+
+查看 [Markdown 章节](../format/markdown.md) 以获取有关格式化您章节内容的更多信息。
+
+`src`目录中的所有其他文件都将包含在输出中。  
+因此，如果您有图片或其他静态文件，只需将它们包含在`src`目录中的某个位置即可。
+
+## Publishing a book
+
+一旦你写完了你的书，你可能希望将它托管在某个地方，让其他人可以查看。
+第一步是构建书籍的输出。
+这可以通过在包含 `book.toml` 文件的同一目录中运行 `mdbook build` 命令来完成：
+
+```sh
+mdbook build
 </code></pre>
-<p>The precise layout of the files is up to you.
-The organization of the files will correspond to the HTML files generated, so keep in mind that the file layout is part of the URL of each chapter.</p>
-<p>While the <code>mdbook serve</code> command is running, you can open any of the chapter files and start editing them.
-Each time you save the file, <code>mdbook</code> will rebuild the book and refresh your web browser.</p>
-<p>Check out the <a href="../format/markdown.html">Markdown chapter</a> for more information on formatting the content of your chapters.</p>
-<p>All other files in the <code>src</code> directory will be included in the output.
-So if you have images or other static files, just include them somewhere in the <code>src</code> directory.</p>
-<h2 id="publishing-a-book"><a class="header" href="#publishing-a-book">Publishing a book</a></h2>
-<p>Once you’ve written your book, you may want to host it somewhere for others to view.
-The first step is to build the output of the book.
-This can be done with the <code>mdbook build</code> command in the same directory where the <code>book.toml</code> file is located:</p>
-<pre><code class="language-sh">mdbook build
-</code></pre>
-<p>This will generate a directory named <code>book</code> which contains the HTML content of your book.
-You can then place this directory on any web server to host it.</p>
-<p>For more information about publishing and deploying, check out the <a href="../continuous-integration.html">Continuous Integration chapter</a> for more.</p>
+<p>这将生成一个名为 <code>book</code> 的目录，其中包含您书籍的 HTML 内容。
+然后您可以将此目录放置在任何网络服务器上以托管它。</p>
+<p>如需了解有关发布和部署的更多信息，请查看<a href="../continuous-integration.html">持续集成章节</a>。</p>
 
                     </main>
 
