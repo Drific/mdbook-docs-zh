@@ -2,8 +2,6 @@ name: Sync and Build Guide
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 3 * * *"
 
 concurrency:
   group: sync-build-guide
