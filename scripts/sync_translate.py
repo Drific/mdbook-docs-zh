@@ -22,12 +22,31 @@ SUMMARY_HEADING_RE = re.compile(r"^(#{1,6}\s+)(.+)$", re.M)
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
-TRANSLATE_PROMPT = """把下面的 Markdown 翻译成简体中文。
-只输出译文，不要任何解释、注释或说明。
-保持所有 {数字} 形式的占位符不变。"""
+TRANSLATE_PROMPT = (
+    "Translate the following Markdown to Simplified Chinese. "
+    "Keep every placeholder like {0}, {1}, {2} unchanged. "
+    "Output only the translation, with no prefix, suffix, or explanation."
+)
 
-TITLE_PROMPT = """把下面的英文翻译成简体中文。
-只输出译文。不要引号、星号、括号、句号，不要解释。"""
+TITLE_PROMPT = (
+    "Translate the English title below to Simplified Chinese. "
+    "Give ONE concise translation as plain text. "
+    "No quotes, brackets, asterisks, or explanation."
+)
+
+PROMPT_ECHO_PATTERNS = [
+    re.compile(r"^\s*只输出译文[：:]\s*"),
+    re.compile(r"^\s*译文[：:]\s*"),
+    re.compile(r"^\s*翻译[：:]\s*"),
+    re.compile(r"^\s*翻译结果[：:]\s*"),
+    re.compile(r"^\s*Translation[：:]\s*", re.I),
+    re.compile(r"^\s*Output[：:]\s*", re.I),
+]
+
+GIBBERISH_MARKERS = [
+    "说明：", "翻译如下", "以下是", "注：", "注意：",
+    "请提供", "由于您", "我无法", "根据您", "如果您能",
+]
 
 
 def run(cmd, cwd=None, check=True):
@@ -87,12 +106,18 @@ def call_model_direct(prompt, translator, model, endpoint):
     raise ValueError(f"未知翻译器: {translator}")
 
 
+def strip_prompt_echo(text):
+    for pat in PROMPT_ECHO_PATTERNS:
+        text = pat.sub("", text, count=1)
+    return text.lstrip()
+
+
 def is_gibberish(original, translated):
     if not translated.strip():
         return True
     if len(translated) > len(original) * 3 + 200:
         return True
-    for word in ["说明：", "翻译如下", "以下是", "注：", "注意：", "请提供", "由于您", "我无法"]:
+    for word in GIBBERISH_MARKERS:
         if word in translated and word not in original:
             return True
     if original.count("**") > 0 and translated.count("**") != original.count("**"):
@@ -109,8 +134,15 @@ def translate_block(block, translator, model, endpoint):
 
     prompt = TRANSLATE_PROMPT + "\n\n" + text
     translated = call_model_direct(prompt, translator, model, endpoint).strip()
+    translated = strip_prompt_echo(translated)
 
     if is_gibberish(text, translated):
+        return block
+
+    input_ph = sorted(PLACEHOLDER_RE.findall(text))
+    output_ph = sorted(PLACEHOLDER_RE.findall(translated))
+    if input_ph != output_ph:
+        print(f"  占位符不一致 (in={len(input_ph)} out={len(output_ph)})，退回原文")
         return block
 
     restored = restore(translated, store)
@@ -131,12 +163,20 @@ def translate_title(text, translator, model, endpoint):
     prompt = TITLE_PROMPT + "\n\n" + text
     translated = call_model_direct(prompt, translator, model, endpoint).strip()
     translated = translated.replace("\n", " ").strip()
+    translated = strip_prompt_echo(translated)
     translated = translated.strip("\"'`")
     while len(translated) > 4 and (
         (translated.startswith("**") and translated.endswith("**"))
         or (translated.startswith("*") and translated.endswith("*"))
     ):
-        translated = translated[2:-2].strip() if translated.startswith("**") else translated[1:-1].strip()
+        translated = (
+            translated[2:-2].strip()
+            if translated.startswith("**")
+            else translated[1:-1].strip()
+        )
+    if len(translated) > len(text) * 3 + 10:
+        print(f"  标题过长，退回原文: {text[:30]}")
+        return text
     translated = translated.replace("[", "【").replace("]", "】")
     translated = translated.replace("(", "（").replace(")", "）")
     return translated or text
