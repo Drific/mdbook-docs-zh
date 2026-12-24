@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>预处理器（Preprocessors） - mdBook Documentation</title>
+        <title>预处理器 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-391f8e54.js";
+            window.path_to_searchindex_js = "../searchindex-198e7750.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-8437782d.js"></script>
+        <script src="../toc-d83c6678.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -488,6 +488,14 @@ if __name__ == '__main__':
     # we are done with the book's modification, we can just print it to stdout, 
     print(json.dumps(book))
 </code></pre>
+<h2 id="logging"><a class="header" href="#logging">Logging</a></h2>
+<p>You can plug your preprocessor output to the MdBook’s logger, as shown by the <a href="https://github.com/rust-lang/mdBook/tree/main/examples/log-preprocessor/">log-preprocessor example</a>:</p>
+<pre><code class="language-rust ignore">fn run(&amp;self, _ctx: &amp;PreprocessorContext, book: Book) -&gt; Result&lt;Book&gt; {
+    init_logger();
+    info!("It works");
+    warn!("It works");
+    Ok(book)
+}</code></pre>
 
                     </main>
 
