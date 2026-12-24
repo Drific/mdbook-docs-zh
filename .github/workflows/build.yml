@@ -5,13 +5,19 @@ on:
   schedule:
     - cron: "0 3 * * *"
 
+concurrency:
+  group: sync-build-guide
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
-  build:
+  sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 15
+    outputs:
+      indices: ${{ steps.plan.outputs.indices }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,19 +28,171 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Sync guide from upstream
+        run: python scripts/sync_translate.py --mode sync
+
+      - name: Plan batches
+        id: plan
+        run: |
+          if [ -f .changed_md_files ]; then
+            N=$(wc -l < .changed_md_files)
+          else
+            N=0
+          fi
+          if [ "$N" -eq 0 ]; then
+            INDICES="[]"
+          else
+            COUNT=$(( (N + 6) / 7 ))
+            INDICES=$(seq 0 $((COUNT - 1)) | jq -R . | jq -sc .)
+          fi
+          echo "indices=$INDICES" >> $GITHUB_OUTPUT
+          echo "Total files: $N, Batches: $INDICES"
+
+      - name: Pack sync state
+        run: tar -czf sync-state.tar.gz guide .changed_md_files .latest_build_source_commit
+
+      - name: Upload sync state
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-state
+          path: sync-state.tar.gz
+          retention-days: 1
+
+  translate:
+    needs: sync
+    if: needs.sync.outputs.indices != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        index: ${{ fromJSON(needs.sync.outputs.indices) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download sync state
+        uses: actions/download-artifact@v4
+        with:
+          name: sync-state
+          path: .
+
+      - name: Extract sync state
+        run: tar -xzf sync-state.tar.gz
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ollama
+        run: curl -fsSL https://ollama.com/install.sh | sh
+
+      - name: Start ollama and pull model
+        run: |
+          ollama serve &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 1
+          done
+          ollama pull qwen3:8b
+
+      - name: Extract slice
+        id: slice
+        run: |
+          START=$(( ${{ matrix.index }} * 7 + 1 ))
+          END=$(( ${{ matrix.index }} * 7 + 7 ))
+          sed -n "${START},${END}p" .changed_md_files > slice-files.txt
+          cat slice-files.txt
+          echo "---"
+          FILES=$(tr '\n' ',' < slice-files.txt | sed 's/,$//')
+          echo "files=$FILES" >> $GITHUB_OUTPUT
+
+      - name: Translate slice
+        run: |
+          python scripts/sync_translate.py --mode translate \
+            --translator ollama --model qwen3:8b \
+            --endpoint http://127.0.0.1:11434/api/generate \
+            --force-files "${{ steps.slice.outputs.files }}"
+
+      - name: Pack translated slice
+        run: |
+          FILES=$(cat slice-files.txt)
+          tar --ignore-failed-read -czf translated-${{ matrix.index }}.tar.gz $FILES slice-files.txt
+
+      - name: Upload translated slice
+        uses: actions/upload-artifact@v4
+        with:
+          name: translated-${{ matrix.index }}
+          path: translated-${{ matrix.index }}.tar.gz
+          retention-days: 1
+
+  build:
+    needs: [sync, translate]
+    if: |
+      always() &&
+      needs.sync.result == 'success' &&
+      (needs.translate.result == 'success' || needs.translate.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download sync state
+        uses: actions/download-artifact@v4
+        with:
+          name: sync-state
+          path: .
+
+      - name: Extract sync state
+        run: tar -xzf sync-state.tar.gz
+
+      - name: Download translated slices
+        if: needs.translate.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: translated-*
+          merge-multiple: true
+          path: /tmp/slices
+
+      - name: Apply translated slices
+        if: needs.translate.result == 'success'
+        run: |
+          for tar in /tmp/slices/*.tar.gz; do
+            tar -xzf "$tar" -C .
+          done
+          rm -f slice-files.txt
+
+      - name: Clear changed_md_files
+        run: |
+          rm -f .changed_md_files
+          touch .changed_md_files
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Sync
-        run: python scripts/sync_translate.py --mode sync
+      - name: Fetch upstream at pinned commit
+        run: |
+          git remote add upstream https://github.com/rust-lang/mdBook.git || true
+          COMMIT=$(cat .latest_build_source_commit)
+          git fetch upstream "$COMMIT"
+          echo "BUILD_COMMIT=$COMMIT" >> $GITHUB_ENV
 
       - name: Prepare build environment
         run: |
           mkdir -p /tmp/mdbook-build
-          git archive upstream/main | tar -x -C /tmp/mdbook-build
+          git archive "$BUILD_COMMIT" | tar -x -C /tmp/mdbook-build
           rm -rf /tmp/mdbook-build/guide
           cp -r guide /tmp/mdbook-build/guide
-          cp .changed_md_files /tmp/mdbook-build/
 
       - name: Cache cargo
         uses: actions/cache@v4
@@ -43,27 +201,9 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             /tmp/mdbook-build/target
-          key: ${{ runner.os }}-mdbook-target-${{ hashFiles('.latest_build_source_commit') }}
+          key: ${{ runner.os }}-mdbook-target
           restore-keys: |
             ${{ runner.os }}-mdbook-target-
-
-
-      - name: Install ollama
-        run: curl -fsSL https://ollama.com/install.sh | sh
-
-      - name: Pull model
-        run: |
-          ollama serve &
-          for i in $(seq 1 30); do
-            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
-            sleep 1
-          done
-          ollama pull qwen3:8b
-          ollama list
-
-      - name: Translate
-        working-directory: /tmp/mdbook-build
-        run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator ollama --model qwen3:8b --endpoint http://127.0.0.1:11434/api/generate --max-files 3
 
       - name: Install guide-helper
         working-directory: /tmp/mdbook-build
