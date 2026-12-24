@@ -23,7 +23,8 @@ SYMLINK_MODE = "120000"
 BODY_PROMPT = (
     "Translate the following Markdown to Simplified Chinese.\n"
     "Rules:\n"
-    "- Placeholders like {0}, {1}, {2} represent protected content. Keep them EXACTLY as-is.\n"
+    "- Tokens wrapped in curly braces with a number inside are placeholders for protected content. "
+    "Keep every placeholder exactly as-is.\n"
     "- Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.\n"
     "- Output only the translated Markdown. No explanations, no notes, no preamble."
 )
@@ -50,6 +51,17 @@ SUMMARY_PROMPT = (
     "- No alternatives, no explanations, no bracketed English.\n"
     "- Output ONE line per input line, format: N. translation"
 )
+
+PROMPT_ECHO_MARKERS = [
+    "专有名词保持不变",
+    "仅输出",
+    "不要解释",
+    "占位符表示受保护",
+    "Keep proper nouns",
+    "Output only",
+    "No explanations",
+    "No preamble",
+]
 
 SUMMARY_HEADING_RE = re.compile(r"^(#{1,6}\s+)(.+)$", re.M)
 SUMMARY_LINK_TITLE_RE = re.compile(r"\[([^\]]+)\](?=\()")
@@ -82,6 +94,10 @@ def call_model(prompt, translator, model, endpoint):
             data = json.loads(resp.read().decode())
         return data.get("response", "")
     raise ValueError(f"未知翻译器: {translator}")
+
+
+def looks_like_prompt_echo(translated):
+    return sum(1 for m in PROMPT_ECHO_MARKERS if m in translated) >= 2
 
 
 def parse_numbered(text, count):
@@ -229,6 +245,10 @@ def translate_body(text, translator, model, endpoint):
             continue
         prompt = BODY_PROMPT + "\n\n" + protected
         translated = call_model(prompt, translator, model, endpoint).strip()
+        if looks_like_prompt_echo(translated):
+            print(f"    ⚠️ prompt echo detected, using original block")
+            out.append(block)
+            continue
         missing = [i for i in range(len(store)) if f"{{{i}}}" not in translated]
         if missing:
             print(f"    ⚠️ placeholder missing: {missing[:5]}")
