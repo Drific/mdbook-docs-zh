@@ -7,38 +7,44 @@ import subprocess
 import sys
 import urllib.request
 
+STYLE_SCRIPT_RE = re.compile(r"<(style|script)\b[^>]*>.*?</\1>", re.S | re.I)
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
-STYLE_SCRIPT_RE = re.compile(r"<(style|script)\b[^>]*>.*?</\1>", re.S | re.I)
 TEMPLATE_RE = re.compile(r"\{\{[^}]+\}\}")
-REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:[^\n]+", re.M)
+REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S.*)$", re.M)
 HTML_TAG_RE = re.compile(r"<[^>]+>")
-LINK_URL_RE = re.compile(r"\]\([^)\n]*\)")
-REF_FULL_RE = re.compile(r"\[[^\]]+\]\[[^\]]*\]")
-BOLD_RE = re.compile(r"\*\*")
+LINK_RE = re.compile(r"(!?\[[^\]]*\])(\([^)\n]*\))")
+REF_FULL_RE = re.compile(r"\[[^\]]+\]\[([^\]]*)\]")
+REF_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\(|\[|\{)")
 PLACEHOLDER_RE = re.compile(r"\{(\d+)\}")
-SUMMARY_HEADING_RE = re.compile(r"^(#{1,6}\s+)(.+)$", re.M)
-SUMMARY_LINK_TEXT_RE = re.compile(r"\[([^\]]+)\](?=\()")
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
 BODY_PROMPT = (
-    "Translate the following Markdown to Simplified Chinese.\n"
+    "You are translating an mdBook documentation guide from English to Simplified Chinese.\n"
+    "\n"
     "Rules:\n"
-    "- Keep {0}, {1}, ... placeholders unchanged.\n"
-    "- Keep proper nouns like mdBook, Rust, Markdown, GitHub unchanged.\n"
-    "- Output only the translation, no explanation."
+    "- Translate ALL English text, including link text and heading titles.\n"
+    "- Placeholders like {0}, {1} wrap URLs and code. Keep them EXACTLY as-is.\n"
+    "- For reference-style links, the identifier inside [] in the body and the identifier\n"
+    "  before ':' in the definition line MUST be translated to the SAME Chinese text.\n"
+    "  Example:\n"
+    "    body: \"See [search] for details.\"\n"
+    "    def:  \"[search]: guide/reading.md\"\n"
+    "    → translated:\n"
+    "    body: \"参见 [搜索] 了解详情。\"\n"
+    "    def:  \"[搜索]: {0}\"\n"
+    "  Do NOT translate only one side.\n"
+    "- Preserve all Markdown syntax: **bold**, *italic*, # headings, - lists, > blockquotes.\n"
+    "- Do NOT add or remove ** markers or any other formatting.\n"
+    "- Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init.\n"
+    "- Output only the translated Markdown. No explanations, no notes, no preamble."
 )
 
-SUMMARY_PROMPT = (
-    "Below is the table of contents of an mdBook guide. "
-    "Each line is an English chapter title. Translate each into Simplified Chinese.\n"
-    "Rules:\n"
-    "- Give ONE short Chinese title per line.\n"
-    "- Keep the leading numbering (1., 2., ...).\n"
-    "- Keep proper nouns like mdBook, Rust, MathJax, SUMMARY.md, index.hbs, init unchanged.\n"
-    "- Do NOT add alternatives (e.g. \"安装；设置\"), explanations, or bracketed English.\n"
-    "- Output exactly one line per input line, in the same order."
+SUMMARY_CONTEXT = (
+    "This file is SUMMARY.md, the table of contents of an mdBook guide. "
+    "Each link is a chapter title. Give ONE concise Chinese title per link, "
+    "no alternatives like '安装；设置', no bracketed English.\n\n"
 )
 
 
@@ -84,11 +90,16 @@ def protect_block(block):
     text = CODE_FENCE_RE.sub(lambda m: ph(m.group(0)), text)
     text = INLINE_CODE_RE.sub(lambda m: ph(m.group(0)), text)
     text = TEMPLATE_RE.sub(lambda m: ph(m.group(0)), text)
-    text = REF_DEF_RE.sub(lambda m: ph(m.group(0)), text)
+
+    def sub_ref_def(m):
+        return f"[{m.group(1)}]: {ph(m.group(2))}"
+    text = REF_DEF_RE.sub(sub_ref_def, text)
+
     text = HTML_TAG_RE.sub(lambda m: ph(m.group(0)), text)
-    text = LINK_URL_RE.sub(lambda m: ph(m.group(0)), text)
-    text = REF_FULL_RE.sub(lambda m: ph(m.group(0)), text)
-    text = BOLD_RE.sub(lambda m: ph(m.group(0)), text)
+
+    def sub_link(m):
+        return m.group(1) + ph(m.group(2))
+    text = LINK_RE.sub(sub_link, text)
     return text, store
 
 
@@ -101,82 +112,63 @@ def restore(text, store):
     return PLACEHOLDER_RE.sub(repl, text)
 
 
-def translate_body(text, translator, model, endpoint):
+def check_dangling_refs(translated):
+    trans_defs = {m.group(1).strip().lower() for m in REF_DEF_RE.finditer(translated)}
+    if not trans_defs:
+        return
+    for m in REF_SHORT_RE.finditer(translated):
+        id_ = m.group(1).strip().lower()
+        if id_ in trans_defs:
+            continue
+        if len(id_) > 20 and (" " in id_ or any(c in "。，！？" for c in id_)):
+            continue
+        print(f"    ⚠️ dangling ref [{m.group(1)}] (defs: {sorted(trans_defs)[:5]})")
+    for m in REF_FULL_RE.finditer(translated):
+        id_ = m.group(1).strip().lower()
+        if id_ and id_ not in trans_defs:
+            print(f"    ⚠️ dangling full ref [{m.group(1)}]")
+
+
+def translate_body(text, translator, model, endpoint, is_summary=False):
     blocks = text.split("\n\n")
     out = []
+    context = SUMMARY_CONTEXT if is_summary else ""
+
     for block in blocks:
         if not block.strip():
             out.append(block)
             continue
+
         protected, store = protect_block(block)
         remaining = PLACEHOLDER_RE.sub("", protected)
         if not has_english(remaining):
             out.append(block)
             continue
 
-        prompt = BODY_PROMPT + "\n\n" + protected
+        prompt = context + BODY_PROMPT + "\n\n" + protected
         translated = call_model(prompt, translator, model, endpoint).strip()
 
         missing = [i for i in range(len(store)) if f"{{{i}}}" not in translated]
         if missing:
             print(f"    ⚠️ placeholder missing: {missing[:5]}")
 
-        out.append(restore(translated, store))
-    return "\n\n".join(out)
+        if block.count("**") != translated.count("**"):
+            print(f"    ⚠️ bold count: {block.count('**')} → {translated.count('**')}")
 
+        restored = restore(translated, store)
+        out.append(restored)
 
-def translate_summary(text, translator, model, endpoint):
-    items = []
-    for m in SUMMARY_HEADING_RE.finditer(text):
-        title = m.group(2).strip()
-        if has_english(title):
-            items.append((m.start(2), m.end(2), title))
-    for m in SUMMARY_LINK_TEXT_RE.finditer(text):
-        title = m.group(1).strip()
-        if has_english(title) and not title.startswith("#"):
-            items.append((m.start(1), m.end(1), title))
-    items.sort()
-
-    if not items:
-        return text
-
-    numbered = "\n".join(f"{i + 1}. {t[2]}" for i, t in enumerate(items))
-    response = call_model(
-        SUMMARY_PROMPT + "\n\n" + numbered, translator, model, endpoint
-    )
-
-    translations = {}
-    for line in response.splitlines():
-        m = re.match(r"^\s*(\d+)\s*[.、)．]\s*(.+)$", line)
-        if m:
-            idx = int(m.group(1)) - 1
-            if 0 <= idx < len(items):
-                translations[idx] = m.group(2).strip()
-
-    print(f"    SUMMARY: {len(items)} titles, parsed {len(translations)} translations")
-    for i in range(len(items)):
-        if i not in translations:
-            print(f"    ⚠️ missing: {items[i][2]!r}")
-
-    result = text
-    for i in range(len(items) - 1, -1, -1):
-        start, end, orig = items[i]
-        trans = translations.get(i)
-        if not trans or trans == orig:
-            continue
-        trans = trans.strip('"\'`“”')
-        trans = re.sub(r"^[\u4e00-\u9fffA-Za-z]+[：:]\s*", "", trans)
-        result = result[:start] + trans + result[end:]
+    result = "\n\n".join(out)
+    if is_summary:
+        check_dangling_refs(result)
     return result
 
 
 def translate_file(rel, translator, model, endpoint):
     with open(rel, encoding="utf-8") as f:
         content = f.read()
-    if os.path.basename(rel) == "SUMMARY.md":
-        translated = translate_summary(content, translator, model, endpoint)
-    else:
-        translated = translate_body(content, translator, model, endpoint)
+    is_summary = os.path.basename(rel) == "SUMMARY.md"
+    translated = translate_body(content, translator, model, endpoint, is_summary)
     with open(rel, "w", encoding="utf-8") as f:
         f.write(translated)
 
