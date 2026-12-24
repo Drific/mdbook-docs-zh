@@ -21,31 +21,38 @@ MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
 BODY_PROMPT = (
-    "You are translating an mdBook documentation guide from English to Simplified Chinese.\n"
-    "\n"
+    "Translate the following Markdown to Simplified Chinese.\n"
     "Rules:\n"
-    "- Translate ALL English text, including link text and heading titles.\n"
-    "- Placeholders like {0}, {1} wrap URLs and code. Keep them EXACTLY as-is.\n"
-    "- For reference-style links, the identifier inside [] in the body and the identifier\n"
-    "  before ':' in the definition line MUST be translated to the SAME Chinese text.\n"
-    "  Example:\n"
-    "    body: \"See [search] for details.\"\n"
-    "    def:  \"[search]: guide/reading.md\"\n"
-    "    → translated:\n"
-    "    body: \"参见 [搜索] 了解详情。\"\n"
-    "    def:  \"[搜索]: {0}\"\n"
-    "  Do NOT translate only one side.\n"
-    "- Preserve all Markdown syntax: **bold**, *italic*, # headings, - lists, > blockquotes.\n"
-    "- Do NOT add or remove ** markers or any other formatting.\n"
-    "- Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init.\n"
+    "- Placeholders like {0}, {1}, {2} represent protected content. Keep them EXACTLY as-is.\n"
+    "- Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.\n"
     "- Output only the translated Markdown. No explanations, no notes, no preamble."
 )
 
-SUMMARY_CONTEXT = (
-    "This file is SUMMARY.md, the table of contents of an mdBook guide. "
-    "Each link is a chapter title. Give ONE concise Chinese title per link, "
-    "no alternatives like '安装；设置', no bracketed English.\n\n"
+REF_ID_PROMPT = (
+    "Below are link reference identifiers from mdBook documentation. "
+    "Each identifier is used as link text in the body.\n"
+    "Translate each to a natural Simplified Chinese link label.\n"
+    "Rules:\n"
+    "- Keep the leading numbering.\n"
+    "- Keep proper nouns unchanged: Rust, Markdown, MathJax, mdBook, GitHub, trpl.\n"
+    "- Keep code-like identifiers unchanged (trpl, init, index.hbs, etc.).\n"
+    "- Output ONE line per input line, format: N. translation\n"
+    "- No alternatives (搜索；查找), no explanations, no bracketed English."
 )
+
+SUMMARY_PROMPT = (
+    "This is the table of contents of an mdBook guide. "
+    "Each line is an English chapter title. Translate each to concise Simplified Chinese.\n"
+    "Rules:\n"
+    "- Keep the leading numbering.\n"
+    "- ONE short Chinese title per line.\n"
+    "- Keep proper nouns unchanged: mdBook, Rust, MathJax, SUMMARY.md, index.hbs, init, Markdown.\n"
+    "- No alternatives, no explanations, no bracketed English.\n"
+    "- Output ONE line per input line, format: N. translation"
+)
+
+SUMMARY_HEADING_RE = re.compile(r"^(#{1,6}\s+)(.+)$", re.M)
+SUMMARY_LINK_TITLE_RE = re.compile(r"\[([^\]]+)\](?=\()")
 
 
 def run(cmd, cwd=None, check=True):
@@ -77,7 +84,89 @@ def call_model(prompt, translator, model, endpoint):
     raise ValueError(f"未知翻译器: {translator}")
 
 
-def protect_block(block):
+def parse_numbered(text, count):
+    result = {}
+    for line in text.splitlines():
+        m = re.match(r"^\s*(\d+)\s*[.、)．]\s*(.+)$", line)
+        if m:
+            idx = int(m.group(1)) - 1
+            if 0 <= idx < count:
+                result[idx] = m.group(2).strip()
+    return result
+
+
+def translate_ref_ids(text, translator, model, endpoint):
+    ids = [m.group(1) for m in REF_DEF_RE.finditer(text)]
+    if not ids:
+        return text
+    unique_ids = list(dict.fromkeys(ids))
+    numbered = "\n".join(f"{i+1}. {id_}" for i, id_ in enumerate(unique_ids))
+    response = call_model(
+        REF_ID_PROMPT + "\n\n" + numbered, translator, model, endpoint
+    )
+    parsed = parse_numbered(response, len(unique_ids))
+    if len(parsed) < len(unique_ids):
+        print(f"    ⚠️ ref ids: {len(unique_ids)} expected, {len(parsed)} parsed")
+    result = text
+    for i, orig in enumerate(unique_ids):
+        trans = parsed.get(i)
+        if not trans:
+            continue
+        trans = trans.strip('"\'`“”')
+        if trans == orig:
+            continue
+        result = re.sub(
+            rf"^\[{re.escape(orig)}\]:", f"[{trans}]:", result, flags=re.M
+        )
+        result = re.sub(
+            rf"\[{re.escape(orig)}\](?!\(|\[|\{{)", f"[{trans}]", result
+        )
+    return result
+
+
+def translate_summary(text, translator, model, endpoint):
+    items = []
+    for m in SUMMARY_HEADING_RE.finditer(text):
+        title = m.group(2).strip()
+        if title.lower() == "summary":
+            continue
+        if has_english(title):
+            items.append((m.start(2), m.end(2), title))
+    for m in SUMMARY_LINK_TITLE_RE.finditer(text):
+        title = m.group(1).strip()
+        if has_english(title):
+            items.append((m.start(1), m.end(1), title))
+    items.sort()
+
+    if not items:
+        return text
+
+    numbered = "\n".join(f"{i+1}. {t[2]}" for i, t in enumerate(items))
+    response = call_model(
+        SUMMARY_PROMPT + "\n\n" + numbered, translator, model, endpoint
+    )
+    parsed = parse_numbered(response, len(items))
+    if len(parsed) < len(items):
+        print(f"    ⚠️ summary: {len(items)} expected, {len(parsed)} parsed")
+        for i in range(len(items)):
+            if i not in parsed:
+                print(f"        missing: {items[i][2]!r}")
+
+    result = text
+    for i in range(len(items) - 1, -1, -1):
+        start, end, orig = items[i]
+        trans = parsed.get(i)
+        if not trans:
+            continue
+        trans = trans.strip('"\'`“”')
+        trans = re.sub(r"^[\u4e00-\u9fffA-Za-z]+[：:]\s*", "", trans)
+        if not trans or trans == orig:
+            continue
+        result = result[:start] + trans + result[end:]
+    return result
+
+
+def protect_block(block, ref_ids):
     store = []
 
     def ph(s):
@@ -100,6 +189,19 @@ def protect_block(block):
     def sub_link(m):
         return m.group(1) + ph(m.group(2))
     text = LINK_RE.sub(sub_link, text)
+
+    def ph_short(m):
+        if m.group(1).strip().lower() in ref_ids:
+            return ph(m.group(0))
+        return m.group(0)
+    text = REF_SHORT_RE.sub(ph_short, text)
+
+    def ph_full(m):
+        if m.group(1).strip().lower() in ref_ids:
+            return ph(m.group(0))
+        return m.group(0)
+    text = REF_FULL_RE.sub(ph_full, text)
+
     return text, store
 
 
@@ -112,63 +214,36 @@ def restore(text, store):
     return PLACEHOLDER_RE.sub(repl, text)
 
 
-def check_dangling_refs(translated):
-    trans_defs = {m.group(1).strip().lower() for m in REF_DEF_RE.finditer(translated)}
-    if not trans_defs:
-        return
-    for m in REF_SHORT_RE.finditer(translated):
-        id_ = m.group(1).strip().lower()
-        if id_ in trans_defs:
-            continue
-        if len(id_) > 20 and (" " in id_ or any(c in "。，！？" for c in id_)):
-            continue
-        print(f"    ⚠️ dangling ref [{m.group(1)}] (defs: {sorted(trans_defs)[:5]})")
-    for m in REF_FULL_RE.finditer(translated):
-        id_ = m.group(1).strip().lower()
-        if id_ and id_ not in trans_defs:
-            print(f"    ⚠️ dangling full ref [{m.group(1)}]")
-
-
-def translate_body(text, translator, model, endpoint, is_summary=False):
+def translate_body(text, translator, model, endpoint):
+    all_ref_ids = {m.group(1).strip().lower() for m in REF_DEF_RE.finditer(text)}
     blocks = text.split("\n\n")
     out = []
-    context = SUMMARY_CONTEXT if is_summary else ""
-
     for block in blocks:
         if not block.strip():
             out.append(block)
             continue
-
-        protected, store = protect_block(block)
+        protected, store = protect_block(block, all_ref_ids)
         remaining = PLACEHOLDER_RE.sub("", protected)
         if not has_english(remaining):
             out.append(block)
             continue
-
-        prompt = context + BODY_PROMPT + "\n\n" + protected
+        prompt = BODY_PROMPT + "\n\n" + protected
         translated = call_model(prompt, translator, model, endpoint).strip()
-
         missing = [i for i in range(len(store)) if f"{{{i}}}" not in translated]
         if missing:
             print(f"    ⚠️ placeholder missing: {missing[:5]}")
-
-        if block.count("**") != translated.count("**"):
-            print(f"    ⚠️ bold count: {block.count('**')} → {translated.count('**')}")
-
-        restored = restore(translated, store)
-        out.append(restored)
-
-    result = "\n\n".join(out)
-    if is_summary:
-        check_dangling_refs(result)
-    return result
+        out.append(restore(translated, store))
+    return "\n\n".join(out)
 
 
 def translate_file(rel, translator, model, endpoint):
     with open(rel, encoding="utf-8") as f:
         content = f.read()
-    is_summary = os.path.basename(rel) == "SUMMARY.md"
-    translated = translate_body(content, translator, model, endpoint, is_summary)
+    if os.path.basename(rel) == "SUMMARY.md":
+        translated = translate_summary(content, translator, model, endpoint)
+    else:
+        translated = translate_ref_ids(content, translator, model, endpoint)
+        translated = translate_body(translated, translator, model, endpoint)
     with open(rel, "w", encoding="utf-8") as f:
         f.write(translated)
 
