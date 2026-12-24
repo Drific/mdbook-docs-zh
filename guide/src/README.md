@@ -1,4 +1,4 @@
-# Introduction
+## 引言
 
 <style>
     .mdbook-version {
@@ -14,24 +14,24 @@
 </style>
 
 <div class="mdbook-version">
-Version: {{ mdbook-version }}
+版本：{{ mdbook-version }}
 </div>
 
 **mdBook** is a command line tool to create books with Markdown.
 It is ideal for creating product or API documentation, tutorials, course materials or anything that requires a clean,
 easily navigable and customizable presentation.
 
-* Lightweight [Markdown] syntax helps you focus more on your content
-* Integrated [search] support
-* Color [syntax highlighting] for code blocks for many different languages
-* [Theme] files allow customizing the formatting of the output
-* [Preprocessors] can provide extensions for custom syntax and modifying content
-* [Backends] can render the output to multiple formats
-* Written in [Rust] for speed, safety, and simplicity
-* Automated testing of [Rust code samples]
+* 轻量级的 Markdown 语法，让你能够更专注于文本内容本身。  
+* 内置搜索功能。  
+* 对多种语言的代码块提供颜色高亮显示效果。  
+* 通过主题文件可以自定义输出内容的格式。  
+* 预处理器能够支持自定义语法格式及对内容进行修改。  
+* 后端支持将输出结果转换为多种格式。  
+* 采用 Rust 语言编写，具备高效性、安全性和简洁性。  
+* 对 Rust 代码示例进行了自动化测试。
 
-This guide is an example of what mdBook produces.
-mdBook is used by the Rust programming language project, and [The Rust Programming Language][trpl] book is another fine example of mdBook in action.
+本指南展示了 mdBook 的实际应用效果。  
+Rust 编程语言项目就使用了 mdBook；而 [The Rust Programming Language][trpl] 这本书则是 mdBook 的另一个优秀应用实例。
 
 [Markdown]: format/markdown.md
 [search]: guide/reading.md#search
@@ -45,14 +45,8 @@ mdBook is used by the Rust programming language project, and [The Rust Programmi
 
 ## Contributing
 
-mdBook is free and open source. You can find the source code on
-[GitHub](https://github.com/rust-lang/mdBook) and issues and feature requests can be posted on
-the [GitHub issue tracker](https://github.com/rust-lang/mdBook/issues). mdBook relies on the community to fix bugs and
-add features: if you'd like to contribute, please read
-the [CONTRIBUTING](https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md) guide and consider opening
-a [pull request](https://github.com/rust-lang/mdBook/pulls).
+mdBook 是一款免费且开源的项目。你可以在其官方网站 [GitHub](https://github.com/rust-lang/mdBook) 上找到源代码；如果有任何问题或功能需求，也可以在 [GitHub issue tracker](https://github.com/rust-lang/mdBook/issues) 上提出。mdBook 的开发依赖于社区的共同努力——无论是修复漏洞还是添加新功能。如果你愿意为该项目做出贡献，请先阅读相关文档（[CONTRIBUTING](https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md)），并考虑提交一个 issue（[pull request](https://github.com/rust-lang/mdBook/pulls)）。
 
-## License
+## 许可证
 
-The mdBook source and documentation are released under
-the [Mozilla Public License v2.0](https://www.mozilla.org/MPL/2.0/).
+mdBook 的源代码及其相关文档是根据 [Mozilla Public License v2.0](https://www.mozilla.org/MPL/2.0/) 协议发布的。
