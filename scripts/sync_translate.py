@@ -14,38 +14,23 @@ INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 TEMPLATE_RE = re.compile(r"\{\{[^}]+\}\}")
 REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:[^\n]+", re.M)
 HTML_TAG_RE = re.compile(r"<[^>]+>")
-LINK_RE = re.compile(r"!?\[[^\]]*\]\([^)\n]+\)")
+LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\n]*)(\))")
 REF_FULL_RE = re.compile(r"\[[^\]]+\]\[[^\]]*\]")
-REF_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\()")
-SUMMARY_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
-SUMMARY_HEADING_RE = re.compile(r"^(#{1,6}\s+)(.+)$", re.M)
+REF_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\(|\{)")
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
 TRANSLATE_PROMPT = (
-    "Translate the following Markdown to Simplified Chinese. "
-    "Keep every placeholder like {0}, {1}, {2} unchanged. "
-    "Output only the translation, with no prefix, suffix, or explanation."
-)
-
-TITLE_PROMPT = (
-    "Translate the English title below to Simplified Chinese. "
-    "Give ONE concise translation as plain text. "
-    "No quotes, brackets, asterisks, or explanation."
+    "Translate to Simplified Chinese. "
+    "Preserve {0}, {1}, {2} placeholders and Markdown syntax (**, ##, -, []())."
 )
 
 PROMPT_ECHO_PATTERNS = [
-    re.compile(r"^\s*只输出译文[：:]\s*"),
-    re.compile(r"^\s*译文[：:]\s*"),
-    re.compile(r"^\s*翻译[：:]\s*"),
-    re.compile(r"^\s*翻译结果[：:]\s*"),
-    re.compile(r"^\s*Translation[：:]\s*", re.I),
-    re.compile(r"^\s*Output[：:]\s*", re.I),
+    re.compile(r"^\s*(?:只输出译文|译文|翻译结果|翻译|Translation|Output)\s*[：:]\s*", re.I),
 ]
 
 GIBBERISH_MARKERS = [
-    "说明：", "翻译如下", "以下是", "注：", "注意：",
-    "请提供", "由于您", "我无法", "根据您", "如果您能",
+    "说明：", "翻译如下", "以下是", "请提供", "由于您", "我无法", "根据您",
 ]
 
 
@@ -69,7 +54,7 @@ def protect(text):
     text = TEMPLATE_RE.sub(lambda m: ph(m.group(0)), text)
     text = REF_DEF_RE.sub(lambda m: ph(m.group(0)), text)
     text = HTML_TAG_RE.sub(lambda m: ph(m.group(0)), text)
-    text = LINK_RE.sub(lambda m: ph(m.group(0)), text)
+    text = LINK_RE.sub(lambda m: m.group(1) + ph(m.group(2)) + m.group(3), text)
     text = REF_FULL_RE.sub(lambda m: ph(m.group(0)), text)
 
     def ph_ref(m):
@@ -108,21 +93,10 @@ def call_model_direct(prompt, translator, model, endpoint):
 
 def strip_prompt_echo(text):
     for pat in PROMPT_ECHO_PATTERNS:
-        text = pat.sub("", text, count=1)
-    return text.lstrip()
-
-
-def is_gibberish(original, translated):
-    if not translated.strip():
-        return True
-    if len(translated) > len(original) * 3 + 200:
-        return True
-    for word in GIBBERISH_MARKERS:
-        if word in translated and word not in original:
-            return True
-    if original.count("**") > 0 and translated.count("**") != original.count("**"):
-        return True
-    return False
+        m = pat.match(text)
+        if m:
+            return text[m.end():].lstrip(), m.group(0)
+    return text, None
 
 
 def translate_block(block, translator, model, endpoint):
@@ -134,73 +108,34 @@ def translate_block(block, translator, model, endpoint):
 
     prompt = TRANSLATE_PROMPT + "\n\n" + text
     translated = call_model_direct(prompt, translator, model, endpoint).strip()
-    translated = strip_prompt_echo(translated)
 
-    if is_gibberish(text, translated):
-        return block
+    cleaned, echo = strip_prompt_echo(translated)
+    if echo:
+        print(f"    ⚠️ stripped echo: {echo[:40]!r}")
+        translated = cleaned
+
+    for word in GIBBERISH_MARKERS:
+        if word in translated and word not in block:
+            print(f"    ⚠️ suspicious marker: {word!r}")
+            break
 
     input_ph = sorted(PLACEHOLDER_RE.findall(text))
     output_ph = sorted(PLACEHOLDER_RE.findall(translated))
     if input_ph != output_ph:
-        print(f"  占位符不一致 (in={len(input_ph)} out={len(output_ph)})，退回原文")
-        return block
+        print(f"    ⚠️ placeholder mismatch: in={len(input_ph)} out={len(output_ph)}")
+
+    if text.count("**") != translated.count("**"):
+        print(f"    ⚠️ bold mismatch: in={text.count('**')} out={translated.count('**')}")
 
     restored = restore(translated, store)
     if PLACEHOLDER_RE.search(restored):
-        return block
+        print(f"    ⚠️ unresolved placeholders remain after restore")
     return restored
 
 
 def translate_text(text, translator, model, endpoint):
     blocks = text.split("\n\n")
     return "\n\n".join(translate_block(b, translator, model, endpoint) for b in blocks)
-
-
-def translate_title(text, translator, model, endpoint):
-    text = text.strip()
-    if not text:
-        return text
-    prompt = TITLE_PROMPT + "\n\n" + text
-    translated = call_model_direct(prompt, translator, model, endpoint).strip()
-    translated = translated.replace("\n", " ").strip()
-    translated = strip_prompt_echo(translated)
-    translated = translated.strip("\"'`")
-    while len(translated) > 4 and (
-        (translated.startswith("**") and translated.endswith("**"))
-        or (translated.startswith("*") and translated.endswith("*"))
-    ):
-        translated = (
-            translated[2:-2].strip()
-            if translated.startswith("**")
-            else translated[1:-1].strip()
-        )
-    if len(translated) > len(text) * 3 + 10:
-        print(f"  标题过长，退回原文: {text[:30]}")
-        return text
-    translated = translated.replace("[", "【").replace("]", "】")
-    translated = translated.replace("(", "（").replace(")", "）")
-    return translated or text
-
-
-def translate_summary(content, translator, model, endpoint):
-    def repl_link(m):
-        title = m.group(1).strip()
-        if not title or title.startswith("#"):
-            return m.group(0)
-        translated = translate_title(title, translator, model, endpoint)
-        return f"[{translated}]({m.group(2)})"
-
-    content = SUMMARY_LINK_RE.sub(repl_link, content)
-
-    def repl_heading(m):
-        title = m.group(2).strip()
-        if not title:
-            return m.group(0)
-        translated = translate_title(title, translator, model, endpoint)
-        return m.group(1) + translated
-
-    content = SUMMARY_HEADING_RE.sub(repl_heading, content)
-    return content
 
 
 def git_show(ref, path):
@@ -268,10 +203,7 @@ def do_sync(repo_root, changes, changed_files_path):
 def translate_one(rel, args):
     with open(rel, encoding="utf-8") as f:
         content = f.read()
-    if os.path.basename(rel) == "SUMMARY.md":
-        translated = translate_summary(content, args.translator, args.model, args.endpoint)
-    else:
-        translated = translate_text(content, args.translator, args.model, args.endpoint)
+    translated = translate_text(content, args.translator, args.model, args.endpoint)
     with open(rel, "w", encoding="utf-8") as f:
         f.write(translated)
 
@@ -302,11 +234,11 @@ def do_translate(args):
         if not os.path.exists(rel):
             print(f"跳过（不存在）: {rel}")
             continue
+        print(f"翻译: {rel}")
         try:
             translate_one(rel, args)
-            print(f"翻译: {rel}")
         except Exception as e:
-            print(f"失败: {rel}: {e}")
+            print(f"  失败: {e}")
     if persist:
         with open(changed_file, "w", encoding="utf-8") as f:
             for rel in remaining:
