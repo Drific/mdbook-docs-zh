@@ -7,38 +7,71 @@ import subprocess
 import sys
 import urllib.request
 
-PLACEHOLDER_RE = re.compile(r"\{(\d+)\}")
-STYLE_SCRIPT_RE = re.compile(r"<(style|script)\b[^>]*>.*?</\1>", re.S | re.I)
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+STYLE_SCRIPT_RE = re.compile(r"<(style|script)\b[^>]*>.*?</\1>", re.S | re.I)
 TEMPLATE_RE = re.compile(r"\{\{[^}]+\}\}")
 REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:[^\n]+", re.M)
 HTML_TAG_RE = re.compile(r"<[^>]+>")
-LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\n]*)(\))")
+LINK_URL_RE = re.compile(r"\]\([^)\n]*\)")
 REF_FULL_RE = re.compile(r"\[[^\]]+\]\[[^\]]*\]")
-REF_SHORT_RE = re.compile(r"\[([^\]]+)\](?!\(|\{)")
+BOLD_RE = re.compile(r"\*\*")
+PLACEHOLDER_RE = re.compile(r"\{(\d+)\}")
+SUMMARY_HEADING_RE = re.compile(r"^(#{1,6}\s+)(.+)$", re.M)
+SUMMARY_LINK_TEXT_RE = re.compile(r"\[([^\]]+)\](?=\()")
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
-TRANSLATE_PROMPT = (
-    "Translate to Simplified Chinese. "
-    "Preserve {0}, {1}, {2} placeholders and Markdown syntax (**, ##, -, []())."
+BODY_PROMPT = (
+    "Translate the following Markdown to Simplified Chinese.\n"
+    "Rules:\n"
+    "- Keep {0}, {1}, ... placeholders unchanged.\n"
+    "- Keep proper nouns like mdBook, Rust, Markdown, GitHub unchanged.\n"
+    "- Output only the translation, no explanation."
 )
 
-PROMPT_ECHO_PATTERNS = [
-    re.compile(r"^\s*(?:只输出译文|译文|翻译结果|翻译|Translation|Output)\s*[：:]\s*", re.I),
-]
-
-GIBBERISH_MARKERS = [
-    "说明：", "翻译如下", "以下是", "请提供", "由于您", "我无法", "根据您",
-]
+SUMMARY_PROMPT = (
+    "Below is the table of contents of an mdBook guide. "
+    "Each line is an English chapter title. Translate each into Simplified Chinese.\n"
+    "Rules:\n"
+    "- Give ONE short Chinese title per line.\n"
+    "- Keep the leading numbering (1., 2., ...).\n"
+    "- Keep proper nouns like mdBook, Rust, MathJax, SUMMARY.md, index.hbs, init unchanged.\n"
+    "- Do NOT add alternatives (e.g. \"安装；设置\"), explanations, or bracketed English.\n"
+    "- Output exactly one line per input line, in the same order."
+)
 
 
 def run(cmd, cwd=None, check=True):
     return subprocess.run(cmd, cwd=cwd, check=check, text=True, capture_output=True)
 
 
-def protect(text):
+def has_english(text):
+    return any(("a" <= c <= "z") or ("A" <= c <= "Z") for c in text)
+
+
+def call_model(prompt, translator, model, endpoint):
+    if translator == "mock":
+        return prompt.rsplit("\n\n", 1)[-1]
+    if translator == "ollama":
+        payload = {
+            "model": model,
+            "prompt": prompt,
+            "stream": False,
+            "think": False,
+        }
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            data = json.loads(resp.read().decode())
+        return data.get("response", "")
+    raise ValueError(f"未知翻译器: {translator}")
+
+
+def protect_block(block):
     store = []
 
     def ph(s):
@@ -46,23 +79,16 @@ def protect(text):
         store.append(s)
         return f"{{{idx}}}"
 
-    ref_ids = {m.group(1).strip().lower() for m in REF_DEF_RE.finditer(text)}
-
+    text = block
     text = STYLE_SCRIPT_RE.sub(lambda m: ph(m.group(0)), text)
     text = CODE_FENCE_RE.sub(lambda m: ph(m.group(0)), text)
     text = INLINE_CODE_RE.sub(lambda m: ph(m.group(0)), text)
     text = TEMPLATE_RE.sub(lambda m: ph(m.group(0)), text)
     text = REF_DEF_RE.sub(lambda m: ph(m.group(0)), text)
     text = HTML_TAG_RE.sub(lambda m: ph(m.group(0)), text)
-    text = LINK_RE.sub(lambda m: m.group(1) + ph(m.group(2)) + m.group(3), text)
+    text = LINK_URL_RE.sub(lambda m: ph(m.group(0)), text)
     text = REF_FULL_RE.sub(lambda m: ph(m.group(0)), text)
-
-    def ph_ref(m):
-        if m.group(1).strip().lower() in ref_ids:
-            return ph(m.group(0))
-        return m.group(0)
-
-    text = REF_SHORT_RE.sub(ph_ref, text)
+    text = BOLD_RE.sub(lambda m: ph(m.group(0)), text)
     return text, store
 
 
@@ -75,67 +101,84 @@ def restore(text, store):
     return PLACEHOLDER_RE.sub(repl, text)
 
 
-def call_model_direct(prompt, translator, model, endpoint):
-    if translator == "mock":
-        return prompt.rsplit("\n\n", 1)[-1]
-    if translator == "ollama":
-        payload = {"model": model, "prompt": prompt, "stream": False}
-        req = urllib.request.Request(
-            endpoint,
-            data=json.dumps(payload).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=600) as resp:
-            data = json.loads(resp.read().decode())
-        return data.get("response", "")
-    raise ValueError(f"未知翻译器: {translator}")
-
-
-def strip_prompt_echo(text):
-    for pat in PROMPT_ECHO_PATTERNS:
-        m = pat.match(text)
-        if m:
-            return text[m.end():].lstrip(), m.group(0)
-    return text, None
-
-
-def translate_block(block, translator, model, endpoint):
-    if not block.strip():
-        return block
-    text, store = protect(block)
-    if not text.strip() or PLACEHOLDER_RE.fullmatch(text.strip()):
-        return block
-
-    prompt = TRANSLATE_PROMPT + "\n\n" + text
-    translated = call_model_direct(prompt, translator, model, endpoint).strip()
-
-    cleaned, echo = strip_prompt_echo(translated)
-    if echo:
-        print(f"    ⚠️ stripped echo: {echo[:40]!r}")
-        translated = cleaned
-
-    for word in GIBBERISH_MARKERS:
-        if word in translated and word not in block:
-            print(f"    ⚠️ suspicious marker: {word!r}")
-            break
-
-    input_ph = sorted(PLACEHOLDER_RE.findall(text))
-    output_ph = sorted(PLACEHOLDER_RE.findall(translated))
-    if input_ph != output_ph:
-        print(f"    ⚠️ placeholder mismatch: in={len(input_ph)} out={len(output_ph)}")
-
-    if text.count("**") != translated.count("**"):
-        print(f"    ⚠️ bold mismatch: in={text.count('**')} out={translated.count('**')}")
-
-    restored = restore(translated, store)
-    if PLACEHOLDER_RE.search(restored):
-        print(f"    ⚠️ unresolved placeholders remain after restore")
-    return restored
-
-
-def translate_text(text, translator, model, endpoint):
+def translate_body(text, translator, model, endpoint):
     blocks = text.split("\n\n")
-    return "\n\n".join(translate_block(b, translator, model, endpoint) for b in blocks)
+    out = []
+    for block in blocks:
+        if not block.strip():
+            out.append(block)
+            continue
+        protected, store = protect_block(block)
+        remaining = PLACEHOLDER_RE.sub("", protected)
+        if not has_english(remaining):
+            out.append(block)
+            continue
+
+        prompt = BODY_PROMPT + "\n\n" + protected
+        translated = call_model(prompt, translator, model, endpoint).strip()
+
+        missing = [i for i in range(len(store)) if f"{{{i}}}" not in translated]
+        if missing:
+            print(f"    ⚠️ placeholder missing: {missing[:5]}")
+
+        out.append(restore(translated, store))
+    return "\n\n".join(out)
+
+
+def translate_summary(text, translator, model, endpoint):
+    items = []
+    for m in SUMMARY_HEADING_RE.finditer(text):
+        title = m.group(2).strip()
+        if has_english(title):
+            items.append((m.start(2), m.end(2), title))
+    for m in SUMMARY_LINK_TEXT_RE.finditer(text):
+        title = m.group(1).strip()
+        if has_english(title) and not title.startswith("#"):
+            items.append((m.start(1), m.end(1), title))
+    items.sort()
+
+    if not items:
+        return text
+
+    numbered = "\n".join(f"{i + 1}. {t[2]}" for i, t in enumerate(items))
+    response = call_model(
+        SUMMARY_PROMPT + "\n\n" + numbered, translator, model, endpoint
+    )
+
+    translations = {}
+    for line in response.splitlines():
+        m = re.match(r"^\s*(\d+)\s*[.、)．]\s*(.+)$", line)
+        if m:
+            idx = int(m.group(1)) - 1
+            if 0 <= idx < len(items):
+                translations[idx] = m.group(2).strip()
+
+    print(f"    SUMMARY: {len(items)} titles, parsed {len(translations)} translations")
+    for i in range(len(items)):
+        if i not in translations:
+            print(f"    ⚠️ missing: {items[i][2]!r}")
+
+    result = text
+    for i in range(len(items) - 1, -1, -1):
+        start, end, orig = items[i]
+        trans = translations.get(i)
+        if not trans or trans == orig:
+            continue
+        trans = trans.strip('"\'`“”')
+        trans = re.sub(r"^[\u4e00-\u9fffA-Za-z]+[：:]\s*", "", trans)
+        result = result[:start] + trans + result[end:]
+    return result
+
+
+def translate_file(rel, translator, model, endpoint):
+    with open(rel, encoding="utf-8") as f:
+        content = f.read()
+    if os.path.basename(rel) == "SUMMARY.md":
+        translated = translate_summary(content, translator, model, endpoint)
+    else:
+        translated = translate_body(content, translator, model, endpoint)
+    with open(rel, "w", encoding="utf-8") as f:
+        f.write(translated)
 
 
 def git_show(ref, path):
@@ -200,14 +243,6 @@ def do_sync(repo_root, changes, changed_files_path):
     print(f"记录变更 md: 新增 {len(changed_md)} 个，队列共 {len(merged)} 个")
 
 
-def translate_one(rel, args):
-    with open(rel, encoding="utf-8") as f:
-        content = f.read()
-    translated = translate_text(content, args.translator, args.model, args.endpoint)
-    with open(rel, "w", encoding="utf-8") as f:
-        f.write(translated)
-
-
 def do_translate(args):
     changed_file = args.changed_files
     if args.force_files:
@@ -236,7 +271,7 @@ def do_translate(args):
             continue
         print(f"翻译: {rel}")
         try:
-            translate_one(rel, args)
+            translate_file(rel, args.translator, args.model, args.endpoint)
         except Exception as e:
             print(f"  失败: {e}")
     if persist:

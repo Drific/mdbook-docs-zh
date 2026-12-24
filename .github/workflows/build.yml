@@ -54,13 +54,16 @@ jobs:
       - name: Pull model
         run: |
           ollama serve &
-          sleep 5
-          ollama pull hf.co/notcaleb/Hunyuan-MT-7B-Q4_K_M-GGUF:Q4_K_M
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 1
+          done
+          ollama pull qwen3:8b
           ollama list
 
       - name: Translate
         working-directory: /tmp/mdbook-build
-        run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator ollama --model hf.co/notcaleb/Hunyuan-MT-7B-Q4_K_M-GGUF:Q4_K_M --endpoint http://127.0.0.1:11434/api/generate --max-files 3
+        run: python ${{ github.workspace }}/scripts/sync_translate.py --mode translate --translator ollama --model qwen3:8b --endpoint http://127.0.0.1:11434/api/generate --max-files 3
 
       - name: Install guide-helper
         working-directory: /tmp/mdbook-build
