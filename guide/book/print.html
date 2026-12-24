@@ -38,10 +38,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cda7ae59.js";
+            window.path_to_searchindex_js = "searchindex-e1fa476f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-ca373dd4.js"></script>
+        <script src="toc-87e2435d.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="介绍"><a class="header" href="#介绍">介绍</a></h1>
+                        <h1 id="引言"><a class="header" href="#引言">引言</a></h1>
 <style>
     .mdbook-version {
         position: absolute;
@@ -198,211 +198,33 @@
 版本: 0.5.4
 </div>
 
-<p><strong>mdBook</strong> 是一个命令行工具，用于使用 Markdown 创建书籍。<br>它非常适合用于创建产品或 API 文档、教程、课程材料或任何需要整洁、易于导航和可定制展示的内容。</p>
+<p><strong>mdBook</strong> 是一个命令行工具，用于使用 Markdown 创建书籍。<br>它非常适合用于创建产品或 API 文档、教程、课程材料或任何需要干净、易于导航和可定制的展示内容。</p>
 <ul>
-<li>轻量级的 <a href="#markdown">Markdown</a> 语法可帮助您更专注于内容</li>
+<li>轻量级 <a href="#markdown">Markdown</a> 语法可以帮助您更专注于内容</li>
 <li>集成 [搜索] 支持</li>
-<li>为许多不同语言的代码块提供 [语法高亮] 颜色</li>
-<li>[主题] 文件允许自定义输出格式</li>
-<li>[预处理器] 可以提供自定义语法扩展和修改内容</li>
+<li>为多种不同语言的代码块提供 [语法高亮] 颜色</li>
+<li>[主题] 文件允许自定义输出的格式</li>
+<li>[预处理器] 可以提供自定义语法和修改内容的扩展</li>
 <li>[后端] 可以将输出渲染为多种格式</li>
 <li>用 <a href="https://www.rust-lang.org/">Rust</a> 编写，以实现速度、安全性和简洁性</li>
 <li>[Rust 代码示例] 的自动化测试</li>
 </ul>
-<p>本指南是 mdBook 生成内容的一个示例。
-Rust 编程语言项目使用 mdBook，<a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> 书是另一个 mdBook 应用的典范。</p>
-<h2 id="参与贡献"><a class="header" href="#参与贡献">参与贡献</a></h2>
-<p>mdBook 是免费且开源的。您可以在
-<a href="https://github.com/rust-lang/mdBook">GitHub</a> 上找到源代码，问题和功能请求可以发布在
-<a href="https://github.com/rust-lang/mdBook/issues">GitHub issue tracker</a> 上。mdBook 依赖于社区来修复错误和
-添加功能：如果您想贡献，请阅读
-<a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> 指南，并考虑提交
+<p>这本指南是 mdBook 生成的一个示例。
+mdBook 被 Rust 编程语言项目使用，<a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> 一书是另一个 mdBook 运行的精彩示例。</p>
+<h1 id="贡献"><a class="header" href="#贡献">贡献</a></h1>
+<p>mdBook 是免费且开源的。您可以找到源代码在
+<a href="https://github.com/rust-lang/mdBook">GitHub</a>，问题和功能请求可以在
+<a href="https://github.com/rust-lang/mdBook/issues">GitHub issue tracker</a> 上发布。mdBook 依赖社区来修复错误和
+添加功能：如果您想贡献代码，请阅读
+<a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> 指南并考虑提交
 一个 <a href="https://github.com/rust-lang/mdBook/pulls">pull request</a>。</p>
 <h2 id="许可证"><a class="header" href="#许可证">许可证</a></h2>
-<p>mdBook 源代码和文档根据
-<a href="https://www.mozilla.org/MPL/2.0/">Mozilla 公共许可协议 v2.0</a> 开源。</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
-<p>There are multiple ways to install the mdBook CLI tool.
-Choose any one of the methods below that best suit your needs.
-If you are installing mdBook for automatic deployment, check out the <a href="#running-mdbook-in-continuous-integration">continuous integration</a> chapter for more examples on how to install.</p>
-<h2 id="pre-compiled-binaries"><a class="header" href="#pre-compiled-binaries">Pre-compiled binaries</a></h2>
-<p>Executable binaries are available for download on the <a href="https://github.com/rust-lang/mdBook/releases">GitHub Releases page</a>.
-Download the binary for your platform (Windows, macOS, or Linux) and extract the archive.
-The archive contains an <code>mdbook</code> executable which you can run to build your books.</p>
-<p>To make it easier to run, put the path to the binary into your <code>PATH</code>.</p>
-<h2 id="build-from-source-using-rust"><a class="header" href="#build-from-source-using-rust">Build from source using Rust</a></h2>
-<p>To build the <code>mdbook</code> executable from source, you will first need to install Rust and Cargo.
-Follow the instructions on the <a href="https://www.rust-lang.org/tools/install">Rust installation page</a>.
-mdBook currently requires at least Rust version 1.91.</p>
-<p>Once you have installed Rust, the following command can be used to build and install mdBook:</p>
-<pre><code class="language-sh">cargo install mdbook
-</code></pre>
-<p>This will automatically download mdBook from <a href="https://crates.io/">crates.io</a>, build it, and install it in Cargo’s global binary directory (<code>~/.cargo/bin/</code> by default).</p>
-<p>You can run <code>cargo install mdbook</code> again whenever you want to update to a new version.
-That command will check if there is a newer version, and re-install mdBook if a newer version is found.</p>
-<p>To uninstall, run the command <code>cargo uninstall mdbook</code>.</p>
-<h3 id="installing-the-latest-main-version"><a class="header" href="#installing-the-latest-main-version">Installing the latest main version</a></h3>
-<p>The version published to crates.io will ever so slightly be behind the version hosted on GitHub.
-If you need the latest version you can build the git version of mdBook yourself.
-Cargo makes this <em><strong>super easy</strong></em>!</p>
-<pre><code class="language-sh">cargo install --git https://github.com/rust-lang/mdBook.git mdbook
-</code></pre>
-<p>Again, make sure to add the Cargo bin directory to your <code>PATH</code>.</p>
-<h2 id="modifying-and-contributing"><a class="header" href="#modifying-and-contributing">Modifying and contributing</a></h2>
-<p>If you are interested in making modifications to mdBook itself, check out the <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">Contributing Guide</a> for more information.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="reading-books"><a class="header" href="#reading-books">Reading books</a></h1>
-<p>This chapter gives an introduction on how to interact with a book produced by mdBook.
-This assumes you are reading an HTML book.
-The options and formatting will be different for other output formats such as PDF.</p>
-<p>A book is organized into <em>chapters</em>.
-Each chapter is a separate page.
-Chapters can be nested into a hierarchy of sub-chapters.
-Typically, each chapter will be organized into a series of <em>headings</em> to subdivide a chapter.</p>
-<h2 id="navigation"><a class="header" href="#navigation">Navigation</a></h2>
-<p>There are several methods for navigating through the chapters of a book.</p>
-<p>The <strong>sidebar</strong> on the left provides a list of all chapters.
-Clicking on any of the chapter titles will load that page.</p>
-<p>The sidebar may not automatically appear if the window is too narrow, particularly on mobile displays.
-In that situation, the menu icon (three horizontal bars) at the top-left of the page can be pressed to open and close the sidebar.</p>
-<p>The <strong>arrow buttons</strong> at the bottom of the page can be used to navigate to the previous or the next chapter.</p>
-<p>The <strong>left and right arrow keys</strong> on the keyboard can be used to navigate to the previous or the next chapter.</p>
-<h2 id="top-menu-bar"><a class="header" href="#top-menu-bar">Top menu bar</a></h2>
-<p>The menu bar at the top of the page provides some icons for interacting with the book.
-The icons displayed will depend on the settings of how the book was generated.</p>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>Icon</th><th>Description</th></tr>
-</thead>
-<tbody>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></span></td><td>Opens and closes the chapter listing sidebar.</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M480.5 10.3L259.1 158c-29.1 19.4-47.6 50.9-50.6 85.3 62.3 12.8 111.4 61.9 124.3 124.3 34.5-3 65.9-21.5 85.3-50.6L565.7 95.5c6.7-10.1 10.3-21.9 10.3-34.1 0-33.9-27.5-61.4-61.4-61.4-12.1 0-24 3.6-34.1 10.3zM288 400c0-61.9-50.1-112-112-112S64 338.1 64 400c0 3.9 .2 7.8 .6 11.6 1.8 17.5-10.2 36.4-27.8 36.4L32 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0c61.9 0 112-50.1 112-112z"/></svg></span></td><td>Opens a picker to choose a different color theme.</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span></td><td>Opens a search bar for searching within the book.</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span></td><td>Instructs the web browser to print the entire book.</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></span></td><td>Opens a link to the website that hosts the source code of the book.</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg></span></td><td>Opens a page to directly edit the source of the page you are currently reading.</td></tr>
-</tbody>
-</table>
-</div>
-<p>Tapping the menu bar will scroll the page to the top.</p>
-<h2 id="search"><a class="header" href="#search">Search</a></h2>
-<p>Each book has a built-in search system.
-Pressing the search icon <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span> in the menu bar, or pressing the <kbd>/</kbd> or <kbd>S</kbd> key on the keyboard will open an input box for entering search terms.
-Typing some terms will show matching chapters and sections in real time.</p>
-<p>Clicking any of the results will jump to that section.
-The up and down arrow keys can be used to navigate the results, and enter will open the highlighted section.</p>
-<p>After loading a search result, the matching search terms will be highlighted in the text.
-Clicking a highlighted word or pressing the <kbd>Escape</kbd> key will remove the highlighting.</p>
-<h2 id="code-blocks"><a class="header" href="#code-blocks">Code blocks</a></h2>
-<p>mdBook books are often used for programming projects, and thus support highlighting code blocks and samples.
-Code blocks may contain several different icons for interacting with them:</p>
-<style>
-.light .table-wrapper .clip-button, .rust .table-wrapper .clip-button {
-    --copy-button-filter: initial;
-}
-.coal .table-wrapper .clip-button {
-    --copy-button-filter: brightness(0) saturate(100%) invert(72%) sepia(9%) saturate(401%) hue-rotate(167deg) brightness(90%) contrast(84%);
-}
-.navy .table-wrapper .clip-button {
-    --copy-button-filter: brightness(0) saturate(100%) invert(88%) sepia(6%) saturate(563%) hue-rotate(200deg) brightness(89%) contrast(84%);
-}
-.ayu .table-wrapper .clip-button {
-    --copy-button-filter: brightness(0) saturate(100%) invert(88%) sepia(2%) saturate(2%) hue-rotate(16deg) brightness(89%) contrast(94%);
-}
-</style>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>Icon</th><th>Description</th></tr>
-</thead>
-<tbody>
-<tr><td><i class="clip-button"></i></td><td>Copies the code block into your local clipboard, to allow pasting into another application.</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></svg></span></td><td>For Rust code examples, this will execute the sample code and display the compiler output just below the example (see <a href="#rust-playground">playground</a>).</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 80C222.8 80 169.2 109.6 128.1 147.7 89.6 183.5 63 226 49.4 256 63 286 89.6 328.5 128.1 364.3 169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256 513 226 486.4 183.5 447.9 147.7 406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1 3.3 7.9 3.3 16.7 0 24.6-14.9 35.7-46.2 87.7-93 131.1-47.1 43.7-111.8 80.6-192.6 80.6S142.5 443.2 95.4 399.4c-46.8-43.5-78.1-95.4-93-131.1-3.3-7.9-3.3-16.7 0-24.6 14.9-35.7 46.2-87.7 93-131.1zM288 336c44.2 0 80-35.8 80-80 0-29.6-16.1-55.5-40-69.3-1.4 59.7-49.6 107.9-109.3 109.3 13.8 23.9 39.7 40 69.3 40zm-79.6-88.4c2.5 .3 5 .4 7.6 .4 35.3 0 64-28.7 64-64 0-2.6-.2-5.1-.4-7.6-37.4 3.9-67.2 33.7-71.1 71.1zm45.6-115c10.8-3 22.2-4.5 33.9-4.5 8.8 0 17.5 .9 25.8 2.6 .3 .1 .5 .1 .8 .2 57.9 12.2 101.4 63.7 101.4 125.2 0 70.7-57.3 128-128 128-61.6 0-113-43.5-125.2-101.4-1.8-8.6-2.8-17.5-2.8-26.6 0-11 1.4-21.8 4-32 .2-.7 .3-1.3 .5-1.9 11.9-43.4 46.1-77.6 89.5-89.5z"/></svg></span></td><td>For Rust code examples, this will toggle visibility of “hidden” lines. Sometimes, larger examples will hide lines which are not particularly relevant to what is being illustrated (see <a href="#hiding-code-lines">hiding code lines</a>).</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z"/></svg></span></td><td>For <a href="#editor">editable code examples</a>, this will undo any changes you have made.</td></tr>
-</tbody>
-</table>
-</div>
-<p>Here’s an example:</p>
-<pre class="playground"><code class="language-rust edition2018"><span class="boring">#![allow(unused)]
-</span><span class="boring">fn main() {
-</span>println!("Hello, World!");
-<span class="boring">}</span></code></pre>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="creating-a-book"><a class="header" href="#creating-a-book">Creating a book</a></h1>
-<p>Once you have the <code>mdbook</code> CLI tool installed, you can use it to create and render a book.</p>
-<h2 id="initializing-a-book"><a class="header" href="#initializing-a-book">Initializing a book</a></h2>
-<p>The <code>mdbook init</code> command will create a new directory containing an empty book for you to get started.
-Give it the name of the directory that you want to create:</p>
-<pre><code class="language-sh">mdbook init my-first-book
-</code></pre>
-<p>It will ask a few questions before generating the book.
-After answering the questions, you can change the current directory into the new book:</p>
-<pre><code class="language-sh">cd my-first-book
-</code></pre>
-<p>There are several ways to render a book, but one of the easiest methods is to use the <code>serve</code> command, which will build your book and start a local webserver:</p>
-<pre><code class="language-sh">mdbook serve --open
-</code></pre>
-<p>The <code>--open</code> option will open your default web browser to view your new book.
-You can leave the server running even while you edit the content of the book, and <code>mdbook</code> will automatically rebuild the output <em>and</em> automatically refresh your web browser.</p>
-<p>Check out the <a href="#command-line-tool">CLI Guide</a> for more information about other <code>mdbook</code> commands and CLI options.</p>
-<h2 id="anatomy-of-a-book"><a class="header" href="#anatomy-of-a-book">Anatomy of a book</a></h2>
-<p>A book is built from several files which define the settings and layout of the book.</p>
-<h3 id="booktoml"><a class="header" href="#booktoml"><code>book.toml</code></a></h3>
-<p>In the root of your book, there is a <code>book.toml</code> file which contains settings for describing how to build your book.
-This is written in the <a href="https://toml.io/">TOML markup language</a>.
-The default settings are usually good enough to get you started.
-When you are interested in exploring more features and options that mdBook provides, check out the <a href="#configuration">Configuration chapter</a> for more details.</p>
-<p>A very basic <code>book.toml</code> can be as simple as this:</p>
-<pre><code class="language-toml">[book]
-title = "My First Book"
-</code></pre>
-<h3 id="summarymd"><a class="header" href="#summarymd"><code>SUMMARY.md</code></a></h3>
-<p>The next major part of a book is the summary file located at <code>src/SUMMARY.md</code>.
-This file contains a list of all the chapters in the book.
-Before a chapter can be viewed, it must be added to this list.</p>
-<p>Here’s a basic summary file with a few chapters:</p>
-<pre><code class="language-md"># Summary
-
-[Introduction](README.md)
-
-- [My First Chapter](my-first-chapter.md)
-- [Nested example](nested/README.md)
-    - [Sub-chapter](nested/sub-chapter.md)
-</code></pre>
-<p>Try opening up <code>src/SUMMARY.md</code> in your editor and adding a few chapters.
-If any of the chapter files do not exist, <code>mdbook</code> will automatically create them for you.</p>
-<p>For more details on other formatting options for the summary file, check out the <a href="#summarymd-1">Summary chapter</a>.</p>
-<h3 id="source-files"><a class="header" href="#source-files">Source files</a></h3>
-<p>The content of your book is all contained in the <code>src</code> directory.
-Each chapter is a separate Markdown file.
-Typically, each chapter starts with a level 1 heading with the title of the chapter.</p>
-<pre><code class="language-md"># My First Chapter
-
-Fill out your content here.
-</code></pre>
-<p>The precise layout of the files is up to you.
-The organization of the files will correspond to the HTML files generated, so keep in mind that the file layout is part of the URL of each chapter.</p>
-<p>While the <code>mdbook serve</code> command is running, you can open any of the chapter files and start editing them.
-Each time you save the file, <code>mdbook</code> will rebuild the book and refresh your web browser.</p>
-<p>Check out the <a href="#markdown">Markdown chapter</a> for more information on formatting the content of your chapters.</p>
-<p>All other files in the <code>src</code> directory will be included in the output.
-So if you have images or other static files, just include them somewhere in the <code>src</code> directory.</p>
-<h2 id="publishing-a-book"><a class="header" href="#publishing-a-book">Publishing a book</a></h2>
-<p>Once you’ve written your book, you may want to host it somewhere for others to view.
-The first step is to build the output of the book.
-This can be done with the <code>mdbook build</code> command in the same directory where the <code>book.toml</code> file is located:</p>
-<pre><code class="language-sh">mdbook build
-</code></pre>
-<p>This will generate a directory named <code>book</code> which contains the HTML content of your book.
-You can then place this directory on any web server to host it.</p>
-<p>For more information about publishing and deploying, check out the <a href="#running-mdbook-in-continuous-integration">Continuous Integration chapter</a> for more.</p>
+<p>mdBook 源代码和文档在
+<a href="https://www.mozilla.org/MPL/2.0/">Mozilla 公共许可证 v2.0</a> 下发布。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="command-line-tool"><a class="header" href="#command-line-tool">Command-line tool</a></h1>
 <p>The <code>mdbook</code> command-line tool is used to create and build books.
-After you have <a href="#installation">installed</a> <code>mdbook</code>, you can run the <code>mdbook help</code> command in your terminal to view the available commands.</p>
+After you have <a href="guide/installation.html">installed</a> <code>mdbook</code>, you can run the <code>mdbook help</code> command in your terminal to view the available commands.</p>
 <p>This following sections provide in-depth information on the different commands available.</p>
 <ul>
 <li><a href="#the-init-command"><code>mdbook init &lt;directory&gt;</code></a> — Creates a new book with minimal boilerplate to start with.</li>
@@ -439,7 +261,7 @@ to be uploaded to a server to be seen by your audience.</p>
 </li>
 <li>
 <p>The <code>SUMMARY.md</code> is the skeleton of your
-book, and is discussed in more detail <a href="#summarymd-1">in another
+book, and is discussed in more detail <a href="#summarymd">in another
 chapter</a>.</p>
 </li>
 </ul>
@@ -665,7 +487,7 @@ Consult your shell’s documentation for more information one where to place the
 <li>Customize your theme</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="summarymd-1"><a class="header" href="#summarymd-1">SUMMARY.md</a></h1>
+<h1 id="summarymd"><a class="header" href="#summarymd">SUMMARY.md</a></h1>
 <p>The summary file is used by mdBook to know what chapters to include, in what
 order they should appear, what their hierarchy is and where the source files
 are. Without this file, there is no book.</p>
@@ -758,29 +580,54 @@ a line containing exclusively dashes and at least three of them: <code>---</code
 of contents as rendered to the left.</p>
 <pre><code class="language-markdown"># 概述
 
-[引言](README.md)
+## 入门
+## 安装
+## 配置
+## 基本用法
+## 高级功能
+## 自定义主题
+## 部署
+## 常见问题
+## 参考资料
+## 贡献指南
+## 版本历史
+
+[简介](README.md)
 
 # 用户指南
 
-- [安装](guide/installation.md)
-- [阅读书籍](guide/reading.md)
-- [创建书籍](guide/creating.md)
+## 入门
+## 安装
+## 配置
+## 创建书籍
+## 编写内容
+## 构建书籍
+## 部署书籍
+## 高级主题
+## 参考
+## 常见问题
+## 贡献指南
+## 版本历史
+
+# 安装  
+# 阅读书籍  
+# 创建书籍
 
 # 参考指南
 
 - [命令行工具](cli/README.md)
-    - [init](cli/init.md)
-    - [build](cli/build.md)
-    - [watch](cli/watch.md)
-    - [serve](cli/serve.md)
-    - [test](cli/test.md)
-    - [clean](cli/clean.md)
-    - [completions](cli/completions.md)
+    - [初始化](cli/init.md)
+    - [构建](cli/build.md)
+    - [监视](cli/watch.md)
+    - [服务](cli/serve.md)
+    - [测试](cli/test.md)
+    - [清理](cli/clean.md)
+    - [补全](cli/completions.md)
 - [格式](format/README.md)
     - [SUMMARY.md](format/summary.md)
         - [草稿章节]()
     - [配置](format/configuration/README.md)
-        - [通用设置](format/configuration/general.md)
+        - [通用](format/configuration/general.md)
         - [预处理器](format/configuration/preprocessors.md)
         - [渲染器](format/configuration/renderers.md)
         - [环境变量](format/configuration/environment-variables.md)
@@ -790,7 +637,7 @@ of contents as rendered to the left.</p>
         - [编辑器](format/theme/editor.md)
         - [自定义字体](format/theme/fonts.md)
     - [MathJax 支持](format/mathjax.md)
-    - [mdBook 特有功能](format/mdbook.md)
+    - [mdBook 特性](format/mdbook.md)
     - [Markdown](format/markdown.md)
 - [持续集成](continuous-integration.md)
 - [开发者指南](for_developers/README.md)
@@ -799,7 +646,7 @@ of contents as rendered to the left.</p>
 
 -----------
 
-[贡献者](misc/contributors.md)
+贡献者
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="configuration"><a class="header" href="#configuration">Configuration</a></h1>
@@ -1206,7 +1053,7 @@ hidelines = { python = "~" }
 The key is the language and the value is a string that will cause code lines starting with that prefix to be hidden.</li>
 </ul>
 <h3 id="outputhtmlsearch"><a class="header" href="#outputhtmlsearch"><code>[output.html.search]</code></a></h3>
-<p>The <code>[output.html.search]</code> table provides options for controlling the built-in text <a href="#search">search</a>.
+<p>The <code>[output.html.search]</code> table provides options for controlling the built-in text <a href="guide/reading.html#search">search</a>.
 mdBook must be compiled with the <code>search</code> feature enabled (on by default).</p>
 <pre><code class="language-toml">[output.html.search]
 enable = true            # enables the search feature
@@ -2142,7 +1989,7 @@ Specific recipes can be found at the <a href="https://github.com/rust-lang/mdBoo
 <h2 id="installing-mdbook"><a class="header" href="#installing-mdbook">Installing mdBook</a></h2>
 <p>There are several different strategies for installing mdBook.
 The particular method depends on your needs and preferences.</p>
-<h3 id="pre-compiled-binaries-1"><a class="header" href="#pre-compiled-binaries-1">Pre-compiled binaries</a></h3>
+<h3 id="pre-compiled-binaries"><a class="header" href="#pre-compiled-binaries">Pre-compiled binaries</a></h3>
 <p>Perhaps the easiest method is to use the pre-compiled binaries found on the <a href="https://github.com/rust-lang/mdBook/releases">GitHub Releases page</a>.
 A simple approach would be to use the popular <code>curl</code> CLI tool to download the executable:</p>
 <pre><code class="language-sh">mkdir bin
@@ -2170,7 +2017,7 @@ For example:</p>
 <ul>
 <li><code>--no-default-features</code> — Disables features like the HTTP server used by <code>mdbook serve</code> that is likely not needed on CI.
 This will speed up the build time significantly.</li>
-<li><code>--features search</code> — Disabling default features means you should then manually enable features that you want, such as the built-in <a href="#search">search</a> capability.</li>
+<li><code>--features search</code> — Disabling default features means you should then manually enable features that you want, such as the built-in <a href="guide/reading.html#search">search</a> capability.</li>
 <li><code>--vers "^0.5.4"</code> — This will install the most recent version of the <code>0.5</code> version series.
 However, semver-incompatible versions after like <code>0.6.0</code> won’t be installed, as they may break your build.
 Cargo will automatically upgrade mdBook if you have an older version already installed.
@@ -2833,30 +2680,6 @@ guide.</p>
 <p>The existing backends mentioned towards the start of this chapter should serve
 as a good example of how it’s done in real life, so feel free to skim through
 the source code or ask questions.</p>
-<div style="break-before: page; page-break-before: always;"></div>
-<h1 id="contributors"><a class="header" href="#contributors">Contributors</a></h1>
-<p>Here is a list of the contributors who have helped improving mdBook. Big
-shout-out to them!</p>
-<ul>
-<li><a href="https://github.com/mdinger">mdinger</a></li>
-<li>Kevin (<a href="https://github.com/kbknapp">kbknapp</a>)</li>
-<li>Steve Klabnik (<a href="https://github.com/steveklabnik">steveklabnik</a>)</li>
-<li>Adam Solove (<a href="https://github.com/asolove">asolove</a>)</li>
-<li>Wayne Nilsen (<a href="https://github.com/waynenilsen">waynenilsen</a>)</li>
-<li><a href="https://github.com/funkill">funnkill</a></li>
-<li>Fu Gangqiang (<a href="https://github.com/FuGangqiang">FuGangqiang</a>)</li>
-<li><a href="https://github.com/Michael-F-Bryan">Michael-F-Bryan</a></li>
-<li>Chris Spiegel (<a href="https://github.com/cspiegel">cspiegel</a>)</li>
-<li><a href="https://github.com/projektir">projektir</a></li>
-<li><a href="https://github.com/Phaiax">Phaiax</a></li>
-<li>Matt Ickstadt (<a href="https://github.com/mattico">mattico</a>)</li>
-<li>Weihang Lo (<a href="https://github.com/weihanglo">weihanglo</a>)</li>
-<li>Avision Ho (<a href="https://github.com/avisionh">avisionh</a>)</li>
-<li>Vivek Akupatni (<a href="https://github.com/apatniv">apatniv</a>)</li>
-<li>Eric Huss (<a href="https://github.com/ehuss">ehuss</a>)</li>
-<li>Josh Rotenberg (<a href="https://github.com/joshrotenberg">joshrotenberg</a>)</li>
-</ul>
-<p>If you feel you’re missing from this list, feel free to add yourself in a PR.</p>
 
                     </main>
 
