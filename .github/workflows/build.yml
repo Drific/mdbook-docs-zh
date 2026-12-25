@@ -27,7 +27,7 @@ jobs:
           python-version: "3.11"
 
       - name: Sync guide from upstream
-        run: python scripts/sync_translate.py --mode sync
+        run: python -u scripts/sync_translate.py --mode sync
 
       - name: Plan batches
         id: plan
@@ -109,7 +109,7 @@ jobs:
 
       - name: Translate slice
         run: |
-          python scripts/sync_translate.py --mode translate \
+          python -u scripts/sync_translate.py --mode translate \
             --translator ollama --model qwen2.5:14b \
             --endpoint http://127.0.0.1:11434/api/generate \
             --force-files "${{ steps.slice.outputs.files }}"
