@@ -40,7 +40,7 @@ jobs:
           if [ "$N" -eq 0 ]; then
             INDICES="[]"
           else
-            COUNT=$(( (N + 6) / 7 ))
+            COUNT=$(( (N + 3) / 4 ))
             INDICES=$(seq 0 $((COUNT - 1)) | jq -R . | jq -sc .)
           fi
           echo "indices=$INDICES" >> $GITHUB_OUTPUT
@@ -63,7 +63,6 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 3
       matrix:
         index: ${{ fromJSON(needs.sync.outputs.indices) }}
     steps:
@@ -95,13 +94,13 @@ jobs:
             curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
             sleep 1
           done
-          ollama pull qwen3:8b
+          ollama pull qwen2.5:14b
 
       - name: Extract slice
         id: slice
         run: |
-          START=$(( ${{ matrix.index }} * 7 + 1 ))
-          END=$(( ${{ matrix.index }} * 7 + 7 ))
+          START=$(( ${{ matrix.index }} * 4 + 1 ))
+          END=$(( ${{ matrix.index }} * 4 + 4 ))
           sed -n "${START},${END}p" .changed_md_files > slice-files.txt
           cat slice-files.txt
           echo "---"
@@ -111,7 +110,7 @@ jobs:
       - name: Translate slice
         run: |
           python scripts/sync_translate.py --mode translate \
-            --translator ollama --model qwen3:8b \
+            --translator ollama --model qwen2.5:14b \
             --endpoint http://127.0.0.1:11434/api/generate \
             --force-files "${{ steps.slice.outputs.files }}"
 
