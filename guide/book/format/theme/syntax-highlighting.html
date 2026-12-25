@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-8d1819b0.js";
+            window.path_to_searchindex_js = "../../searchindex-b57bd3ba.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-f6fe08ae.js"></script>
+        <script src="../../toc-fe778693.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,10 +184,8 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="syntax-highlighting"><a class="header" href="#syntax-highlighting">Syntax highlighting</a></h1>
-<p>mdBook uses <a href="https://highlightjs.org">Highlight.js</a> with a custom theme
-for syntax highlighting.</p>
-<p>Automatic language detection has been turned off, so you will probably want to
-specify the programming language you use like this:</p>
+<p>mdBook 使用 <a href="https://highlightjs.org">Highlight.js</a> 配合自定义主题进行语法高亮。</p>
+<p>自动语言检测已关闭，因此您可能需要像这样指定您使用的编程语言：</p>
 <pre><code class="language-markdown">```rust
 fn main() {
     // Some code
@@ -195,8 +193,7 @@ fn main() {
 ```
 </code></pre>
 <h2 id="supported-languages"><a class="header" href="#supported-languages">Supported languages</a></h2>
-<p>These languages are supported by default, but you can add more by supplying
-your own <code>highlight.js</code> file:</p>
+<p>这些语言默认受支持，但你可以通过提供自己的 <code>highlight.js</code> 文件来添加更多语言：</p>
 <ul>
 <li>apache</li>
 <li>armasm</li>
@@ -244,25 +241,19 @@ your own <code>highlight.js</code> file:</p>
 <li>xml</li>
 <li>yaml</li>
 </ul>
-<h2 id="custom-theme"><a class="header" href="#custom-theme">Custom theme</a></h2>
-<p>Like the rest of the theme, the files used for syntax highlighting can be
-overridden with your own.</p>
+<h2 id="自定义主题"><a class="header" href="#自定义主题">自定义主题</a></h2>
+<p>与主题的其余部分一样，用于语法高亮的文件也可以用你自己的文件覆盖。</p>
 <ul>
-<li><em><strong>highlight.js</strong></em> normally you shouldn’t have to overwrite this file, unless
-you want to use a more recent version.</li>
-<li><em><strong>highlight.css</strong></em> theme used by highlight.js for syntax highlighting.</li>
+<li><em><strong>highlight.js</strong></em> 通常你不应该覆盖这个文件，除非
+你想要使用一个更新的版本。</li>
+<li><em><strong>highlight.css</strong></em> 用于 highlight.js 的语法高亮主题。</li>
 </ul>
-<p>If you want to use another theme for <code>highlight.js</code> download it from their
-website, or make it yourself, rename it to <code>highlight.css</code> and put it in
-the <code>theme</code> folder of your book.</p>
-<p>Now your theme will be used instead of the default theme.</p>
+<p>如果你想为 <code>highlight.js</code> 使用另一个主题，请从他们的网站下载，或自己制作，将其重命名为 <code>highlight.css</code>，并放入你书籍的 <code>theme</code> 文件夹中。</p>
+<p>现在你的主题将代替默认主题使用。</p>
 <h2 id="improve-default-theme"><a class="header" href="#improve-default-theme">Improve default theme</a></h2>
-<p>If you think the default theme doesn’t look quite right for a specific language,
-or could be improved, feel free to <a href="https://github.com/rust-lang/mdBook/issues">submit a new
-issue</a> explaining what you
-have in mind and the team will take a look at it.</p>
-<p>You could also create a pull-request with the proposed improvements.</p>
-<p>Overall the theme should be light and sober, without too many flashy colors.</p>
+<p>如果你觉得默认主题对于某种语言看起来不太合适，或者可以改进，随时可以提交一个新 issue 来说明你的想法，团队会查看并处理。</p>
+<p>您也可以提交一个包含所提议改进的拉取请求。</p>
+<p>整体主题应为明亮而朴素，不要使用太多花哨的颜色。</p>
 
                     </main>
 

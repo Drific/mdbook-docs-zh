@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-8d1819b0.js";
+            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-f6fe08ae.js"></script>
+        <script src="../toc-fe778693.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,39 +184,25 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="the-watch-command"><a class="header" href="#the-watch-command">The watch command</a></h1>
-<p>The <code>watch</code> command is useful when you want your book to be rendered on every
-file change. You could repeatedly issue <code>mdbook build</code> every time a file is
-changed. But using <code>mdbook watch</code> once will watch your files and will trigger a
-build automatically whenever you modify a file; this includes re-creating
-deleted files still mentioned in <code>SUMMARY.md</code>!</p>
+<p><code>watch</code>命令在你希望你的书在每次文件更改时都进行渲染时非常有用。你可以在每次文件更改后重复执行<code>mdbook build</code>。但使用<code>mdbook watch</code>一次就可以监视你的文件，并在你修改文件时自动触发构建；这包括重新创建仍被提及在<code>SUMMARY.md</code>中的已删除文件！</p>
 <h4 id="specify-a-directory"><a class="header" href="#specify-a-directory">Specify a directory</a></h4>
-<p>The <code>watch</code> command can take a directory as an argument to use as the book’s
-root instead of the current working directory.</p>
+<p><code>watch</code> 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook watch path/to/book
 </code></pre>
 <h4 id="--open"><a class="header" href="#--open"><code>--open</code></a></h4>
-<p>When you use the <code>--open</code> (<code>-o</code>) option, mdbook will open the rendered book in
-your default web browser.</p>
+<p>当您使用 <code>--open</code> (<code>-o</code>) 选项时，mdbook 会在您的默认网络浏览器中打开渲染后的书籍。</p>
 <h4 id="--dest-dir"><a class="header" href="#--dest-dir"><code>--dest-dir</code></a></h4>
-<p>The <code>--dest-dir</code> (<code>-d</code>) option allows you to change the output directory for the
-book. Relative paths are interpreted relative to the current directory. If
-not specified it will default to the value of the <code>build.build-dir</code> key in
-<code>book.toml</code>, or to <code>./book</code>.</p>
+<p><code>--dest-dir</code>（<code>-d</code>）选项允许你更改书籍的输出目录。相对路径会被解释为相对于当前目录。如果未指定，则默认使用<code>book.toml</code>中<code>build.build-dir</code>键的值，或<code>./book</code>。</p>
 <h4 id="--watcher"><a class="header" href="#--watcher"><code>--watcher</code></a></h4>
-<p>There are different backends used to determine when a file has changed.</p>
+<p>有不同的后端用于确定文件是否已更改。</p>
 <ul>
-<li><code>poll</code> (default) — Checks for file modifications by scanning the filesystem every second.</li>
-<li><code>native</code> — Uses the native operating system facilities to receive notifications when files change.
-This can have less constant overhead, but may not be as reliable as the <code>poll</code> based watcher. See these issues for more information: <a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
+<li><code>poll</code>（默认）— 每秒扫描文件系统以检查文件修改情况。</li>
+<li><code>native</code> — 使用操作系统的原生功能来接收文件更改通知。
+这种方式可能具有更少的持续开销，但可能不如基于 <code>poll</code> 的监视器可靠。更多信息请参阅这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
 </ul>
 <h4 id="specify-exclude-patterns"><a class="header" href="#specify-exclude-patterns">Specify exclude patterns</a></h4>
-<p>The <code>watch</code> command will not automatically trigger a build for files listed in
-the <code>.gitignore</code> file in the book root directory. The <code>.gitignore</code> file may
-contain file patterns described in the <a href="https://git-scm.com/docs/gitignore">gitignore
-documentation</a>. This can be useful for
-ignoring temporary files created by some editors.</p>
-<p><em>Note: Only <code>.gitignore</code> from book root directory is used. Global
-<code>$HOME/.gitignore</code> or <code>.gitignore</code> files in parent directories are not used.</em></p>
+<p><code>watch</code>命令不会自动触发书根目录下<code>.gitignore</code>文件中列出的文件的构建。<code>.gitignore</code>文件可能包含在<a href="https://git-scm.com/docs/gitignore">gitignore文档</a>中描述的文件模式。这可以用于忽略某些编辑器生成的临时文件。</p>
+<p>注意：仅使用书根目录中的 <code>.gitignore</code>。父目录中的全局 <code>$HOME/.gitignore</code> 或 <code>.gitignore</code> 文件不会被使用。</p>
 
                     </main>
 

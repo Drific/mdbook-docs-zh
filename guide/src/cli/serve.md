@@ -1,24 +1,18 @@
 # The serve command
 
-The serve command is used to preview a book by serving it via HTTP at
-`localhost:3000` by default: 
+serve 命令用于通过 HTTP 在默认地址 `localhost:3000` 预览书籍：
 
 ```bash
 mdbook serve
 ```
 
-The `serve` command  watches the book's `src` directory for
-changes, rebuilding the book and refreshing clients for each change; this includes
-re-creating deleted files still mentioned in `SUMMARY.md`! A websocket
-connection is used to trigger the client-side refresh.
+`serve`命令监视书籍的`src`目录中的更改，每次更改都会重新构建书籍并刷新客户端；这包括重新创建仍被提及在`SUMMARY.md`中的已删除文件！使用WebSocket连接来触发客户端刷新。
 
-***Note:*** *The `serve` command is for testing a book's HTML output, and is not
-intended to be a complete HTTP server for a website.*
+***注意:*** *`serve` 命令用于测试书籍的 HTML 输出，不打算作为网站的完整 HTTP 服务器。*
 
 #### Specify a directory
 
-The `serve` command can take a directory as an argument to use as the book's
-root instead of the current working directory.
+`serve` 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。
 
 ```bash
 mdbook serve path/to/book
@@ -26,7 +20,7 @@ mdbook serve path/to/book
 
 ### Server options
 
-The `serve` hostname defaults to `localhost`, and the port defaults to `3000`. Either option can be specified on the command line:
+主机名`serve`默认为`localhost`，端口默认为`3000`。可以在命令行中指定任一选项：
 
 ```bash
 mdbook serve path/to/book -p 8000 -n 127.0.0.1 
@@ -34,25 +28,16 @@ mdbook serve path/to/book -p 8000 -n 127.0.0.1
 
 #### `--open`
 
-When you use the `--open` (`-o`) flag, mdbook will open the book in your
-default web browser after starting the server.
+当您使用 `--open` (`-o`) 标志时，mdbook 会在启动服务器后使用您的默认网络浏览器打开书籍。
 
 #### `--dest-dir`
 
-The `--dest-dir` (`-d`) option allows you to change the output directory for the
-book. Relative paths are interpreted relative to the current directory. If
-not specified it will default to the value of the `build.build-dir` key in
-`book.toml`, or to `./book`.
+`--dest-dir`（`-d`）选项允许你更改书籍的输出目录。相对路径将相对于当前目录进行解析。如果未指定，则默认使用 `book.toml` 中 `build.build-dir` 键的值，或使用 `./book`。
 
 {{#include arg-watcher.md}}
 
 #### Specify exclude patterns
 
-The `serve` command will not automatically trigger a build for files listed in
-the `.gitignore` file in the book root directory. The `.gitignore` file may
-contain file patterns described in the [gitignore
-documentation](https://git-scm.com/docs/gitignore). This can be useful for
-ignoring temporary files created by some editors.
+`serve`命令不会自动触发书籍根目录下`.gitignore`文件中列出的文件的构建。`.gitignore`文件可能包含在[gitignore文档](https://git-scm.com/docs/gitignore)中描述的文件模式。这可以用于忽略某些编辑器生成的临时文件。
 
-***Note:*** *Only the `.gitignore` from the book root directory is used. Global
-`$HOME/.gitignore` or `.gitignore` files in parent directories are not used.*
+***注意：*** *仅使用书根目录中的 `.gitignore`。父目录中的全局 `$HOME/.gitignore` 或 `.gitignore` 文件不会被使用。*
