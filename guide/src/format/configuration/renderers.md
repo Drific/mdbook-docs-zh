@@ -1,66 +1,67 @@
 # Configuring Renderers
 
-渲染器（也称为“后端”）负责生成书籍的输出内容。
+Renderers (also called "backends") are responsible for creating the output of the book.
 
-以下后端为内置：
+The following backends are built-in:
 
-* [`html`](#html-renderer-options) --- 将书籍渲染为 HTML。
-  如果在 `book.toml` 中没有定义其他 `[output]` 表，则默认启用此功能。
-* [`markdown`](#markdown-renderer) --- 在运行预处理器后，将书籍输出为 Markdown。
-  这对于调试预处理器很有用。
+* [`html`](#html-renderer-options) --- This renders the book to HTML.
+  This is enabled by default if no other `[output]` tables are defined in `book.toml`.
+* [`markdown`](#markdown-renderer) --- This outputs the book as markdown after running the preprocessors.
+  This is useful for debugging preprocessors.
 
-社区已经开发了多个后端。
-参见 [第三方插件] wiki 页面以获取可用后端的列表。
+The community has developed several backends.
+See the [Third Party Plugins] wiki page for a list of available backends.
 
-关于如何创建一个新的后端的信息，请参阅 [开发者后端] 章节。
+For information on how to create a new backend, see the [Backends for Developers] chapter.
 
-[第三方插件]: https://github.com/rust-lang/mdBook/wiki/Third-party-plugins#backends
-[开发者后端]: ../../for_developers/backends.md
+[Third Party Plugins]: https://github.com/rust-lang/mdBook/wiki/Third-party-plugins#backends
+[Backends for Developers]: ../../for_developers/backends.md
 
 ## Output tables
 
-后端可以通过在 `book.toml` 中包含一个名为后端的 `output` 表来添加。例如，如果你有一个名为 `mdbook-wordcount` 的后端，那么你可以通过以下方式包含它：
+Backends can be added by including a `output` table in `book.toml` with the name of the backend.
+For example, if you have a backend called `mdbook-wordcount`, then you can include it with:
 
 ```toml
 [output.wordcount]
 ```
 
-通过此表，mdBook 将执行 `mdbook-wordcount` 后端。
+With this table, mdBook will execute the `mdbook-wordcount` backend.
 
-这个表格可以包含额外的键值对，这些键值对是特定于后端的。
-例如，如果我们的示例后端需要一些额外的配置选项：
+This table can include additional key-value pairs that are specific to the backend.
+For example, if our example backend needed some extra configuration options:
 
 ```toml
 [output.wordcount]
 ignores = ["Example Chapter"]
 ```
 
-如果你定义了任何 `[output]` 表，则 `html` 后端默认不会启用。
-如果你想保持 `html` 后端运行，请将其包含在 `book.toml` 文件中。
-例如：
+If you define any `[output]` tables, then the `html` backend is not enabled by default.
+If you want to keep the `html` backend running, then just include it in the `book.toml` file.
+For example:
 
 ```toml
 [book]
-title = "我的精彩书籍"
+title = "My Awesome Book"
 
 [output.wordcount]
 
 [output.html]
 ```
 
-如果包含多个`output`表，这会改变输出目录布局的行为。
-如果只有一个后端，那么它会直接将输出放在`book`目录中（参见[build.build-dir]以覆盖此位置）。
-如果有多个后端，那么每个后端都会放置在`book`下的单独目录中。
-例如，上面的示例将生成目录`book/html`和`book/wordcount`。
+If more than one `output` table is included, this changes the behavior for the layout of the output directory.
+If there is only one backend, then it places its output directly in the `book` directory (see [`build.build-dir`] to override this location).
+If there is more than one backend, then each backend is placed in a separate directory underneath `book`.
+For example, the above would have directories `book/html` and `book/wordcount`.
 
-[build.build-dir]: general.md#build-options
+[`build.build-dir`]: general.md#build-options
 
 ### Custom backend commands
 
-默认情况下，当你在 `book.toml` 文件中添加一个 `[output.foo]` 表格时，
-`mdbook` 会尝试调用 `mdbook-foo` 可执行文件。
-如果你想使用不同的程序名称或传递命令行参数，
-可以通过添加 `command` 字段来覆盖此行为。
+By default when you add an `[output.foo]` table to your `book.toml` file,
+`mdbook` will try to invoke the `mdbook-foo` executable.
+If you want to use a different program name or pass in command-line arguments,
+this behaviour can be overridden by adding a `command` field.
 
 ```toml
 [output.random]
@@ -69,80 +70,127 @@ command = "python random.py"
 
 ### Optional backends
 
-如果启用了未安装的后端，默认行为是抛出错误。
-可以通过将后端标记为可选来更改此行为：/no_think
+If you enable a backend that isn't installed, the default behavior is to throw an error.
+This behavior can be changed by marking the backend as optional:
 
 ```toml
 [output.wordcount]
 optional = true
 ```
 
-这将错误降级为警告。
+This demotes the error to a warning.
 
 
 ## HTML renderer options
 
-HTML 渲染器有许多选项，详情如下。  
-它们应在 `[output.html]` 表中指定，位于 `book.toml` 文件中。
+The HTML renderer has a variety of options detailed below.
+They should be specified in the `[output.html]` table of the `book.toml` file.
 
 ```toml
-# 示例 book.toml 文件，包含所有输出选项。
+# Example book.toml file with all output options.
 [book]
-title = "示例书籍"
+title = "Example book"
 authors = ["John Doe", "Jane Doe"]
-description = "示例书籍涵盖了示例。"
+description = "The example book covers examples."
 
 [output.html]
-主题 = "my-theme"
-默认主题 = "light"
-首选深色主题 = "navy"
-智能标点 = true
-定义列表 = true
-提示 = true
-MathJax支持 = false
-附加CSS = ["custom.css", "custom2.css"]
-附加JS = ["custom.js"]
-预加载JS = ["custom-preload.js"]
-不显示章节标签 = false
-Git仓库URL = "https://github.com/rust-lang/mdBook"
-Git仓库图标 = "fab-github"
-编辑URL模板 = "https://github.com/rust-lang/mdBook/edit/main/guide/{path}"
-网站URL = "/example-book/"
-CNAME = "myproject.rs"
-输入404 = "not-found.md"
-侧边栏头部导航 = true
-可缩放图片 = true
+theme = "my-theme"
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+definition-lists = true
+admonitions = true
+mathjax-support = false
+additional-css = ["custom.css", "custom2.css"]
+additional-js = ["custom.js"]
+preload-js = ["custom-preload.js"]
+no-section-label = false
+git-repository-url = "https://github.com/rust-lang/mdBook"
+git-repository-icon = "fab-github"
+edit-url-template = "https://github.com/rust-lang/mdBook/edit/main/guide/{path}"
+site-url = "/example-book/"
+cname = "myproject.rs"
+input-404 = "not-found.md"
+sidebar-header-nav = true
+zoomable-images = true
+```
 
-以下配置选项可用：
+The following configuration options are available:
 
-- **主题:** mdBook 默认自带一个主题和所有必要的资源文件。但如果设置了此选项，mdBook 会根据指定文件夹中的文件选择性地覆盖主题文件。
-- **默认主题:** 在“更改主题”下拉菜单中默认选择的内置主题。接受的值为 `light`, `rust`, `coal`, `navy` 和 `ayu`。默认值为 `light`。
-- **首选暗色主题:** 当浏览器通过 [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) CSS 媒体查询请求网站暗色版本时使用的内置主题。接受的值为 `light`, `rust`, `coal`, `navy` 和 `ayu`。默认值为 `navy`。
-- **智能标点:** 将引号转换为花体引号，`...` 转换为 `…`，`--` 转换为 en-dash，`---` 转换为 em-dash。详见 [Smart Punctuation](../markdown.md#smart-punctuation)。默认值为 `true`。
-- **定义列表:** 启用 [定义列表](../markdown.md#definition-lists)。默认值为 `true`。
-- **提示:** 启用 [提示](../markdown.md#admonitions)。默认值为 `true`。
-- **MathJax 支持:** 添加对 [MathJax](../mathjax.md) 的支持。默认值为 `false`。
-- **附加 CSS:** 如果你希望在不覆盖整个样式的情况下略微更改书籍的外观，可以指定一组样式表，这些样式表会在默认样式表之后加载，从而可以精确地更改样式。
-- **附加 JS:** 如果你需要在不移除当前行为的情况下向书籍添加一些行为，可以指定一组 JavaScript 文件，这些文件会与默认文件一起加载。
-- **预加载 JS:** 如果你需要在 mdBook 前端脚本之前加载一些 JavaScript 文件，可以指定一组 JavaScript 文件。这可以用于注册额外的 highlight.js 语言或 ACE 模式。
-- **不显示章节标签:** mdBook 默认在目录列中添加数字章节标签，例如 "1.", "2.1"。将此选项设为 true 可以禁用这些标签。默认值为 `false`。
-- **Git 仓库 URL:** 书籍的 Git 仓库 URL。如果提供，会在书籍的菜单栏中输出一个图标链接。
-- **Git 仓库图标:** 用于 Git 仓库链接的 Font Awesome 图标类。默认值为 `fab-github`，看起来像 <i class="fab fa-github"></i>。如果你不使用 GitHub，另一个可考虑的选项是 `fas-code-fork`，看起来像 <i class="fas fa-code-fork"></i>。字符串的开头应为 `fa-` 用于常规图标，`fas-` 用于实心图标，或 `fab-` 用于品牌图标。详见 [免费图标集](https://fontawesome.com/v6/search) 中的可用图标。
-- **编辑 URL 模板:** 提供编辑 URL 模板时，会显示一个“建议编辑”按钮（看起来像 <i class="fas fa-pencil"></i>），可直接跳转到当前查看页面的编辑界面。例如 GitHub 项目可设置为 `https://github.com/<owner>/<repo>/edit/<branch>/{path}`，Bitbucket 项目可设置为 `https://bitbucket.org/<owner>/<repo>/src/<branch>/{path}?mode=edit`，其中 {path} 会被替换为文件在仓库中的完整路径。
-- **输入 404:** 用于缺失文件的 markdown 文件名。对应的输出文件名将与该名称相同，但扩展名替换为 `html`。默认值为 `404.md`。
-- **网站 URL:** 书籍将被托管的网址。这是必需的，以确保导航链接和 404 文件中的脚本/css 引用在访问子目录中的网址时也能正常工作。默认值为 `/`。如果 `site-url` 被设置，请确保使用文档相对链接来引用你的资源，即链接不应以 `/` 开头。
-- **规范网站 URL:** 设置书籍的规范 URL，用于搜索引擎确定内容的主网址。当你网站部署在多个网址时使用此选项。例如，当你有多个版本的网站部署时，可以将所有部署指向最新版本的网址。如果没有设置，你的内容可能会因重复而被处罚，访客也可能被引导至书籍的过时版本。
-- **CNAME:** 你的书籍将被托管的 DNS 子域或顶级域名。此字符串会写入网站根目录下的 CNAME 文件，如 GitHub Pages 所要求的（详见 [*管理 GitHub Pages 站点的自定义域名*][自定义域名]）。
-- **文件哈希:** 在静态资源文件名中包含文件内容的加密“指纹”，这样当文件内容更改时，文件名也会更改。例如，`css/chrome.css` 可能变成 `css/chrome-9b8f428e.css`。章节 HTML 文件不会重命名。静态 CSS 和 JS 文件可以使用 `{{ resource "filename" }}` 指令互相引用。默认值为 `true`。
-- **侧边栏头部导航:** 如果 `true`，侧边栏将包含当前页面上的标题导航。默认值为 `true`。
-- **可缩放图片:** 如果 `true`，点击图片时会打开一个模态框，显示图片的扩展视图。默认值为 `true`。
+- **theme:** mdBook comes with a default theme and all the resource files needed
+  for it. But if this option is set, mdBook will selectively overwrite the theme
+  files with the ones found in the specified folder.
+- **default-theme:** The built-in theme to select by default in the
+  'Change Theme' dropdown. Accepted values are `light`, `rust`, `coal`, `navy`,
+  and `ayu`. Defaults to `light`.
+- **preferred-dark-theme:** The built-in theme to use when the browser requests
+  the dark version of the site via the
+  [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
+  CSS media query. Accepted values are `light`, `rust`, `coal`, `navy`, and
+  `ayu`. Defaults to `navy`.
+- **smart-punctuation:** Converts quotes to curly quotes, `...` to `…`, `--` to en-dash, and `---` to em-dash.
+  See [Smart Punctuation](../markdown.md#smart-punctuation).
+  Defaults to `true`.
+- **definition-lists:** Enables [definition lists](../markdown.md#definition-lists). Defaults to `true`.
+- **admonitions:** Enables [admonitions](../markdown.md#admonitions). Defaults to `true`.
+- **mathjax-support:** Adds support for [MathJax](../mathjax.md). Defaults to
+  `false`.
+- **additional-css:** If you need to slightly change the appearance of your book
+  without overwriting the whole style, you can specify a set of stylesheets that
+  will be loaded after the default ones where you can surgically change the
+  style.
+- **additional-js:** If you need to add some behaviour to your book without
+  removing the current behaviour, you can specify a set of JavaScript files that
+  will be loaded alongside the default one.
+- **preload-js:** If you need to load some JavaScript files before mdBook's front-end scripts,
+  you can specify a set of JavaScript files. This can be used to register extra
+  highlight.js languages or ACE modes.
+- **no-section-label:** mdBook by defaults adds numeric section labels in the table of
+  contents column. For example, "1.", "2.1". Set this option to true to disable
+  those labels. Defaults to `false`.
+- **git-repository-url:**  A url to the git repository for the book. If provided
+  an icon link will be output in the menu bar of the book.
+- **git-repository-icon:** The Font Awesome icon class to use for the git repository link. Defaults to `fab-github` which looks like <i class="fab fa-github"></i>. If you are not using GitHub, another option to consider is `fas-code-fork` which looks like <i class="fas fa-code-fork"></i>. The start of the string should be `fa-` for regular icons, `fas-` for solid icons, or `fab-` for brand icons. See the [free icon set](https://fontawesome.com/v6/search) for the available icons.
+- **edit-url-template:** Edit url template, when provided shows a
+  "Suggest an edit" button (which looks like <i class="fas fa-pencil"></i>) for directly jumping to editing the currently
+  viewed page. For e.g. GitHub projects set this to
+  `https://github.com/<owner>/<repo>/edit/<branch>/{path}` or for
+  Bitbucket projects set it to
+  `https://bitbucket.org/<owner>/<repo>/src/<branch>/{path}?mode=edit`
+  where {path} will be replaced with the full path of the file in the
+  repository.
+- **input-404:** The name of the markdown file used for missing files.
+  The corresponding output file will be the same, with the extension replaced with `html`.
+  Defaults to `404.md`.
+- **site-url:** The url where the book will be hosted. This is required to ensure
+  navigation links and script/css imports in the 404 file work correctly, even when accessing
+  urls in subdirectories. Defaults to `/`. If `site-url` is set,
+  make sure to use document relative links for your assets, meaning they should not start with `/`.
+- **canonical-site-url:** Set the canonical URL for the book, which is used by
+  search engines to determine the primary URL for the content. Use this when
+  your site is deployed at multiple URLs. For example, when you have site
+  deployments for a range of versions, you can point all of them to the URL for
+  the latest version. Without this, your content may be penalized for
+  duplication, and visitors may be directed to an outdated version of the book.
+- **cname:** The DNS subdomain or apex domain at which your book will be hosted.
+  This string will be written to a file named CNAME in the root of your site, as
+  required by GitHub Pages (see [*Managing a custom domain for your GitHub Pages
+  site*][custom domain]).
+- **hash-files:** Include a cryptographic "fingerprint" of the files' contents in static asset filenames,
+  so that if the contents of the file are changed, the name of the file will also change.
+  For example, `css/chrome.css` may become `css/chrome-9b8f428e.css`.
+  Chapter HTML files are not renamed.
+  Static CSS and JS files can reference each other using `{{ resource "filename" }}` directives.
+  Defaults to `true`.
+- **sidebar-header-nav:** If `true`, the sidebar will contain navigation for headers on the current page. Default is `true`.
+- **zoomable-images:** If `true`, when clicking on images, it will open a modal with an expanded view of the image. Default is `true`.
 
-[自定义域名]: https://docs.github.com/en/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site
+[custom domain]: https://docs.github.com/en/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site
 
 ### `[output.html.print]`
 
-`[output.html.print]` 表提供了控制可打印输出的选项。
-默认情况下，mdBook 会在书籍的右上角显示一个图标（看起来像 <i class="fas fa-print"></i>），该图标可以将书籍作为单页打印。
+The `[output.html.print]` table provides options for controlling the printable output.
+By default, mdBook will include an icon on the top right of the book (which looks like <i class="fas fa-print"></i>) that will print the book as a single page.
 
 ```toml
 [output.html.print]
@@ -150,12 +198,13 @@ enable = true    # include support for printable output
 page-break = true # insert page-break after each chapter
 ```
 
-- **启用:** 启用打印支持。当 `false` 时，所有打印支持都不会被渲染。默认为 `true`。
-- **分页:** 在章节之间插入分页符。默认为 `true`。
+- **enable:** Enable print support. When `false`, all print support will not be
+  rendered. Defaults to `true`.
+- **page-break:** Insert page breaks between chapters. Defaults to `true`.
 
 ### `[output.html.fold]`
 
-`[output.html.fold]` 表格提供了控制导航侧边栏中章节列表折叠选项。
+The `[output.html.fold]` table provides options for controlling folding of the chapter listing in the navigation sidebar.
 
 ```toml
 [output.html.fold]
@@ -163,13 +212,14 @@ enable = false    # whether or not to enable section folding
 level = 0         # the depth to start folding
 ```
 
-- **启用:** 启用章节折叠功能。关闭时，所有折叠区域都展开。
-  默认值为 `false`。
-- **级别:** 级别越高，展开的区域越多。当级别为 0 时，所有折叠区域都关闭。默认值为 `0`。
+- **enable:** Enable section-folding. When off, all folds are open.
+  Defaults to `false`.
+- **level:** The higher the more folded regions are open. When level is 0, all
+  folds are closed. Defaults to `0`.
 
 ### `[output.html.playground]`
 
-`[output.html.playground]`表提供了控制Rust示例代码块的选项，以及它们与[Rust Playground]的集成方式。
+The `[output.html.playground]` table provides options for controlling Rust sample code blocks, and their integration with the [Rust Playground].
 
 [Rust Playground]: https://play.rust-lang.org/
 
@@ -182,17 +232,18 @@ line-numbers = false     # displays line numbers for editable code
 runnable = true          # displays a run button for rust code
 ```
 
-- **可编辑:** 允许编辑源代码。默认为 `false`。
-- **可复制:** 在代码片段上显示复制按钮。默认为 `true`。
-- **复制JS:** 将编辑器所需的 JavaScript 文件复制到输出目录。默认为 `true`。
-- **显示行号:** 在可编辑的代码部分显示行号。需要同时将 `editable` 和 `copy-js` 设置为 `true`。默认为 `false`。
-- **可运行:** 显示 Rust 代码片段的运行按钮。将此设置为 `false` 会全局禁用 playground 中的运行功能。默认为 `true`。
+- **editable:** Allow editing the source code. Defaults to `false`.
+- **copyable:** Display the copy button on code snippets. Defaults to `true`.
+- **copy-js:** Copy JavaScript files for the editor to the output directory.
+  Defaults to `true`.
+- **line-numbers:** Display line numbers on editable sections of code. Requires both `editable` and `copy-js` to be `true`. Defaults to `false`.
+- **runnable:** Displays a run button for rust code snippets. Changing this to `false` will disable the run in playground feature globally. Defaults to `true`.
 
 [Ace]: https://ace.c9.io/
 
 ### `[output.html.code]`
 
-`[output.html.code]` 表提供了控制代码块的选项。
+The `[output.html.code]` table provides options for controlling code blocks.
 
 ```toml
 [output.html.code]
@@ -201,15 +252,15 @@ runnable = true          # displays a run button for rust code
 hidelines = { python = "~" }
 ```
 
-- **hidelines:** 一个表格，定义了每种语言中[隐藏代码行](../mdbook.md#hiding-code-lines)的工作方式。  
-  键是语言，值是一个字符串，会导致以该前缀开头的代码行被隐藏。
+- **hidelines:** A table that defines how [hidden code lines](../mdbook.md#hiding-code-lines) work for each language.
+  The key is the language and the value is a string that will cause code lines starting with that prefix to be hidden.
 
 ### `[output.html.search]`
 
-`[output.html.search]` 表提供了控制内置文本 [搜索] 的选项。  
-mdBook 必须使用启用 `search` 特性进行编译（默认启用）。
+The `[output.html.search]` table provides options for controlling the built-in text [search].
+mdBook must be compiled with the `search` feature enabled (on by default).
 
-[搜索]: ../../guide/reading.md#search
+[search]: ../../guide/reading.md#search
 
 ```toml
 [output.html.search]
@@ -225,20 +276,30 @@ heading-split-level = 3  # link results to heading levels
 copy-js = true           # include Javascript code for search
 ```
 
-- **enable:** 启用搜索功能。默认为 `true`。
-- **limit-results:** 搜索结果的最大数量。默认为 `30`。
-- **teaser-word-count:** 用于搜索结果摘要的单词数量。默认为 `30`。
-- **use-boolean-and:** 定义多个搜索词之间的逻辑关系。如果为 true，则每个结果必须包含所有搜索词。默认为 `false`。
-- **boost-title:** 如果搜索词出现在标题中，搜索结果得分的提升系数。默认为 `2`。
-- **boost-hierarchy:** 如果搜索词出现在层级结构中，搜索结果得分的提升系数。层级结构包含所有父文档标题和所有父级标题。默认为 `1`。
-- **boost-paragraph:** 如果搜索词出现在正文中，搜索结果得分的提升系数。默认为 `1`。
-- **expand:** 如果搜索应匹配更长的结果，例如搜索 `micro` 应匹配 `microwave`。默认为 `true`。
-- **heading-split-level:** 搜索结果将链接到包含结果的文档部分。文档按此级别或更低级别的标题进行分割。默认为 `3`。(`### This is a level 3 heading`)
-- **copy-js:** 将搜索实现所需的 JavaScript 文件复制到输出目录。默认为 `true`。
+- **enable:** Enables the search feature. Defaults to `true`.
+- **limit-results:** The maximum number of search results. Defaults to `30`.
+- **teaser-word-count:** The number of words used for a search result teaser.
+  Defaults to `30`.
+- **use-boolean-and:** Define the logical link between multiple search words. If
+  true, all search words must appear in each result. Defaults to `false`.
+- **boost-title:** Boost factor for the search result score if a search word
+  appears in the header. Defaults to `2`.
+- **boost-hierarchy:** Boost factor for the search result score if a search word
+  appears in the hierarchy. The hierarchy contains all titles of the parent
+  documents and all parent headings. Defaults to `1`.
+- **boost-paragraph:** Boost factor for the search result score if a search word
+  appears in the text. Defaults to `1`.
+- **expand:** True if search should match longer results e.g. search `micro`
+  should match `microwave`. Defaults to `true`.
+- **heading-split-level:** Search results will link to a section of the document
+  which contains the result. Documents are split into sections by headings this
+  level or less. Defaults to `3`. (`### This is a level 3 heading`)
+- **copy-js:** Copy JavaScript files for the search implementation to the output
+  directory. Defaults to `true`.
 
 #### `[output.html.search.chapter]`
 
-`[output.html.search.chapter]` 表提供了按章节或目录修改搜索设置的能力。每个键是章节源文件或目录的路径，值是应用于该路径的设置表。这会递归合并，更具体的路径会优先。
+The `[output.html.search.chapter]` table provides the ability to modify search settings per chapter or directory. Each key is the path to the chapter source file or directory, and the value is a table of settings to apply to that path. This will merge recursively, with more specific paths taking precedence.
 
 ```toml
 [output.html.search.chapter]
@@ -248,42 +309,49 @@ copy-js = true           # include Javascript code for search
 "appendix/glossary.md" = { enable = true }
 ```
 
-- **启用:** 启用或禁用指定章节的搜索索引功能。默认值为 `true`。这不会覆盖整体的 `output.html.search.enable` 设置；要启用任何搜索功能，必须将 `true` 设置为启用。在禁用章节的索引时要谨慎，因为这可能导致用户在搜索某些术语时产生困惑，期望找到相关内容却未找到。只有在保留章节在索引中会导致搜索结果质量下降的特殊情况下才应使用此功能。
+- **enable:** Enables or disables search indexing for the given chapters. Defaults to `true`. This does not override the overall `output.html.search.enable` setting; that must be `true` for any search functionality to be enabled. Be cautious when disabling indexing for chapters because that can potentially lead to user confusion when they search for terms and expect them to be found. This should only be used in exceptional circumstances where keeping the chapter in the index will cause issues with the quality of the search results.
 
 ### `[output.html.redirect]`
 
-`[output.html.redirect]` 表提供了一种添加重定向的方式。  
-当您移动、重命名或删除页面时，这非常有用，可以确保链接到旧 URL 的链接指向新的位置。
+The `[output.html.redirect]` table provides a way to add redirects.
+This is useful when you move, rename, or remove a page to ensure that links to the old URL will go to the new location.
 
 ```toml
 [output.html.redirect]
 "/appendices/bibliography.html" = "https://rustc-dev-guide.rust-lang.org/appendix/bibliography.html"
 "/other-installation-methods.html" = "../infra/other-installation-methods.html"
-```
 
-# 片段重定向同样有效。
+# Fragment redirects also work.
 "/some-existing-page.html#old-fragment" = "some-existing-page.html#new-fragment"
 
-# 片段重定向也适用于已删除的页面。
+# Fragment redirects also work for deleted pages.
 "/old-page.html" = "new-page.html"
 "/old-page.html#old-fragment" = "new-page.html#new-fragment"
+```
 
-表中包含键值对，其中键是需要创建重定向文件的位置，以构建目录中的绝对路径表示（例如 `/appendices/bibliography.html`）。值可以是浏览器应该跳转到的任何有效URI（例如 `https://rust-lang.org/`、`/overview.html` 或 `../bibliography.html`）。
+The table contains key-value pairs where the key is where the redirect file needs to be created, as an absolute path from the build directory, (e.g. `/appendices/bibliography.html`).
+The value can be any valid URI the browser should navigate to (e.g. `https://rust-lang.org/`, `/overview.html`, or `../bibliography.html`).
 
-这将生成一个 HTML 页面，该页面会自动重定向到指定的位置。
+This will generate an HTML page which will automatically redirect to the given location.
 
-当指定了片段重定向时，页面必须使用 JavaScript 来重定向到正确的位置。这在您重命名或移动了章节标题时非常有用。片段重定向适用于现有页面和已删除的页面。
+When fragment redirects are specified, the page must use JavaScript to redirect to the correct location. This is useful if you rename or move a section header. Fragment redirects work with existing pages and deleted pages.
 
 ## Markdown renderer
 
-Markdown 渲染器将运行预处理器，然后输出最终的 Markdown。这在调试预处理器时非常有用，尤其是结合 `mdbook test` 使用，以查看 `mdbook` 正在传递给 `rustdoc` 的 Markdown 内容。
+The Markdown renderer will run preprocessors and then output the resulting
+Markdown. This is mostly useful for debugging preprocessors, especially in
+conjunction with `mdbook test` to see the Markdown that `mdbook` is passing
+to `rustdoc`.
 
-Markdown 渲染器已包含在 `mdbook` 中，但默认禁用。通过在您的 `book.toml` 中添加一个空表即可启用它，如下所示：
+The Markdown renderer is included with `mdbook` but disabled by default.
+Enable it by adding an empty table to your `book.toml` as follows:
 
 ```toml
 [output.markdown]
 ```
 
-目前，Markdown 渲染器没有配置选项；只有是否启用或禁用。
+There are no configuration options for the Markdown renderer at this time;
+only whether it is enabled or disabled.
 
-参见 [预处理器文档](preprocessors.md)，了解如何指定应在 Markdown 渲染器运行前执行的预处理器。
+See [the preprocessors documentation](preprocessors.md) for how to
+specify which preprocessors should run before the Markdown renderer.

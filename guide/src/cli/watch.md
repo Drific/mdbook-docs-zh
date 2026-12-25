@@ -1,10 +1,15 @@
 # The watch command
 
-`watch`命令在你希望你的书在每次文件更改时都进行渲染时非常有用。你可以在每次文件更改后重复执行`mdbook build`。但使用`mdbook watch`一次就可以监视你的文件，并在你修改文件时自动触发构建；这包括重新创建仍被提及在`SUMMARY.md`中的已删除文件！
+The `watch` command is useful when you want your book to be rendered on every
+file change. You could repeatedly issue `mdbook build` every time a file is
+changed. But using `mdbook watch` once will watch your files and will trigger a
+build automatically whenever you modify a file; this includes re-creating
+deleted files still mentioned in `SUMMARY.md`!
 
 #### Specify a directory
 
-`watch` 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。
+The `watch` command can take a directory as an argument to use as the book's
+root instead of the current working directory.
 
 ```bash
 mdbook watch path/to/book
@@ -12,16 +17,25 @@ mdbook watch path/to/book
 
 #### `--open`
 
-当您使用 `--open` (`-o`) 选项时，mdbook 会在您的默认网络浏览器中打开渲染后的书籍。
+When you use the `--open` (`-o`) option, mdbook will open the rendered book in
+your default web browser.
 
 #### `--dest-dir`
 
-`--dest-dir`（`-d`）选项允许你更改书籍的输出目录。相对路径会被解释为相对于当前目录。如果未指定，则默认使用`book.toml`中`build.build-dir`键的值，或`./book`。
+The `--dest-dir` (`-d`) option allows you to change the output directory for the
+book. Relative paths are interpreted relative to the current directory. If
+not specified it will default to the value of the `build.build-dir` key in
+`book.toml`, or to `./book`.
 
 {{#include arg-watcher.md}}
 
 #### Specify exclude patterns
 
-`watch`命令不会自动触发书根目录下`.gitignore`文件中列出的文件的构建。`.gitignore`文件可能包含在[gitignore文档](https://git-scm.com/docs/gitignore)中描述的文件模式。这可以用于忽略某些编辑器生成的临时文件。
+The `watch` command will not automatically trigger a build for files listed in
+the `.gitignore` file in the book root directory. The `.gitignore` file may
+contain file patterns described in the [gitignore
+documentation](https://git-scm.com/docs/gitignore). This can be useful for
+ignoring temporary files created by some editors.
 
-注意：仅使用书根目录中的 `.gitignore`。父目录中的全局 `$HOME/.gitignore` 或 `.gitignore` 文件不会被使用。
+_Note: Only `.gitignore` from book root directory is used. Global
+`$HOME/.gitignore` or `.gitignore` files in parent directories are not used._

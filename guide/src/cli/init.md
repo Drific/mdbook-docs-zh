@@ -1,35 +1,45 @@
 # The init command
 
-有一些最小的模板代码是每本新书都相同的。为此，mdBook 提供了 `init` 命令。
+There is some minimal boilerplate that is the same for every new book. It's for
+this purpose that mdBook includes an `init` command.
 
-`init` 命令的使用方式如下：
+The `init` command is used like this:
 
 ```bash
 mdbook init
 ```
 
-当第一次使用 `init` 命令时，会为您设置几个文件：
+When using the `init` command for the first time, a couple of files will be set
+up for you:
 ```bash
 book-test/
 ├── book
 └── src
     ├── chapter_1.md
     └── SUMMARY.md
-``` /no_think
+```
 
-- `src`目录是你用markdown编写书的地方。它包含所有源文件、配置文件等。
+- The `src` directory is where you write your book in markdown. It contains all
+  the source files, configuration files, etc.
 
-- `book`目录是你的书被渲染的地方。所有输出都已准备就绪，可以上传到服务器供你的观众查看。
+- The `book` directory is where your book is rendered. All the output is ready
+  to be uploaded to a server to be seen by your audience.
 
-- `SUMMARY.md` 是你书籍的骨架，并在 [另一章](../format/summary.md) 中有更详细的讨论。
+- The `SUMMARY.md` is the skeleton of your
+  book, and is discussed in more detail [in another
+  chapter](../format/summary.md).
 
-#### 提示：从 SUMMARY.md 生成章节
+#### Tip: Generate chapters from SUMMARY.md
 
-当一个 `SUMMARY.md` 文件已经存在时，`init` 命令会首先解析它，并根据 `SUMMARY.md` 中使用的路径生成缺失的文件。这允许你先思考并创建书籍的整个结构，然后让 mdBook 为你生成这些文件。
+When a `SUMMARY.md` file already exists, the `init` command will first parse it
+and generate the missing files according to the paths used in the `SUMMARY.md`.
+This allows you to think and create the whole structure of your book and then
+let mdBook generate it for you.
 
 #### Specify a directory
 
-`init`命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。
+The `init` command can take a directory as an argument to use as the book's root
+instead of the current working directory.
 
 ```bash
 mdbook init path/to/book
@@ -37,13 +47,16 @@ mdbook init path/to/book
 
 #### `--theme`
 
-当你使用 `--theme` 标志时，默认主题将被复制到你的源目录中的一个名为 `theme` 的目录中，以便你可以对其进行修改。
+When you use the `--theme` flag, the default theme will be copied into a
+directory called `theme` in your source directory so that you can modify it.
 
-主题是选择性覆盖的，这意味着如果您不想覆盖某个特定文件，只需删除它，就会使用默认文件。
+The theme is selectively overwritten, this means that if you don't want to
+overwrite a specific file, just delete it and the default file will be used.
 
 #### `--title`
 
-指定书籍的标题。如果未提供，将出现一个交互式提示以询问标题。
+Specify a title for the book. If not supplied, an interactive prompt will ask for 
+a title. 
 
 ```bash
 mdbook init --title="my amazing book"
@@ -51,8 +64,8 @@ mdbook init --title="my amazing book"
 
 #### `--ignore`
 
-创建一个`.gitignore`文件，用于忽略在[构建]书籍时创建的`book`目录。  
-如果未提供，将出现一个交互式提示，询问是否需要创建。
+Create a `.gitignore` file configured to ignore the `book` directory created when [building] a book. 
+If not supplied, an interactive prompt will ask whether it should be created.
 
 ```bash
 mdbook init --ignore=none
@@ -62,8 +75,8 @@ mdbook init --ignore=none
 mdbook init --ignore=git
 ```
 
-[构建]: build.md
+[building]: build.md
 
 #### `--force`
 
-跳过创建 `.gitignore` 的提示以及为书籍设置标题的提示。
+Skip the prompts to create a `.gitignore` and for the title for the book.
