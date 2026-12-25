@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fe778693.js"></script>
+        <script src="../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,19 +183,20 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="the-completions-command"><a class="header" href="#the-completions-command">The completions command</a></h1>
-<p>completions命令用于为一些常见的shell生成自动补全功能。
-这意味着当你在shell中输入<code>mdbook</code>时，可以按下shell的自动补全键（通常是Tab键），它可能会显示有效的选项，或者完成部分输入。</p>
-<p>首先需要为您的 shell 安装补全功能:</p>
+                        <h1 id="completions命令"><a class="header" href="#completions命令">completions命令</a></h1>
+<p>completions命令用于为一些常见的shell生成自动补全。
+这意味着当你在shell中输入<code>mdbook</code>时，你可以按下shell的自动补全键（通常是Tab键），它可能会显示有效的选项，或者完成部分输入。</p>
+<p>完成补全功能的第一步是为您的 shell 安装补全脚本：</p>
 <pre><code class="language-bash"># bash
 mdbook completions bash &gt; ~/.local/share/bash-completion/completions/mdbook
 # oh-my-zsh
 mdbook completions zsh &gt; ~/.oh-my-zsh/completions/_mdbook
 autoload -U compinit &amp;&amp; compinit
 </code></pre>
-<p>该命令会为给定的 shell 打印一个补全脚本。
-运行 <code>mdbook completions --help</code> 可以查看支持的 shell 列表。</p>
-<p>补全文件的存放位置取决于你使用的 shell 和操作系统。如需了解如何放置脚本，请查阅你所使用 shell 的文档。</p>
+<p>该命令为给定的 shell 打印一个自动补全脚本。
+运行 <code>mdbook completions --help</code> 查看支持的 shell 列表。</p>
+<p>自动补全脚本的放置位置取决于你使用的 shell 和操作系统。
+查阅你的 shell 的文档以获取更多关于放置脚本位置的信息。</p>
 
                     </main>
 

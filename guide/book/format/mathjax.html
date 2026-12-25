@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>MathJax 支持 - mdBook Documentation</title>
+        <title>MathJax支持 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fe778693.js"></script>
+        <script src="../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,28 +183,26 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="mathjax-support"><a class="header" href="#mathjax-support">MathJax support</a></h1>
-<p>mdBook 通过 <a href="https://www.mathjax.org/">MathJax</a> 提供对数学公式的可选支持。</p>
-<p>要启用 MathJax，你需要在 <code>book.toml</code> 的 <code>output.html</code> 部分添加 <code>mathjax-support</code> 键。</p>
+                        <h1 id="mathjax支持"><a class="header" href="#mathjax支持">MathJax支持</a></h1>
+<p>mdBook 可以通过<a href="https://www.mathjax.org/">MathJax</a>支持可选的数学公式。</p>
+<p>要启用 MathJax，请在 <code>book.toml</code> 文件的 <code>output.html</code> 部分添加 <code>mathjax-support</code> 关键字。</p>
 <pre><code class="language-toml">[output.html]
 mathjax-support = true
 </code></pre>
 <blockquote>
-<p><strong>注意：</strong> MathJax 通常使用的分隔符目前尚未支持。您目前不能使用 <code>$$ ... $$</code> 作为分隔符，<code>\[ ... \]</code> 分隔符需要一个额外的反斜杠才能正常工作。希望这项限制能尽快解除。</p>
+<p><strong>注意：</strong> MathJax 通常使用的分隔符目前还不支持。您目前无法使用 <code>$$ ... $$</code> 分隔符，并且需要额外的一个反斜杠使 <code>\(...\)</code> 分隔符生效。希望这个限制能尽快解除。</p>
 </blockquote>
 <blockquote>
-<p><strong>注意：</strong> 当你在 MathJax 块中使用双反斜杠（例如在 <code>\begin{cases} \frac 1 2 \\ \frac 3 4 \end{cases}</code> 这样的命令中），你需要
-添加 <em>两个额外</em> 的反斜杠（例如：<code>\begin{cases} \frac 1 2 \\\\ \frac 3 4 \end{cases}</code>）。</p>
+<p><strong>注意：</strong> 当你在 MathJax 块中使用双反斜杠（例如在命令如 <code>\begin{cases} \frac 1 2 \\ \frac 3 4 \end{cases}</code> 中）时，你需要添加_两个额外的_反斜杠（例如，<code>\begin{cases} \frac 1 2 \\\\ \frac 3 4 \end{cases}</code>）。</p>
 </blockquote>
-<h3 id="行内公式"><a class="header" href="#行内公式">行内公式</a></h3>
-<p>行内公式由 <code>\\(</code> 和 <code>\\)</code> 包围。例如，要呈现以下行内公式 \( \int x dx = \frac{x^2}<code>\\)</code> + C \)，您需要编写如下内容：</p>
+<h3 id="内联公式"><a class="header" href="#内联公式">内联公式</a></h3>
+<p>内联公式由 <code>\\(</code> 和 <code>\\)</code> 限定。例如，要渲染以下内联公式 \( \int x dx = \frac{x^2}{2} + C \)，你需要编写如下内容：</p>
 <pre><code>\\( \int x dx = \frac{x^2}{2} + C \\)
 </code></pre>
-<h3 id="块方程"><a class="header" href="#块方程">块方程</a></h3>
-<p>块方程由 <code>\\[</code> 和 <code>\\]</code> 包围。要渲染以下
-方程</p>
-<p>$$ \mu = \frac{1}{N} \sum_{i=0} x_i $$</p>
-<p>you would write:</p>
+<h3 id="块级公式"><a class="header" href="#块级公式">块级公式</a></h3>
+<p>块级公式通过 <code>\\[</code> 和 <code>\\]</code> 进行分隔。要渲染以下公式</p>
+<p>\[ \mu = \frac{1}{N} \sum_{i=0} x_i \]</p>
+<p>你会写：</p>
 <pre><code class="language-bash">\\[ \mu = \frac{1}{N} \sum_{i=0} x_i \\]
 </code></pre>
 

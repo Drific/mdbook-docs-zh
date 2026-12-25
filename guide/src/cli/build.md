@@ -1,22 +1,18 @@
-# The build command
+# 构建命令
 
-The build command is used to render your book:
+构建命令用于渲染你的书：
 
 ```bash
 mdbook build
 ```
 
-It will try to parse your `SUMMARY.md` file to understand the structure of your
-book and fetch the corresponding files. Note that this will also create files
-mentioned in `SUMMARY.md` which are not yet present.
+它将尝试解析你的 `SUMMARY.md` 文件以理解书的结构并获取相应的文件。请注意，这也会创建 `SUMMARY.md` 中提到但尚未存在的文件。
 
-The rendered output will maintain the same directory structure as the source for
-convenience. Large books will therefore remain structured when rendered.
+渲染输出将保持与源文件相同的目录结构，以便于使用。因此，大型书籍在渲染后仍将保持结构化。
 
-#### Specify a directory
+#### 指定一个目录
 
-The `build` command can take a directory as an argument to use as the book's
-root instead of the current working directory.
+`build` 命令可以接受一个目录作为参数，使用该目录作为书的根目录，而不是当前工作目录。
 
 ```bash
 mdbook build path/to/book
@@ -24,17 +20,12 @@ mdbook build path/to/book
 
 #### `--open`
 
-When you use the `--open` (`-o`) flag, mdbook will open the rendered book in
-your default web browser after building it.
+当你使用 `--open` (`-o`) 选项时，mdbook 在构建完成后会用默认的网页浏览器打开渲染后的书。
 
 #### `--dest-dir`
 
-The `--dest-dir` (`-d`) option allows you to change the output directory for the
-book. Relative paths are interpreted relative to the current directory. If
-not specified it will default to the value of the `build.build-dir` key in
-`book.toml`, or to `./book`.
+`--dest-dir` (`-d`) 选项允许你更改书籍的输出目录。相对路径相对于当前目录进行解释。如果没有指定，默认值为 `book.toml` 中的 `build.build-dir` 键的值，或者为 `./book`。
 
 -------------------
 
-***Note:*** *The build command copies all files (excluding files with `.md` extension) from the source directory
-into the build directory.*
+***注意：*** *构建命令会将源目录中所有非 `.md` 扩展名的文件复制到构建目录中。*

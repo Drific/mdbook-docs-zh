@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-fe778693.js"></script>
+        <script src="../../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,12 +183,12 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="editor"><a class="header" href="#editor">Editor</a></h1>
-<p>除了提供可运行的代码游乐场外，mdBook 还可以选择性地允许它们可编辑。为了启用可编辑的代码块，需要将以下内容添加到 <em><strong>book.toml</strong></em> 中：</p>
+                        <h1 id="编辑器"><a class="header" href="#编辑器">编辑器</a></h1>
+<p>除了提供可运行的代码 playground 之外，mdBook 还可选地允许它们被编辑。为了启用可编辑的代码块，需要在 <em><strong>book.toml</strong></em> 中添加以下内容：</p>
 <pre><code class="language-toml">[output.html.playground]
 editable = true
 </code></pre>
-<p>在启用可编辑代码块后，必须向代码块添加 <code>editable</code> 属性以使其可编辑：</p>
+<p>启用可编辑代码块后，必须向代码块添加<code>editable</code>属性才能使其可编辑：</p>
 <pre><code class="language-markdown">```rust,editable
 fn main() {
     let number = 5;
@@ -196,19 +196,19 @@ fn main() {
 }
 ```
 </code></pre>
-<p>上面的内容将生成一个可编辑的 Playground：</p>
+<p>上述将生成一个可编辑的练习场：</p>
 <pre class="playground"><code class="language-rust editable edition2018">fn main() {
     let number = 5;
     print!("{}", number);
 }</code></pre>
-<p>注意可编辑的游乐场中新增的 <code>Undo Changes</code> 按钮。</p>
-<h2 id="customizing-the-editor"><a class="header" href="#customizing-the-editor">Customizing the editor</a></h2>
-<p>默认情况下，编辑器是<a href="https://ace.c9.io/">Ace</a>编辑器，但如果需要，可以通过提供不同的文件夹来覆盖其功能：</p>
+<p>注意可编辑代码框中的新 <code>撤销更改</code> 按钮。</p>
+<h2 id="自定义编辑器"><a class="header" href="#自定义编辑器">自定义编辑器</a></h2>
+<p>默认使用的编辑器是<a href="https://ace.c9.io/">Ace</a>编辑器，但如果有需要，可以通过提供不同的文件夹来覆盖其功能：</p>
 <pre><code class="language-toml">[output.html.playground]
 editable = true
 editor = "/path/to/editor"
 </code></pre>
-<p>请注意，为了使编辑器的更改能够正常工作，<code>book.js</code> 需要在 <code>theme</code> 文件夹中被覆盖，因为它与默认的 Ace 编辑器存在一些耦合关系。</p>
+<p>请注意，为了使编辑器更改正确工作，需要覆盖 <code>theme</code> 文件夹内的 <code>book.js</code>，因为其中有一些与默认的 Ace 编辑器的耦合。</p>
 
                     </main>
 

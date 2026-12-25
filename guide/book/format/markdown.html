@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fe778693.js"></script>
+        <script src="../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,241 +184,262 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="markdown"><a class="header" href="#markdown">Markdown</a></h1>
-<p>mdBook 的 <a href="https://github.com/raphlinus/pulldown-cmark">解析器</a> 遵循 <a href="https://commonmark.org/">CommonMark</a> 规范，并包含以下一些扩展。你可以通过快速 <a href="https://commonmark.org/help/tutorial/">教程</a> 学习，或 <a href="https://spec.commonmark.org/dingus/">实时尝试</a> CommonMark。本文档不包含完整的 Markdown 概述，但下面是一些基础知识的高层次概述。如需更深入的体验，请查看 <a href="https://www.markdownguide.org">Markdown 指南</a>。</p>
-<h2 id="text-and-paragraphs"><a class="header" href="#text-and-paragraphs">Text and paragraphs</a></h2>
-<p>文本的渲染相对可预测：</p>
-<p>这里有一行文字。</p>
-<p>This is a new line.</p>
+<p>mdBook 的 <a href="https://github.com/raphlinus/pulldown-cmark">解析器</a> 遵循 <a href="https://commonmark.org/">CommonMark</a> 规范，并包含一些扩展，如下所述。
+您可以快速浏览 <a href="https://commonmark.org/help/tutorial/">教程</a>，
+或者 <a href="https://spec.commonmark.org/dingus/">尝试</a> 实时使用 CommonMark。Markdown 的完整概述超出了本文档的范围，但以下是一个高层次的基本概述。如需深入了解，请参阅
+<a href="https://www.markdownguide.org">Markdown Guide</a>。</p>
+<h2 id="文本和段落"><a class="header" href="#文本和段落">文本和段落</a></h2>
+<p>文本渲染相对可预测：</p>
+<p>这里是一行文本。</p>
+<p>这是新的一行。</p>
 <pre><code>
-看起来会像你预期的那样：
+将看起来像你预期的那样：
 
-Here is a line of text.
+这里是一行文本。
 
-This is a new line.
+这是一行新内容。
 
-## Headings
+## 标题
 
-标题使用 `#` 标记，并且应单独成行。更多的 `#` 表示更小的标题：
+标题使用`#`标记，并且应该单独占一行。更多的`#`表示更小的标题：
 
-```markdown
-### A heading 
+### 一个标题
 
-Some text.
+一些文本。
 
-#### A smaller heading 
+#### 一个较小的标题
 
-More text.
+更多文本。
 </code></pre>
-<h3 id="a-heading"><a class="header" href="#a-heading">A heading</a></h3>
-<p>Some text.</p>
-<h4 id="a-smaller-heading"><a class="header" href="#a-smaller-heading">A smaller heading</a></h4>
-<p>More text.</p>
-<h2 id="lists"><a class="header" href="#lists">Lists</a></h2>
+<h3 id="一个标题"><a class="header" href="#一个标题">一个标题</a></h3>
+<p>一些文本。</p>
+<h4 id="一个小一点的标题"><a class="header" href="#一个小一点的标题">一个小一点的标题</a></h4>
+<p>更多文本。</p>
+<h2 id="列表"><a class="header" href="#列表">列表</a></h2>
 <p>列表可以是无序的或有序的。有序列表会自动排序：</p>
-<ul>
-<li>牛奶</li>
-<li>鸡蛋</li>
-<li>黄油</li>
-</ul>
+<pre><code class="language-markdown">* 牛奶
+* 鸡蛋
+* 黄油
+</code></pre>
 <ol>
 <li>胡萝卜</li>
-<li>青菜</li>
 <li>芹菜</li>
+<li>萝卜</li>
 </ol>
-<ul>
-<li>milk</li>
-<li>eggs</li>
-<li>butter</li>
-</ul>
-<ol>
-<li>胡萝卜</li>
-<li>青菜</li>
-<li>芹菜</li>
-</ol>
-<h2 id="links"><a class="header" href="#links">Links</a></h2>
-<p>链接到一个 URL 或本地文件很简单：</p>
-<pre><code class="language-markdown">Use [mdBook](https://github.com/rust-lang/mdBook). 
+<pre><code>
+* 牛奶
+* 鸡蛋
+* 黄油
 
-Read about [mdBook](mdbook.md).
+1. 胡萝卜
+1. 芹菜
+1. 萝卜
 
-现在是[一个 mdBook 链接]，不是内联的，与上面不同。
+## 链接
 
-A bare url: &lt;https://www.rust-lang.org&gt;.
+链接到 URL 或本地文件非常简单：
+
+使用 [mdBook](https://github.com/rust-lang/mdBook)。
+
+阅读 [mdBook](mdbook.md)。
+
+而现在有一个[mdBook链接]不是内联的，与上面的不同。
+
+[id]: an_mdbook_link_that_is_not_inline_unlike_the_above.md "mdBook链接"
+
+一个裸露的url: &lt;https://www.rust-lang.org&gt;
 
 [一个 mdBook 链接]: https://github.com/rust-lang/mdBook
 </code></pre>
-<p>Use <a href="https://github.com/rust-lang/mdBook">mdBook</a>.</p>
-<p>Read about <a href="mdbook.html">mdBook</a>.</p>
-<p>现在是<a href="https://github.com/rust-lang/mdBook">一个 mdBook 链接</a>，不是内联的，不同于上面的例子。</p>
-<p>A bare url: <a href="https://www.rust-lang.org">https://www.rust-lang.org</a>.</p>
-<hr>
-<p>以<code>.md</code>结尾的相对链接将被转换为<code>.html</code>扩展名。
-在可能的情况下，建议使用<code>.md</code>链接。
-这在在mdBook之外查看Markdown文件时非常有用，例如在GitHub或GitLab上，这些平台会自动渲染Markdown。</p>
-<p>指向 <code>README.md</code> 的链接将被转换为 <code>index.html</code>。<br>这是由于某些服务（如 GitHub）会自动渲染 README 文件，但 Web 服务器通常期望根文件名为 <code>index.html</code>。</p>
-<p>您可以使用 <code>#</code> 片段链接到特定的标题。<br>例如，<code>mdbook.md#text-and-paragraphs</code> 会链接到上面的 <a href="#text-and-paragraphs">Text and Paragraphs</a> 部分。<br>ID 是通过将标题进行转换生成的，例如转换为小写并用连字符替换空格。<br>您可以点击任意标题，然后查看浏览器中的 URL，以了解片段的具体形式。</p>
-<h2 id="images"><a class="header" href="#images">Images</a></h2>
-<p>包含图片只需包含一个指向它们的链接，这与上面的 <em>链接</em> 部分类似。以下 markdown 包含了位于与当前文件同一级别的 <code>images</code> 目录中的 Rust 标志 SVG 图像：</p>
+<p>使用 <a href="https://github.com/rust-lang/mdBook">mdBook</a>。</p>
+<p>阅读 <a href="mdbook.html">mdBook</a>。</p>
+<p>而现在有一个[mdBook链接]并不内联，与上述不同。</p>
+<p>一个裸露的URL: <a href="https://www.rust-lang.org">https://www.rust-lang.org</a></p>
+<p>相对链接以 <code>.md</code> 结尾的将被转换为 <code>.html</code> 扩展名。
+建议尽可能使用 <code>.md</code> 链接。
+这在不在 mdBook 外部查看 Markdown 文件时很有用，例如在 GitHub 或 GitLab 上，这些平台会自动渲染 Markdown。</p>
+<p>链接到 <code>README.md</code> 的链接将被转换为 <code>index.html</code>。
+这是因为一些服务（如 GitHub）会自动渲染 README 文件，但 Web 服务器通常期望根文件名为 <code>index.html</code>。</p>
+<p>您可以使用 <code>#</code> 片段链接到单独的标题。
+例如，<code>mdbook.md#text-and-paragraphs</code> 会链接到上面的 <a href="#text-and-paragraphs">文本和段落</a> 部分。
+ID 是通过将标题转换为小写并将空格替换为破折号来创建的。
+您可以点击任何标题并查看浏览器中的 URL 以查看片段的样子。</p>
+<h2 id="图像"><a class="header" href="#图像">图像</a></h2>
+<p>包含图片就像包含链接一样简单，如同上面的 <em>链接</em> 部分所示。以下 Markdown 代码
+包含了位于与该文件同级的 <code>images</code> 目录中的 Rust 标志 SVG 图像：</p>
 <pre><code class="language-markdown">![The Rust Logo](images/rust-logo-blk.svg)
 </code></pre>
-<p>当使用 mdBook 构建时，会生成以下 HTML：</p>
-<pre><code class="language-html">&lt;p&gt;&lt;img src="images/rust-logo-blk.svg" alt="The Rust Logo" /&gt;&lt;/p&gt;
+<p>构建时使用mdBook生成的HTML如下：</p>
+<pre><code class="language-html">&lt;p&gt;&lt;img src="images/rust-logo-blk.svg" alt="Rust 徽标" /&gt;&lt;/p&gt;
 </code></pre>
-<p>当然，它会像这样显示图像：</p>
+<p>当然会像下面这样显示图片：</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/rust-logo-blk.svg" alt="The Rust Logo"><span class="img-wrapper"><img src="images/rust-logo-blk.svg" alt="The Rust Logo"></span></label></p>
-<h2 id="extensions"><a class="header" href="#extensions">Extensions</a></h2>
-<p>mdBook 除了标准的 CommonMark 规范之外，还有一些扩展功能。</p>
-<h3 id="strikethrough"><a class="header" href="#strikethrough">Strikethrough</a></h3>
-<p>文本可以通过在文本两侧各使用一个或两个波浪线字符来用一条水平线穿过中间进行渲染：</p>
-<pre><code class="language-text">An example of ~~strikethrough text~~.
+<h2 id="扩展插件"><a class="header" href="#扩展插件">扩展插件</a></h2>
+<p>mdBook 除了标准的 CommonMark 规范之外，还具有几个扩展。</p>
+<h3 id="删除线"><a class="header" href="#删除线">删除线</a></h3>
+<p>文本可以通过在中间加上一条水平线来渲染，方法是用一个或两个波浪字符包围文本的每一侧：</p>
+<pre><code class="language-text">~~删除线文本~~的示例。
 </code></pre>
-<p>This example will render as:</p>
+<p>此示例将渲染为：</p>
 <blockquote>
-<p><del>划掉文本的例子</del></p>
+<p>一个带<del>删除线文本</del>的例子。</p>
 </blockquote>
-<p>这使用了 <a href="https://github.github.com/gfm/#strikethrough-extension-">GitHub Strikethrough 扩展</a>。</p>
-<h3 id="footnotes"><a class="header" href="#footnotes">Footnotes</a></h3>
-<p>脚注会在文本中生成一个小型的编号链接，点击该链接会将读者带到项目底部的脚注文本。脚注标签的写法类似于链接参考，以一个箭头开头。脚注文本的写法类似于链接参考定义，标签之后跟随文本。示例：</p>
-<p>这是一个脚注<sup class="footnote-reference" id="fr-note-1"><a href="#footnote-note">1</a></sup>的例子。</p>
-<p>This example will render as:</p>
-<blockquote>
-<p>这是脚注<sup class="footnote-reference" id="fr-note-2"><a href="#footnote-note">1</a></sup>的一个例子。</p>
-<p><sup class="footnote-reference" id="fr-note-3"><a href="#footnote-note">1</a></sup>：这段文字是脚注的内容，将会被渲染在页面底部。</p>
-</blockquote>
-<p>脚注会根据脚注的书写顺序自动编号。</p>
-<h3 id="tables"><a class="header" href="#tables">Tables</a></h3>
-<p>表格可以通过使用竖线和破折号来绘制表格的行和列。这些将被转换为形状相符的 HTML 表格。示例：</p>
-<pre><code class="language-text">| Header1 | Header2 |
-|---------|---------|
-| abc     | def     |
+<p>这遵循了[GitHub 删除线扩展][strikethrough]。</p>
+<h3 id="脚注"><a class="header" href="#脚注">脚注</a></h3>
+<p>脚注会在文本中生成一个小的带编号的链接，当读者点击该链接时会跳转到位于页面底部的脚注文本。脚注标签的写法类似于链接引用，前面带有一个插入符。脚注文本的写法类似于链接引用定义，文本跟随在标签之后。示例：</p>
+<p>这是脚注的示例<sup class="footnote-reference" id="fr-note-1"><a href="#footnote-note">1</a></sup>.</p>
+<pre><code>
+此示例将显示为：
+
+&gt; 这是一个脚注的例子[^note]。
+&gt;
+&gt; [^note]: 这是脚注的内容，将在页面底部显示。
+
+脚注会根据脚注书写的顺序自动生成编号。
+
+### 表格
+
+表格可以使用管道和破折号来绘制行和列。这些将被转换为与形状匹配的 HTML 表格。示例：
+
+```text
+| 标题1 | 标题2 |
+|-------|-------|
+| abc   | def   |
 </code></pre>
-<p>此示例将渲染得与以下内容类似：</p>
+<p>这个示例将类似地显示为这个：</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Header1</th><th>Header2</th></tr>
+<tr><th>标题1</th><th>标题2</th></tr>
 </thead>
 <tbody>
 <tr><td>abc</td><td>def</td></tr>
 </tbody>
 </table>
 </div>
-<p>查看 <a href="https://github.github.com/gfm/#tables-extension-">GitHub Tables 扩展</a> 的规范，以获取有关支持的精确语法的更多详细信息。</p>
-<h3 id="task-lists"><a class="header" href="#task-lists">Task lists</a></h3>
-<p>任务列表可以用作已完成项目的检查清单。<br>示例：</p>
-<pre><code class="language-md">- [x] Complete task
-- [ ] Incomplete task
+<p>参见[GitHub Tables扩展][tables]的规范，以获取支持的确切语法的详细信息。</p>
+<h3 id="任务列表"><a class="header" href="#任务列表">任务列表</a></h3>
+<p>任务列表可以用来作为已完成项目的检查清单。
+示例：</p>
+<pre><code class="language-md">- [x] 完成任务
+- [ ] 未完成任务
 </code></pre>
-<p>This will render as:</p>
+<p>这将渲染为：</p>
 <blockquote>
 <ul>
 <li><input disabled="" type="checkbox" aria-hidden="true" checked=""> 完成任务</li>
 <li><input disabled="" type="checkbox" aria-hidden="true"> 未完成任务</li>
 </ul>
 </blockquote>
-<p>请参阅 <a href="https://github.github.com/gfm/#task-list-items-extension-">任务列表扩展</a> 的规范以获取更多详细信息。</p>
-<h3 id="smart-punctuation"><a class="header" href="#smart-punctuation">Smart punctuation</a></h3>
-<p>一些ASCII标点符号序列将自动转换为花哨的Unicode字符：</p>
+<p>参见<a href="specification-for-the-task-list-extension">任务列表扩展</a>规范以获取更多详情。</p>
+<h3 id="智能标点符号"><a class="header" href="#智能标点符号">智能标点符号</a></h3>
+<p>某些 ASCII 标点符号序列将自动转换为花式 Unicode 字符：</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>ASCII序列</th><th>Unicode</th></tr>
+<tr><th>ASCII 序列</th><th>Unicode</th></tr>
 </thead>
 <tbody>
 <tr><td><code>--</code></td><td>–</td></tr>
 <tr><td><code>---</code></td><td>—</td></tr>
 <tr><td><code>...</code></td><td>…</td></tr>
-<tr><td><code>"</code></td><td>“ 或 ”，根据上下文而定</td></tr>
-<tr><td><code>'</code></td><td>‘ 或 ’，根据上下文而定</td></tr>
+<tr><td><code>"</code></td><td>“或” ，根据上下文</td></tr>
+<tr><td><code>'</code></td><td>‘或’ ，根据上下文</td></tr>
 </tbody>
 </table>
 </div>
-<p>所以，不需要手动输入这些 Unicode 字符！</p>
+<p>所以，不需要手动输入那些 Unicode 字符了！</p>
 <p>此功能默认启用。
-如需禁用，请参阅 <a href="configuration/renderers.html#html-renderer-options">output.html.smart-punctuation</a> 配置选项。</p>
-<h3 id="heading-attributes"><a class="header" href="#heading-attributes">Heading attributes</a></h3>
-<p>标题可以拥有自定义的 HTML ID 和类。这使您即使更改标题文本也能保持相同的 ID，还可以在标题中添加多个类。</p>
-<p>Example:</p>
-<pre><code class="language-md"># Example heading { #first .class1 .class2 }
+要禁用它，请参见<a href="configuration/renderers.html#html-renderer-options"><code>output.html.smart-punctuation</code></a>配置选项。</p>
+<h3 id="标题属性"><a class="header" href="#标题属性">标题属性</a></h3>
+<p>headings 可以有自定义的 HTML ID 和类。这使您可以在更改标题文本时保持相同的 ID，还可以在标题中添加多个类。</p>
+<pre><code class="language-md"># 示例标题 { #first .class1 .class2 }
 </code></pre>
-<p>这会创建一个带有内容 <code>Example heading</code>、ID <code>first</code> 和类 <code>class1</code> 和 <code>class2</code> 的一级标题。请注意，属性之间应以空格分隔。</p>
-<p>更多信息请参见 <a href="https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt">heading attrs spec page</a>。</p>
-<h3 id="definition-lists"><a class="header" href="#definition-lists">Definition lists</a></h3>
-<p>定义列表可用于诸如术语表条目之类的内容。术语单独成行，后面跟着一个或多个定义。每个定义必须以 <code>:</code> 开始（在 0-2 个空格之后）。</p>
-<p>Example:</p>
-<dl>
-<dt id="term-a"><a class="header" href="#term-a">term A</a></dt>
-<dd>这是 term A 的定义。文本
-可以跨越多行。</dd>
-</dl>
-<p>term B
-：这是 term B 的定义。
-：这有多个定义。</p>
-<p>This will render as:</p>
-<p>术语 A
-：这是术语 A 的定义。文本
-可以跨多行。</p>
-<dl>
-<dt id="term-b"><a class="header" href="#term-b">term B</a></dt>
-<dd>这是 term B 的定义。</dd>
-<dd>这有多个定义。</dd>
-</dl>
-<p>术语也可以像标题一样点击，这将把浏览器的URL直接指向该术语。</p>
-<p>查看 <a href="https://github.com/pulldown-cmark/pulldown-cmark/blob/HEAD/pulldown-cmark/specs/definition_lists.txt">定义列表规范</a> 以获取有关语法具体细节的更多信息。查看 <a href="https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Glossaries#General_guidelines_for_writing_glossaries">维基百科词典指南</a> 以了解如何编写词典的一些指导原则。</p>
-<p>此功能默认启用。
-要禁用它，请参阅 <a href="configuration/renderers.html#html-renderer-options">output.html.definition-lists</a> 配置选项。</p>
-<h3 id="admonitions"><a class="header" href="#admonitions">Admonitions</a></h3>
-<p>一种 admonition 是一种特殊的 callout 或 notice 块，用于突出显示重要信息。它以一个带有特殊标记的块引用形式书写。</p>
-<blockquote class="blockquote-tag blockquote-tag-note">
-<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>一般信息或额外上下文。</p>
-</blockquote>
-<blockquote>
-<p>[!提示]
-一个有用的建议或最佳实践</p>
+<p>这创建了一个级别为1的标题，内容为<code>示例标题</code>，ID为<code>first</code>，类为<code>class1</code>和<code>class2</code>。注意属性应该用空格分隔。</p>
+<p>更多信息可以在 <a href="https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt">heading attrs spec page</a> 找到。</p>
+<h3 id="定义列表"><a class="header" href="#定义列表">定义列表</a></h3>
+<p>定义列表可以用于诸如词汇表条目之类的内容。术语单独占一行，后面跟有一个或多个定义。每个定义必须以 <code>:</code> 开始（后面可以有 0-2 个空格）。</p>
+<p>示例:</p>
+<pre><code class="language-md">term A
+  : 这是术语A的定义。文本
+    可以跨多行。
+
+term B
+  : 这是 term B 的定义。
+  : 它有不止一个定义。
+
+这将渲染为：
+
+term A
+  : 这是 term A 的定义。文本可以跨多行。
+
+term B
+  : 这是 term B 的定义。
+  : 它有不止一个定义。
+
+术语是可以点击的，就像标题一样，点击后浏览器的 URL 会直接指向该术语。
+
+参见[定义列表规范](https://github.com/pulldown-cmark/pulldown-cmark/blob/HEAD/pulldown-cmark/specs/definition_lists.txt)以获取有关语法细节的更多信息。参见[Wikipedia词典指南](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Glossaries#General_guidelines_for_writing_glossaries)以获取编写词典的一些建议。
+
+此功能默认启用。
+要禁用它，请参见[`output.html.definition-lists`]配置选项。
+
+[`输出.html.定义列表`]: configuration/renderers.md#html-renderer-options
+
+### 警告事项
+
+警示是一种特殊的提示或通知块，用于突出显示重要信息。它以带有特殊标签的第一行代码块引用的形式编写。
+
+```md
+&gt; [!NOTE]
+&gt; 通用信息或额外 context。
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-tip">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>一个有用的建议或最佳实践。</p>
 </blockquote>
 <blockquote class="blockquote-tag blockquote-tag-important">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
-<p>不可错过的重要信息</p>
+<p>关键信息不容错过。</p>
 </blockquote>
 <blockquote class="blockquote-tag blockquote-tag-warning">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
-<p>关键信息，强调潜在风险。</p>
+<p>关键信息，突出潜在风险。</p>
 </blockquote>
-<blockquote>
-<p>[!注意]
-需要谨慎对待的潜在问题信息。</p>
+<blockquote class="blockquote-tag blockquote-tag-caution">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p>
+<p>潜在问题的警告信息。</p>
 </blockquote>
-<p>These will render as:</p>
-<blockquote class="blockquote-tag blockquote-tag-note">
-<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>一般信息或额外上下文</p>
-</blockquote>
-<blockquote>
-<p>[!提示]
-一个有用的建议或最佳实践</p>
-</blockquote>
-<blockquote class="blockquote-tag blockquote-tag-important">
-<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
-<p>不可错过的重要信息</p>
-</blockquote>
-<blockquote>
-<p>[!警告]
-提示潜在风险的关键信息。</p>
-</blockquote>
-<blockquote>
-<p>[!注意]
-关于需要谨慎对待的潜在问题。</p>
-</blockquote>
-<p>此功能默认启用。
-如需禁用，请参阅 <a href="configuration/renderers.html#html-renderer-options">output.html.admonitions</a> 配置选项。</p>
-<h2 id="zoom-in"><a class="header" href="#zoom-in">Zoom-in</a></h2>
-<p>所有章节内容中的图片都有“放大”功能：你可以点击图片使其变大，再次点击则恢复原尺寸。你也可以使用键盘来聚焦图片，按空格键即可放大或缩小图片。</p>
+<pre><code>
+这些将渲染为：
+
+&gt; [!NOTE]
+&gt; 通用信息或额外 context。
+
+&gt; [!TIP]
+&gt; 一个有用的建议或最佳实践。
+
+&gt; [!IMPORTANT]
+&gt; 关键信息，不应错过。
+
+&gt; [!WARNING]
+&gt; 关键信息，突出潜在风险。
+
+&gt; [!CAUTION]
+&gt; 关于需要谨慎对待的潜在问题的信息。
+
+此功能默认启用。
+要禁用它，请参见[`output.html.admonitions`]配置选项。
+
+[`output.html.admonitions`]: configuration/renderers.md#html-render器选项
+
+## 放大查看
+
+所有章节内容中的图片都具有“放大”功能：你可以单击图片使其变大，再次单击使其缩小。你也可以使用键盘聚焦图片，并按下空格键进行放大和缩小。</code></pre>
 <hr>
 <ol class="footnote-definition">
 <li id="footnote-note">
-<p>This text is the contents of the footnote, which will be rendered
-向下靠近底部。 <a href="#fr-note-1">↩</a> <a href="#fr-note-2">↩2</a> <a href="#fr-note-3">↩3</a></p>
+<p>这是脚注的内容，将会在页面底部显示。 <a href="#fr-note-1">↩</a></p>
 </li>
 </ol>
 

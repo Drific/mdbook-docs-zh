@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-fe778693.js"></script>
+        <script src="../../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,83 +184,82 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="indexhbs"><a class="header" href="#indexhbs">index.hbs</a></h1>
-<p><code>index.hbs</code> 是用于渲染书籍的 handlebars 模板。Markdown 文件会被处理成 HTML，然后注入到该模板中。</p>
-<p>如果你想更改书籍的布局或样式，很可能需要对这个模板进行一些修改。以下是你需要了解的内容。</p>
-<h2 id="data"><a class="header" href="#data">Data</a></h2>
-<p>很多数据通过“context”暴露给handlebars模板。在handlebars模板中，您可以使用/{number}来访问这些信息。</p>
+<p><code>index.hbs</code> 是用于渲染书籍的 Handlebars 模板。Markdown 文件被处理为 HTML，然后注入到该模板中。</p>
+<p>如果你想更改书籍的布局或样式，你可能需要稍微修改这个模板。这里是你需要了解的内容。</p>
+<h2 id="数据"><a class="header" href="#数据">数据</a></h2>
+<p>许多数据通过“context”暴露给handlebars模板。在handlebars模板中，你可以通过以下方式访问这些信息：</p>
 <pre><code class="language-handlebars">{{name_of_property}}
 </code></pre>
-<p>这里是一个暴露的属性列表：</p>
+<p>这里列出了一些暴露的属性：</p>
 <ul>
 <li>
-<p><em><strong>language</strong></em> 书籍的语言形式为 <code>en</code>，如在 <code>book.toml</code> 中所指定（若未指定，则默认为 <code>en</code>）。例如用于 <code class="language-html">&lt;html lang="{8}"&gt;</code>。</p>
+<p><em><strong>language</strong></em> 书的语言形式为 <code>en</code>，如在 <code>book.toml</code> 中指定（未指定时默认为 <code>en</code>）。可用于在 <code class="language-html">&lt;html lang=“{{ language }}”&gt;</code> 中。</p>
 </li>
 <li>
-<p><em><strong>title</strong></em> 当前页面使用的标题。这与 <code>{{ chapter_title }} - {{ book_title }}</code> 相同，除非 <code>book_title</code> 未设置，此时则默认为 <code>chapter_title</code>。</p>
+<p><em><strong>title</strong></em> 当前页面使用的标题。此值与 <code>{{ chapter_title }} - {{ book_title }}</code> 相同，除非 <code>book_title</code> 在 <code>book.toml</code> 中未设置，则默认为 <code>chapter_title</code>。</p>
 </li>
 <li>
-<p><em><strong>book_title</strong></em> 书籍的标题，如在 <code>book.toml</code> 中所指定。</p>
+<p><em><strong>book_title</strong></em> 书的标题，如在 <code>book.toml</code> 中指定。</p>
 </li>
 <li>
-<p><em><strong>chapter_title</strong></em> 当前章节的标题，如在 <code>SUMMARY.md</code> 中所列出。</p>
+<p><em><strong>chapter_title</strong></em> 当前章节的标题，如在 <code>SUMMARY.md</code> 中列出。</p>
 </li>
 <li>
-<p><em><strong>path</strong></em> 从源目录到原始 markdown 文件的相对路径。</p>
+<p><em><strong>path</strong></em> 相对于源目录的原始 Markdown 文件的相对路径。</p>
 </li>
 <li>
-<p><em><strong>content</strong></em> 这是渲染后的 markdown 内容。</p>
+<p><em><strong>content</strong></em> 这是渲染后的 Markdown 内容。</p>
 </li>
 <li>
-<p><em><strong>path_to_root</strong></em> 这是一个仅包含 <code>../</code> 的路径，指向当前文件的书的根目录。由于原始目录结构被保留，因此可以将相对链接前缀添加此 <code>path_to_root</code>。</p>
+<p><em><strong>path_to_root</strong></em> 这是一个包含仅由 <code>../</code> 构成的路径，指向当前文件所在书籍的根目录。由于原始目录结构被保留，因此对于相对链接前缀使用此 <code>path_to_root</code> 很有用。</p>
 </li>
 <li>
-<p><em><strong>previous</strong></em> 和 <em><strong>next</strong></em> 这些对象用于链接到前一章和下一章。它们包含相应章节的 <code>title</code> 和 <code>link</code> 属性。</p>
+<p><em><strong>previous</strong></em> 和 <em><strong>next</strong></em> 这些对象用于链接到上一章和下一章。它们包含对应章节的 <code>title</code> 和 <code>link</code> 属性。</p>
 </li>
 <li>
-<p><em><strong>chapters</strong></em> 是一个字典数组，形式为 ```json
-{“section”: “1.2.1”, “name”: “name of this chapter”, “path”: “dir/markdown.md”}</p>
-<pre><code class="language-，包含书中的所有章节。例如，用于构建目录（侧边栏）。">
+<p><em><strong>chapters</strong></em> 是一个包含书籍中所有章节的字典数组，形式如下：</p>
+<pre><code class="language-json">{"section": "1.2.1", "name": "本章名称", "path": "dir/markdown.md"}
 </code></pre>
+<p>它例如用于构建目录（侧边栏）。</p>
 </li>
 </ul>
-<h2 id="handlebars-helpers"><a class="header" href="#handlebars-helpers">Handlebars helpers</a></h2>
-<p>除了你可以访问的属性之外，还有一些 Handlebars 辅助函数可供使用。</p>
-<h3 id="toc"><a class="header" href="#toc">toc</a></h3>
-<p>toc helper 的用法如下</p>
+<h2 id="handlebars助手"><a class="header" href="#handlebars助手">Handlebars助手</a></h2>
+<p>除了可以访问的属性之外，还有一些 Handlebars 帮助程序可供使用。</p>
+<h3 id="目录"><a class="header" href="#目录">目录</a></h3>
+<p>toc 辅助工具的使用方法如下：</p>
 <pre><code class="language-handlebars">{{#toc}}{{/toc}}
 </code></pre>
-<p>并输出一些看起来像这样的内容，具体取决于你的书的结构</p>
-<pre><code class="language-html">&lt;ul class="chapter"&gt;
-    &lt;li&gt;&lt;a href="link/to/file.html"&gt;Some chapter&lt;/a&gt;&lt;/li&gt;
+<p>并根据你的书的结构输出类似的内容</p>
+<pre><code class="language-html">&lt;ul class="章节"&gt;
+    &lt;li&gt;&lt;a href="link/to/file.html"&gt;某个章节&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;
-        &lt;ul class="section"&gt;
-            &lt;li&gt;&lt;a href="link/to/other_file.html"&gt;Some other Chapter&lt;/a&gt;&lt;/li&gt;
+        &lt;ul class="部分"&gt;
+            &lt;li&gt;&lt;a href="link/to/other_file.html"&gt;另一个章节&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
     &lt;/li&gt;
 &lt;/ul&gt;
 </code></pre>
-<p>如果你想制作一个结构不同的目录，你可以访问 chapters 属性，其中包含所有数据。目前唯一的限制是你必须使用 JavaScript 而不是 handlebars 辅助函数来实现。</p>
+<p>如果您希望使用其他结构创建目录，您可以访问包含所有数据的 chapters 属性。目前的限制是，您必须使用 JavaScript 而不是 handlebars 辅助函数来实现这一点。</p>
 <pre><code class="language-html">&lt;script&gt;
 var chapters = {{chapters}};
-// Processing here
+// 处理代码
 &lt;/script&gt;
 </code></pre>
-<h3 id="resource"><a class="header" href="#resource">resource</a></h3>
+<h3 id="资源"><a class="header" href="#资源">资源</a></h3>
 <p>静态文件的路径。
-它隐式包含 <code>path_to_root</code>，
-并处理文件名中带有哈希值的重命名文件。</p>
+它隐含地包含了<code>path_to_root</code>，
+并且考虑到了文件名中带有哈希的重命名文件。</p>
 <pre><code class="language-handlebars">&lt;link rel="stylesheet" href="{{ resource "css/chrome.css" }}"&gt;
 </code></pre>
 <h3 id="fa"><a class="header" href="#fa">fa</a></h3>
-<p>mdBook 包含 <a href="https://fontawesome.com">Font Awesome Free 的</a><br>MIT 许可的 SVG 文件。它接受三个位置参数：</p>
+<p>mdBook 包含了 <a href="https://fontawesome.com">Font Awesome Free</a> 的 MIT 许可的 SVG 文件。它接受三个位置参数：</p>
 <ol>
-<li>类型：可以是 “solid”、“regular” 和 “brands” 中的一种（目前不支持 “light” 和 “duotone”）</li>
-<li>图标：从
-<a href="https://fontawesome.com/v6/search">免费图标集</a> 中选择任意一个</li>
-<li>ID（可选）：如果提供，将会在图标的包裹 <code>&lt;span&gt;</code> 标签中添加一个 HTML ID 属性</li>
+<li>类型：一种为 “solid”、“regular” 和 “brands”（目前不支持 light 和 duotone）</li>
+<li>图标：从 <a href="https://fontawesome.com/v6/search">免费图标集</a> 中选择的任何图标</li>
+<li>ID（可选）：如果包含，则会在图标的包裹 <code>&lt;span&gt;</code> 标签中添加一个 HTML ID 属性</li>
 </ol>
-<p>例如，这种 handlebars 语法将变成以下 HTML：</p>
-<pre><code class="language-handlebars">{{fa "solid" "print" "print-button"}}
+<p>例如，这个 handlebars 语法将会变成这样的 HTML：</p>
+<pre><code class="language-handlebars">{{fa "solid" "print" "打印按钮"}}
 </code></pre>
 <pre><code class="language-html">&lt;span class=fa-svg id="print-button"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt;&lt;path d="M448 192V77.25c0-8.49-3.37-16.62-9.37-22.63L393.37 9.37c-6-6-14.14-9.37-22.63-9.37H96C78.33 0 64 14.33 64 32v160c-35.35 0-64 28.65-64 64v112c0 8.84 7.16 16 16 16h48v96c0 17.67 14.33 32 32 32h320c17.67 0 32-14.33 32-32v-96h48c8.84 0 16-7.16 16-16V256c0-35.35-28.65-64-64-64zm-64 256H128v-96h256v96zm0-224H128V64h192v48c0 8.84 7.16 16 16 16h48v96zm48 72c-13.25 0-24-10.75-24-24 0-13.26 10.75-24 24-24s24 10.74 24 24c0 13.25-10.75 24-24 24z"/&gt;&lt;/svg&gt;&lt;/span&gt;
 </code></pre>

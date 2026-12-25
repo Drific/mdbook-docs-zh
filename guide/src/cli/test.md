@@ -1,37 +1,33 @@
-# The test command
+# 测试命令
 
-When writing a book, you sometimes need to automate some tests. For example,
-[The Rust Programming Book](https://doc.rust-lang.org/stable/book/) uses a lot
-of code examples that could get outdated. Therefore it is very important for
-them to be able to automatically test these code examples.
+编写书籍时，你有时需要自动化一些测试。例如，
+[《Rust 编程书》](https://doc.rust-lang.org/stable/book/) 使用了很多可能会过时的代码示例。因此，能够自动测试这些代码示例非常重要。
 
-mdBook supports a `test` command that will run all available tests in a book. At
-the moment, only Rust tests are supported.
+mdBook 支持一个 `test` 命令，该命令将运行书中的所有可用测试。目前，仅支持 Rust 测试。
 
-#### Disable tests on a code block
+#### 禁用代码块中的测试
 
-rustdoc doesn't test code blocks which contain the `ignore` attribute:
+rustdoc 不会测试包含 `ignore` 属性的代码块：
 
-    ```rust,ignore
+```rust,ignore
     fn main() {}
     ```
 
-rustdoc also doesn't test code blocks which specify a language other than Rust:
+rustdoc 也不会测试指定语言不是 Rust 的代码块：
 
-    ```markdown
+```markdown
     **Foo**: _bar_
     ```
 
-rustdoc *does* test code blocks which have no language specified:
+rustdoc *确实* 会测试没有指定语言的代码块：
 
-    ```
+```
     This is going to cause an error!
     ```
 
-#### Specify a directory
+#### 指定一个目录
 
-The `test` command can take a directory as an argument to use as the book's root
-instead of the current working directory.
+`test` 命令可以将一个目录作为参数传递，用作书籍的根目录，而不是当前工作目录。
 
 ```bash
 mdbook test path/to/book
@@ -39,22 +35,15 @@ mdbook test path/to/book
 
 #### `--library-path`
 
-The `--library-path` (`-L`) option allows you to add directories to the library
-search path used by `rustdoc` when it builds and tests the examples. Multiple
-directories can be specified with multiple options (`-L foo -L bar`) or with a
-comma-delimited list (`-L foo,bar`). The path should point to the Cargo
-[build cache](https://doc.rust-lang.org/cargo/guide/build-cache.html) `deps` directory that
-contains the build output of your project. For example, if your Rust project's book is in a directory
-named `my-book`, the following command would include the crate's dependencies when running `test`:
+`--library-path` (`-L`) 选项允许你添加目录到 `rustdoc` 在构建和测试示例时使用的库搜索路径中。可以使用多个选项（`-L foo -L bar`）或逗号分隔的列表（`-L foo,bar`）指定多个目录。路径应该指向 Cargo [构建缓存](https://doc.rust-lang.org/cargo/guide/build-cache.html) `deps` 目录，该目录包含你的项目的构建输出。例如，如果 Rust 项目的文档位于名为 `my-book` 的目录中，以下命令将在运行 `test` 时包含 crate 的依赖项：
 
 ```shell
 mdbook test my-book -L target/debug/deps/
 ```
 
-See the `rustdoc` command-line [documentation](https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies)
-for more information.
+参见 `rustdoc` 命令行 [文档](https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies)
+以获取更多信息。
 
-#### `--chapter`
+#### `--章`
 
-The `--chapter` (`-c`) option allows you to test a specific chapter of the
-book using the chapter name or the relative path to the chapter.
+`--chapter` (`-c`) 选项允许你通过章节名称或相对路径来测试书中的特定章节。

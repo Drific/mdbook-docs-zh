@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-fe778693.js"></script>
+        <script src="../../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,64 +183,70 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="configuring-preprocessors"><a class="header" href="#configuring-preprocessors">Configuring Preprocessors</a></h1>
-<p>预处理器是可以在原始 Markdown 源代码发送到渲染器之前对其进行修改的扩展。</p>
-<p>以下预处理器已内置并默认包含：</p>
+                        <h1 id="配置预处理器"><a class="header" href="#配置预处理器">配置预处理器</a></h1>
+<p>预处理器是可以在渲染器接收原始 Markdown 源之前对其进行修改的扩展。</p>
+<p>以下预处理器是内置的，并且默认包含：</p>
 <ul>
-<li><code>links</code>：展开章节中的 <code>{{ #playground }}</code>、<code>{{ #include }}</code> 和 <code>{{ #rustdoc_include }}</code> handlebars 辅助功能，以包含文件内容。更多信息请参见 <a href="../mdbook.html#including-files">包含文件</a>。</li>
-<li><code>index</code>：将所有名为 <code>README.md</code> 的章节文件转换为 <code>index.md</code>。也就是说，所有 <code>README.md</code> 都会被渲染到生成的书籍中的索引文件 <code>index.html</code> 中。</li>
+<li><code>links</code>: 扩展 <code>{{ #playground }}</code>、<code>{{ #include }}</code> 和 <code>{{ #rustdoc_include }}</code> 模板助手，
+在章节中包含文件的内容。
+详见 <a href="../mdbook.html#包含文件">包含文件</a>。</li>
+<li><code>index</code>: 将所有名为 <code>README.md</code> 的章节文件转换为 <code>index.md</code>。也就是说，
+所有的 <code>README.md</code> 文件将被渲染为渲染后的书中对应目录下的 <code>index.html</code> 文件。</li>
 </ul>
-<p>内置的预处理器可以通过 <a href="general.html#build-options">build.use-default-preprocessors</a> 配置选项禁用。</p>
-<p>社区已经开发了几个预处理器。
-请查看 <a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> 的维基页面以获取可用预处理器的列表。</p>
-<p>关于如何创建一个新的预处理器的信息，请参阅第<a href="../../for_developers/preprocessors.html">预处理器开发人员</a>章。</p>
+<p>内置的预处理器可以通过配置选项<a href="general.html#build选项"><code>build.use-default-preprocessors</code></a>禁用。</p>
+<p>社区开发了多个预处理器。
+请参阅[Third Party Plugins] wiki页面以获取可用预处理器的列表。</p>
+<p>有关如何创建新预处理器的信息，请参阅[Preprocessors for Developers]章节。</p>
 <h2 id="自定义预处理器配置"><a class="header" href="#自定义预处理器配置">自定义预处理器配置</a></h2>
-<p>预处理器可以通过在 <code>book.toml</code> 中包含一个名为预处理器的 <code>preprocessor</code> 表来添加。<br>例如，如果你有一个名为 <code>mdbook-example</code> 的预处理器，那么你可以通过以下方式包含它：</p>
-<pre><code class="language-toml">[preprocessor.example]
+<p>预处理器可以通过在 <code>book.toml</code> 中包含一个 <code>preprocessor</code> 表来添加，其中包含预处理器的名称。
+例如，如果你有一个名为 <code>mdbook-example</code> 的预处理器，那么你可以这样包含它：</p>
+<pre><code class="language-toml">[预处理器示例]
 </code></pre>
-<p>通过这个表格，mdBook 将执行 <code>mdbook-example</code> 预处理器。</p>
-<p>这个表可以包含额外的键值对，这些键值对是特定于预处理器的。<br>例如，如果我们的示例预处理器需要一些额外的配置选项：</p>
-<pre><code class="language-toml">[preprocessor.example]
+<p>使用此表，mdBook将执行<code>mdbook-example</code>预处理器。</p>
+<p>此表可以包含特定于预处理器的额外键值对。
+例如，如果我们的示例预处理器需要一些额外的配置选项：</p>
+<pre><code class="language-toml">[预处理器示例]
 some-extra-feature = true
 </code></pre>
-<h2 id="锁定预处理器依赖到渲染器"><a class="header" href="#锁定预处理器依赖到渲染器">锁定预处理器依赖到渲染器</a></h2>
-<p>你可以通过将预处理器与渲染器绑定在一起，显式指定某个预处理器应为渲染器运行。</p>
+<h2 id="将预处理器依赖锁定到渲染器"><a class="header" href="#将预处理器依赖锁定到渲染器">将预处理器依赖锁定到渲染器</a></h2>
+<p>您可以明确指定预处理器应该为某个渲染器运行，通过将两者绑定在一起。</p>
 <pre><code class="language-toml">[preprocessor.example]
 renderers = ["html"]  # example preprocessor only runs with the HTML renderer
 </code></pre>
-<h2 id="provide-your-own-command"><a class="header" href="#provide-your-own-command">Provide your own command</a></h2>
-<p>默认情况下，当你在 <code>book.toml</code> 文件中添加一个 <code>[preprocessor.foo]</code> 表格时，
-<code>mdbook</code> 会尝试调用 <code>mdbook-foo</code> 可执行文件。如果你想使用不同的程序名称或传递命令行参数，可以通过添加 <code>command</code> 字段来覆盖这一行为。</p>
+<h2 id="提供您自己的命令"><a class="header" href="#提供您自己的命令">提供您自己的命令</a></h2>
+<p>默认情况下，当你在 <code>book.toml</code> 文件中添加一个 <code>[preprocessor.foo]</code> 表时，
+<code>mdbook</code> 会尝试调用 <code>mdbook-foo</code> 可执行文件。如果你想使用不同的程序名称或传递命令行参数，可以通过添加 <code>command</code> 字段来覆盖此行为。</p>
 <pre><code class="language-toml">[preprocessor.random]
 command = "python random.py"
 </code></pre>
-<h3 id="optional-preprocessors"><a class="header" href="#optional-preprocessors">Optional preprocessors</a></h3>
-<p>如果启用了未安装的预处理器，默认行为是抛出错误。<br>此行为可以通过将预处理器标记为可选来更改：/no_think</p>
+<h3 id="可选预处理器"><a class="header" href="#可选预处理器">可选预处理器</a></h3>
+<p>如果您启用了一个未安装的预处理器，默认行为是抛出错误。
+可以通过将预处理器标记为可选来更改此行为：</p>
 <pre><code class="language-toml">[preprocessor.example]
-optional = true
+可选 = true
 </code></pre>
-<p>这将错误降级为警告。</p>
-<h2 id="require-a-certain-order"><a class="header" href="#require-a-certain-order">Require a certain order</a></h2>
-<p>预处理器的运行顺序可以通过 <code>before</code> 和 <code>after</code> 字段进行控制。
-例如，假设你希望你的 <code>linenos</code> 预处理器处理可能已经被 <code>{{#include}}</code> 处理过的行；那么你希望它在内置的 <code>links</code> 预处理器之后运行，你可以使用 <code>before</code> 或 <code>after</code> 字段来实现这一点：</p>
+<p>这将错误级别降至警告。</p>
+<h2 id="要求一定的顺序"><a class="header" href="#要求一定的顺序">要求一定的顺序</a></h2>
+<p>预处理器的运行顺序可以通过 <code>before</code> 和 <code>after</code> 字段来控制。
+例如，假设你希望你的 <code>linenos</code> 预处理器处理可能已被 <code>{{#include}}</code> 包含的行；那么你希望它在内置的 <code>links</code> 预处理器之后运行，你可以使用 <code>before</code> 或 <code>after</code> 字段来要求这一点：</p>
 <pre><code class="language-toml">[preprocessor.linenos]
 after = [ "links" ]
 </code></pre>
-<p>or</p>
-<pre><code class="language-toml">[preprocessor.links]
+<p>或</p>
+<pre><code class="language-toml">[预处理器链接]
 before = [ "linenos" ]
 </code></pre>
-<p>在同一个配置文件中指定上述两种方式也是可能的，尽管是冗余的。</p>
-<p>具有相同优先级的预处理器通过 <code>before</code> 和 <code>after</code> 指定时，将按名称排序。
-任何无限循环都会被检测并产生错误。</p>
-<h2 id="only-warn-on-link-errors"><a class="header" href="#only-warn-on-link-errors">Only warn on link errors</a></h2>
-<p>默认情况下，如果 <code>links</code> 预处理器无法解析包含的文件，构建将失败，例如目标文件缺失或包含嵌套过深（例如递归包含）。
-这可能发生在像 <code>{{#include}}</code>、<code>{{#rustdoc_include}}</code> 或 <code>{{#playground}}</code> 这样的包含中，但不会发生在普通的 Markdown 链接中。</p>
-<p>要仅记录这些错误并继续构建未解析的链接，请设置：/no_think</p>
-<pre><code class="language-toml">[preprocessor.links]
-warn-on-link-error = true
+<p>同样，虽然冗余，也可以在同一配置文件中指定上述两项。</p>
+<p>通过 <code>before</code> 和 <code>after</code> 指定具有相同优先级的预处理器将按名称排序。
+任何无限循环都将被检测并产生错误。</p>
+<h2 id="只在链接错误时警告"><a class="header" href="#只在链接错误时警告">只在链接错误时警告</a></h2>
+<p>默认情况下，如果 <code>links</code> 预处理器无法解析包含的文件（例如，目标文件缺失或包含层次太深，如递归包含），构建将会失败。
+这可能会发生在像 <code>{{#include}}</code>、<code>{{#rustdoc_include}}</code> 或 <code>{{#playground}}</code> 这样的包含中，但不会发生在普通的 Markdown 链接中。</p>
+<p>要仅记录这些错误并继续构建，忽略未解析的链接，请设置：</p>
+<pre><code class="language-toml">[预处理器链接]
+链接错误警告 = true
 </code></pre>
-<p>See <a href="../mdbook.html#including-files">包含文件</a> for more details.</p>
+<p>参见[Including files]以获取更多详细信息。</p>
 
                     </main>
 

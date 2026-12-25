@@ -1,113 +1,109 @@
-# Configuring Preprocessors
+# 配置预处理器
 
-Preprocessors are extensions that can modify the raw Markdown source before it gets sent to the renderer.
+预处理器是可以在渲染器接收原始 Markdown 源之前对其进行修改的扩展。
 
-The following preprocessors are built-in and included by default:
+以下预处理器是内置的，并且默认包含：
 
-- `links`: Expands the `{{ #playground }}`, `{{ #include }}`, and `{{ #rustdoc_include }}` handlebars
-  helpers in a chapter to include the contents of a file.
-  See [Including files] for more.
-- `index`: Convert all chapter files named `README.md` into `index.md`. That is
-  to say, all `README.md` would be rendered to an index file `index.html` in the
-  rendered book.
+- `links`: 扩展 `{{ #playground }}`、`{{ #include }}` 和 `{{ #rustdoc_include }}` 模板助手，
+  在章节中包含文件的内容。
+  详见 [包含文件]。
+- `index`: 将所有名为 `README.md` 的章节文件转换为 `index.md`。也就是说，
+  所有的 `README.md` 文件将被渲染为渲染后的书中对应目录下的 `index.html` 文件。
 
-The built-in preprocessors can be disabled with the [`build.use-default-preprocessors`] config option.
+内置的预处理器可以通过配置选项[`build.use-default-preprocessors`]禁用。
 
-The community has developed several preprocessors.
-See the [Third Party Plugins] wiki page for a list of available preprocessors.
+社区开发了多个预处理器。
+请参阅[Third Party Plugins] wiki页面以获取可用预处理器的列表。
 
-For information on how to create a new preprocessor, see the [Preprocessors for Developers] chapter.
+有关如何创建新预处理器的信息，请参阅[Preprocessors for Developers]章节。
 
-[Including files]: ../mdbook.md#including-files
-[`build.use-default-preprocessors`]: general.md#build-options
-[Third Party Plugins]: https://github.com/rust-lang/mdBook/wiki/Third-party-plugins
-[Preprocessors for Developers]: ../../for_developers/preprocessors.md
+[包含文件]: ../mdbook.md#包含文件
+[`build.use-default-preprocessors`]: general.md#build选项
+[第三方插件]: https://github.com/rust-lang/mdBook/wiki/Third-party-plugins
+[开发者预处理器]: ../../for_developers/preprocessors.md
 
-## Custom preprocessor configuration
+## 自定义预处理器配置
 
-Preprocessors can be added by including a `preprocessor` table in `book.toml` with the name of the preprocessor.
-For example, if you have a preprocessor called `mdbook-example`, then you can include it with:
+预处理器可以通过在 `book.toml` 中包含一个 `preprocessor` 表来添加，其中包含预处理器的名称。
+例如，如果你有一个名为 `mdbook-example` 的预处理器，那么你可以这样包含它：
 
 ```toml
-[preprocessor.example]
+[预处理器示例]
 ```
 
-With this table, mdBook will execute the `mdbook-example` preprocessor.
+使用此表，mdBook将执行`mdbook-example`预处理器。
 
-This table can include additional key-value pairs that are specific to the preprocessor.
-For example, if our example preprocessor needed some extra configuration options:
+此表可以包含特定于预处理器的额外键值对。
+例如，如果我们的示例预处理器需要一些额外的配置选项：
 
 ```toml
-[preprocessor.example]
+[预处理器示例]
 some-extra-feature = true
 ```
 
-## Locking a preprocessor dependency to a renderer
+## 将预处理器依赖锁定到渲染器
 
-You can explicitly specify that a preprocessor should run for a renderer by
-binding the two together.
+您可以明确指定预处理器应该为某个渲染器运行，通过将两者绑定在一起。
 
 ```toml
 [preprocessor.example]
 renderers = ["html"]  # example preprocessor only runs with the HTML renderer
 ```
 
-## Provide your own command
+## 提供您自己的命令
 
-By default when you add a `[preprocessor.foo]` table to your `book.toml` file,
-`mdbook` will try to invoke the `mdbook-foo` executable. If you want to use a
-different program name or pass in command-line arguments, this behaviour can
-be overridden by adding a `command` field.
+默认情况下，当你在 `book.toml` 文件中添加一个 `[preprocessor.foo]` 表时，
+`mdbook` 会尝试调用 `mdbook-foo` 可执行文件。如果你想使用不同的程序名称或传递命令行参数，可以通过添加 `command` 字段来覆盖此行为。
 
 ```toml
 [preprocessor.random]
 command = "python random.py"
 ```
 
-### Optional preprocessors
+### 可选预处理器
 
-If you enable a preprocessor that isn't installed, the default behavior is to throw an error.
-This behavior can be changed by marking the preprocessor as optional:
+如果您启用了一个未安装的预处理器，默认行为是抛出错误。
+可以通过将预处理器标记为可选来更改此行为：
 
 ```toml
 [preprocessor.example]
-optional = true
+可选 = true
 ```
 
-This demotes the error to a warning.
+这将错误级别降至警告。
 
-## Require a certain order
+## 要求一定的顺序
 
-The order in which preprocessors are run can be controlled with the `before` and `after` fields.
-For example, suppose you want your `linenos` preprocessor to process lines that may have been `{{#include}}`d; then you want it to run after the built-in `links` preprocessor, which you can require using either the `before` or `after` field:
+预处理器的运行顺序可以通过 `before` 和 `after` 字段来控制。
+例如，假设你希望你的 `linenos` 预处理器处理可能已被 `{{#include}}` 包含的行；那么你希望它在内置的 `links` 预处理器之后运行，你可以使用 `before` 或 `after` 字段来要求这一点：
 
 ```toml
 [preprocessor.linenos]
 after = [ "links" ]
 ```
 
-or
+或
 
 ```toml
-[preprocessor.links]
+[预处理器链接]
 before = [ "linenos" ]
 ```
 
-It would also be possible, though redundant, to specify both of the above in the same config file.
+同样，虽然冗余，也可以在同一配置文件中指定上述两项。
 
-Preprocessors having the same priority specified through `before` and `after` are sorted by name.
-Any infinite loops will be detected and produce an error.
+通过 `before` 和 `after` 指定具有相同优先级的预处理器将按名称排序。
+任何无限循环都将被检测并产生错误。
 
-## Only warn on link errors
+## 只在链接错误时警告
 
-By default, the build fails if the `links` preprocessor cannot resolve included files, for example if the target file is missing or includes are nested too deeply (e.g. a recursive include).
-This can happen for includes like `{{#include}}`, `{{#rustdoc_include}}`, or `{{#playground}}`, but not for ordinary Markdown links.
+默认情况下，如果 `links` 预处理器无法解析包含的文件（例如，目标文件缺失或包含层次太深，如递归包含），构建将会失败。
+这可能会发生在像 `{{#include}}`、`{{#rustdoc_include}}` 或 `{{#playground}}` 这样的包含中，但不会发生在普通的 Markdown 链接中。
 
-To only log these errors and continue the build with unresolved links, set:
+要仅记录这些错误并继续构建，忽略未解析的链接，请设置：
 
 ```toml
-[preprocessor.links]
-warn-on-link-error = true
+[预处理器链接]
+链接错误警告 = true
 ```
 
-See [Including files] for more details.
+参见[Including files]以获取更多详细信息。

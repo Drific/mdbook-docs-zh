@@ -1,15 +1,10 @@
-# The watch command
+# watch命令
 
-The `watch` command is useful when you want your book to be rendered on every
-file change. You could repeatedly issue `mdbook build` every time a file is
-changed. But using `mdbook watch` once will watch your files and will trigger a
-build automatically whenever you modify a file; this includes re-creating
-deleted files still mentioned in `SUMMARY.md`!
+`watch` 命令在您希望每次文件更改时都能重新渲染书籍时非常有用。您可以反复执行 `mdbook build` 来手动构建每次更改的文件。但是，使用 `mdbook watch` 一次即可监视您的文件，并在您修改文件时自动触发构建；这包括重新创建 `SUMMARY.md` 中仍然提到的已删除文件！
 
-#### Specify a directory
+#### 指定一个目录
 
-The `watch` command can take a directory as an argument to use as the book's
-root instead of the current working directory.
+`watch` 命令可以将一个目录作为参数传递，用作书籍的根目录，而不是当前工作目录。
 
 ```bash
 mdbook watch path/to/book
@@ -17,25 +12,16 @@ mdbook watch path/to/book
 
 #### `--open`
 
-When you use the `--open` (`-o`) option, mdbook will open the rendered book in
-your default web browser.
+当您使用 `--open` (`-o`) 选项时，mdbook 会在默认的网络浏览器中打开生成的书籍。
 
 #### `--dest-dir`
 
-The `--dest-dir` (`-d`) option allows you to change the output directory for the
-book. Relative paths are interpreted relative to the current directory. If
-not specified it will default to the value of the `build.build-dir` key in
-`book.toml`, or to `./book`.
+`--dest-dir` (`-d`) 选项允许您更改书籍的输出目录。相对路径会被解释为相对于当前目录。如果没有指定，默认值为 `book.toml` 文件中 `build.build-dir` 键的值，或者为 `./book`。
 
 {{#include arg-watcher.md}}
 
-#### Specify exclude patterns
+#### 指定排除模式
 
-The `watch` command will not automatically trigger a build for files listed in
-the `.gitignore` file in the book root directory. The `.gitignore` file may
-contain file patterns described in the [gitignore
-documentation](https://git-scm.com/docs/gitignore). This can be useful for
-ignoring temporary files created by some editors.
+`watch` 命令不会自动触发对书的根目录中的 `.gitignore` 文件中列出的文件的构建。`.gitignore` 文件可能包含在 [gitignore 文档](https://git-scm.com/docs/gitignore) 中描述的文件模式。这可以用于忽略某些编辑器创建的临时文件。
 
-_Note: Only `.gitignore` from book root directory is used. Global
-`$HOME/.gitignore` or `.gitignore` files in parent directories are not used._
+_注意：仅使用书的根目录下的 `.gitignore` 文件。不会使用全局 `$HOME/.gitignore` 或父目录下的 `.gitignore` 文件。_

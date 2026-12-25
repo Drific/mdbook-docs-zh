@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-fe778693.js"></script>
+        <script src="../../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,35 +183,36 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="theme"><a class="header" href="#theme">Theme</a></h1>
-<p>默认的渲染器使用一个 <a href="https://handlebarsjs.com">handlebars</a> 模板来
-渲染您的 markdown 文件，并且随 mdBook 二进制文件一起包含了一个默认主题。</p>
-<p>该主题完全可自定义，您可以通过在项目根目录下添加一个<code>theme</code>目录，来选择性地替换主题中的每一个文件。创建一个与您想要覆盖的文件同名的新文件，这样该文件就会替代默认文件被使用。</p>
-<p>这里是你可覆盖的文件：</p>
+                        <h1 id="主题"><a class="header" href="#主题">主题</a></h1>
+<p>默认渲染器使用一个<a href="https://handlebarsjs.com">handlebars</a>模板来
+渲染你的Markdown文件，并且包含在mdBook二进制文件中默认的主题。</p>
+<p>主题完全可自定义，您可以通过在项目根目录中 <code>src</code> 文件夹旁边添加一个 <code>theme</code> 目录来选择性地替换主题中的每个文件。创建一个与您想要覆盖的文件同名的新文件，现在将使用该文件而不是默认文件。</p>
+<p>以下是你可以覆盖的文件：</p>
 <ul>
-<li><strong><em>index.hbs</em></strong> 是 handlebars 模板。</li>
-<li><strong><em>head.hbs</em></strong> 会附加到 HTML <code>&lt;head&gt;</code> 部分。</li>
-<li><strong><em>header.hbs</em></strong> 内容会附加到每本书的页面顶部。</li>
-<li><strong><em>css/</em></strong> 包含用于样式书的 CSS 文件。
+<li><strong><em>index.hbs</em></strong> 是 Handlebars 模板。</li>
+<li><strong><em>head.hbs</em></strong> 附加到 HTML 的 <code>&lt;head&gt;</code> 部分。</li>
+<li><strong><em>header.hbs</em></strong> 内容附加在每一本书页面的顶部。</li>
+<li><strong><em>css/</em></strong> 包含用于书籍样式的 CSS 文件。
 <ul>
 <li><strong><em>css/chrome.css</em></strong> 用于 UI 元素。</li>
 <li><strong><em>css/general.css</em></strong> 是基础样式。</li>
-<li><strong><em>css/print.css</em></strong> 是打印输出的样式。</li>
-<li><strong><em>css/variables.css</em></strong> 包含用于其他 CSS 文件的变量。</li>
+<li><strong><em>css/print.css</em></strong> 用于打印机输出的样式。</li>
+<li><strong><em>css/variables.css</em></strong> 包含在其他 CSS 文件中使用的变量。</li>
 </ul>
 </li>
-<li><strong><em>book.js</em></strong> 主要用于添加客户端功能，例如隐藏 / 显示侧边栏、更改主题等。</li>
-<li><strong><em>highlight.js</em></strong> 是用于突出显示代码片段的 JavaScript，您不需要修改它。</li>
-<li><strong><em>highlight.css</em></strong> 是用于代码突出显示的主题。</li>
-<li><strong><em>favicon.svg</em></strong> 和 <strong><em>favicon.png</em></strong> 是将要使用的 favicon。SVG 版本由 <a href="https://caniuse.com/#feat=link-icon-svg">更新的浏览器</a> 使用。</li>
-<li><strong>fonts/fonts.css</strong> 包含要加载的字体定义。自定义字体可以包含在 <code>fonts</code> 目录中。</li>
+<li><strong><em>book.js</em></strong> 主要用于添加客户端功能，如隐藏 / 显示侧边栏，更改主题等。</li>
+<li><strong><em>highlight.js</em></strong> 用于高亮显示代码片段的 JavaScript，通常不需要修改它。</li>
+<li><strong><em>highlight.css</em></strong> 用于代码高亮显示的主题。</li>
+<li><strong><em>favicon.svg</em></strong> 和 <strong><em>favicon.png</em></strong> 是将要使用的网页图标。SVG 版本被 [新浏览器] 使用。</li>
+<li><strong>fonts/fonts.css</strong> 包含加载哪些字体的定义。自定义字体可以放在 <code>fonts</code> 目录中。</li>
 </ul>
-<p>通常，当你想要调整主题时，你不需要覆盖所有文件。如果你只需要修改样式表，就没有必要覆盖其他所有文件。因为自定义文件会优先于内置文件，因此它们不会随着新修复 / 功能而更新。</p>
-<p><strong>注意：</strong> 当你覆盖一个文件时，可能会破坏一些功能。因此我建议你使用默认主题中的文件作为模板，只添加/修改你需要的部分。你可以通过使用 <code>mdbook init --theme</code> 将默认主题自动复制到你的源目录中，然后仅删除你不希望覆盖的文件。</p>
-<p><code>mdbook init --theme</code> 不会创建上述列表中的每一个文件。
-一些文件，例如 <code>head.hbs</code>，没有内置的等价文件。
-如果需要的话，只需创建该文件即可。</p>
-<p>如果你完全替换了所有内置主题，请确保也在配置中设置 <a href="../configuration/renderers.html#html-renderer-options">输出.html.首选深色主题</a>，其默认值为内置的 <code>navy</code> 主题。</p>
+<p>通常，当你想要调整主题时，并不需要覆盖所有文件。如果你只需要在样式表中进行更改，那么覆盖其他文件是没有必要的。因为自定义文件的优先级高于内置文件，所以它们不会随着新修复的错误或新增的功能而更新。</p>
+<p><strong>注意：</strong> 当你覆盖一个文件时，有可能会破坏某些功能。因此我建议使用默认主题中的文件作为模板，并且只添加或修改你需要的部分。你可以通过使用 <code>mdbook init --theme</code> 自动将默认主题复制到你的源目录中，然后只需移除你不希望覆盖的文件。</p>
+<p><code>mdbook init --theme</code> 不会创建上面列出的每个文件。
+一些文件，如 <code>head.hbs</code>，没有内置的等效文件。
+如果您需要这些文件，只需创建它们。</p>
+<p>如果您完全替换所有内置主题，请确保在配置中也设置
+<a href="../configuration/renderers.html#html-render器选项"><code>output.html.preferred-dark-theme</code></a>，其默认值为内置的 <code>navy</code> 主题。</p>
 
                     </main>
 

@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fe778693.js"></script>
+        <script src="../toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,37 +183,38 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="the-test-command"><a class="header" href="#the-test-command">The test command</a></h1>
-<p>在编写书籍时，有时需要自动化一些测试。例如，
-<a href="https://doc.rust-lang.org/stable/book/">Rust 编程书</a> 使用了很多代码示例，这些示例可能会过时。因此，能够自动测试这些代码示例非常重要。</p>
-<p>mdBook 支持一个 <code>test</code> 命令，该命令会在书中运行所有可用的测试。目前，仅支持 Rust 测试。</p>
-<h4 id="在代码块中禁用测试"><a class="header" href="#在代码块中禁用测试">在代码块中禁用测试</a></h4>
+                        <h1 id="测试命令"><a class="header" href="#测试命令">测试命令</a></h1>
+<p>编写书籍时，你有时需要自动化一些测试。例如，
+<a href="https://doc.rust-lang.org/stable/book/">《Rust 编程书》</a> 使用了很多可能会过时的代码示例。因此，能够自动测试这些代码示例非常重要。</p>
+<p>mdBook 支持一个 <code>test</code> 命令，该命令将运行书中的所有可用测试。目前，仅支持 Rust 测试。</p>
+<h4 id="禁用代码块中的测试"><a class="header" href="#禁用代码块中的测试">禁用代码块中的测试</a></h4>
 <p>rustdoc 不会测试包含 <code>ignore</code> 属性的代码块：</p>
-<pre><code>```rust,ignore
-fn main() {}
+<pre><code class="language-rust ignore">    fn main() {}
+    ```
+
+rustdoc 也不会测试指定语言不是 Rust 的代码块：
+
+```markdown
+    **Foo**: _bar_
+    ```
+
+rustdoc *确实* 会测试没有指定语言的代码块：
+</code></pre>
+<pre><code>This is going to cause an error!
 ```
 </code></pre>
-<p>rustdoc 也不测试指定语言不是 Rust 的代码块：</p>
-<pre><code>```markdown
-**Foo**: _bar_
-```
-</code></pre>
-<p>rustdoc <em>会</em> 测试未指定语言的代码块：</p>
-<pre><code>```
-This is going to cause an error!
-```
-</code></pre>
-<h4 id="specify-a-directory"><a class="header" href="#specify-a-directory">Specify a directory</a></h4>
-<p><code>test</code> 命令可以接受一个目录作为参数，用作书的根目录，而不是当前工作目录。</p>
+<h4 id="指定一个目录"><a class="header" href="#指定一个目录">指定一个目录</a></h4>
+<p><code>test</code> 命令可以将一个目录作为参数传递，用作书籍的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook test path/to/book
 </code></pre>
 <h4 id="--library-path"><a class="header" href="#--library-path"><code>--library-path</code></a></h4>
-<p><code>--library-path</code> (<code>-L</code>)选项允许你将目录添加到<code>rustdoc</code>在构建和测试示例时使用的库搜索路径中。可以使用多个选项(<code>-L foo -L bar</code>)或使用逗号分隔的列表(<code>-L foo,bar</code>)来指定多个目录。路径应指向Cargo的<a href="https://doc.rust-lang.org/cargo/guide/build-cache.html">构建缓存</a> <code>deps</code>目录，该目录包含你项目的构建输出。例如，如果你的Rust项目的书在名为<code>my-book</code>的目录中，那么以下命令将在运行<code>test</code>时包含crate的依赖项：</p>
+<p><code>--library-path</code> (<code>-L</code>) 选项允许你添加目录到 <code>rustdoc</code> 在构建和测试示例时使用的库搜索路径中。可以使用多个选项（<code>-L foo -L bar</code>）或逗号分隔的列表（<code>-L foo,bar</code>）指定多个目录。路径应该指向 Cargo <a href="https://doc.rust-lang.org/cargo/guide/build-cache.html">构建缓存</a> <code>deps</code> 目录，该目录包含你的项目的构建输出。例如，如果 Rust 项目的文档位于名为 <code>my-book</code> 的目录中，以下命令将在运行 <code>test</code> 时包含 crate 的依赖项：</p>
 <pre><code class="language-shell">mdbook test my-book -L target/debug/deps/
 </code></pre>
-<p>查看 <code>rustdoc</code> 命令行 <a href="https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies">文档</a> 获取更多信息。</p>
-<h4 id="--chapter"><a class="header" href="#--chapter"><code>--chapter</code></a></h4>
-<p><code>--chapter</code> (<code>-c</code>) 选项允许您通过章节名称或相对于本书的路径来测试书中的特定章节。</p>
+<p>参见 <code>rustdoc</code> 命令行 <a href="https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies">文档</a>
+以获取更多信息。</p>
+<h4 id="--章"><a class="header" href="#--章"><code>--章</code></a></h4>
+<p><code>--chapter</code> (<code>-c</code>) 选项允许你通过章节名称或相对路径来测试书中的特定章节。</p>
 
                     </main>
 

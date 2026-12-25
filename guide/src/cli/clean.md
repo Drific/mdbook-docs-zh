@@ -1,16 +1,14 @@
-# The clean command
+# clean 命令
 
-The clean command is used to delete the generated book and any other build
-artifacts.
+clean 命令用于删除生成的书籍和任何其他构建 artifact。
 
 ```bash
 mdbook clean
 ```
 
-#### Specify a directory
+#### 指定一个目录
 
-The `clean` command can take a directory as an argument to use as the book's
-root instead of the current working directory.
+`clean` 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。
 
 ```bash
 mdbook clean path/to/book
@@ -18,13 +16,10 @@ mdbook clean path/to/book
 
 #### `--dest-dir`
 
-The `--dest-dir` (`-d`) option allows you to override the book's output
-directory, which will be deleted by this command. Relative paths are interpreted
-relative to the current directory. If not specified it will default to the
-value of the `build.build-dir` key in `book.toml`, or to `./book`.
+`--dest-dir` (`-d`) 选项允许您覆盖书籍的输出目录，此命令会删除该目录。相对路径会被解释为相对于当前目录。如果没有指定，默认值为 `book.toml` 文件中 `build.build-dir` 键的值，或者为 `./book`。
 
 ```bash
 mdbook clean --dest-dir=path/to/book
 ```
 
-`path/to/book` could be absolute or relative.
+`path/to/book` 可以是绝对路径或相对路径。

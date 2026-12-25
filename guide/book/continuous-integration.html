@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b57bd3ba.js";
+            window.path_to_searchindex_js = "searchindex-06c75acd.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fe778693.js"></script>
+        <script src="toc-e224dab9.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,76 +183,80 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="在持续集成中运行-mdbook"><a class="header" href="#在持续集成中运行-mdbook">在持续集成中运行 <code>mdbook</code></a></h1>
-<p>有许多服务，如 <a href="https://docs.github.com/en/actions">GitHub 动作</a> 或 <a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a>，可用于自动测试和部署您的书。</p>
-<p>以下内容提供了一些关于如何配置您的服务以运行 mdBook 的一般性指导。
-具体的配置方法可以参见 <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">自动化部署</a> 的维基页面。</p>
-<h2 id="installing-mdbook"><a class="header" href="#installing-mdbook">Installing mdBook</a></h2>
-<p>安装 mdBook 有几种不同的策略。
-具体的方法取决于您的需求和偏好。</p>
-<h3 id="pre-compiled-binaries"><a class="header" href="#pre-compiled-binaries">Pre-compiled binaries</a></h3>
-<p>也许最简单的方法是使用在 <a href="https://github.com/rust-lang/mdBook/releases">GitHub Releases 页面</a> 上找到的预编译二进制文件。<br>一种简单的方法是使用流行的 <code>curl</code> CLI 工具来下载可执行文件：</p>
+                        <h1 id="在持续集成中运行mdbook"><a class="header" href="#在持续集成中运行mdbook">在持续集成中运行<code>mdbook</code></a></h1>
+<p>有多种服务，如<a href="https://docs.github.com/en/actions">GitHub Actions</a>或<a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a>，可以用来自动测试和部署您的书。</p>
+<p>以下提供了一些关于如何配置您的服务以运行mdBook的一般性指导。具体的操作方案可以在[Automated Deployment] wiki页面上找到。</p>
+<h2 id="安装mdbook"><a class="header" href="#安装mdbook">安装mdBook</a></h2>
+<p>有几种不同的策略可以用来安装mdBook。
+具体的方法取决于你的需求和偏好。</p>
+<h3 id="预编译的二进制文件"><a class="header" href="#预编译的二进制文件">预编译的二进制文件</a></h3>
+<p>也许最简单的方法是使用在[GitHub Releases页面][releases]上找到的预编译二进制文件。
+一个简单的方法是使用流行的<code>curl</code> CLI工具下载可执行文件:</p>
 <pre><code class="language-sh">mkdir bin
 curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
 bin/mdbook build
 </code></pre>
-<p>一些关于这种方法的考虑：</p>
+<p>对此方法的一些考虑：</p>
 <ul>
-<li>这相对较快，并且不一定需要处理缓存。</li>
+<li>这相对较快，不一定需要处理缓存问题。</li>
 <li>这不需要安装 Rust。</li>
-<li>指定一个特定的 URL 意味着你需要手动更新你的脚本以获取新版本。
+<li>指定特定的 URL 意味着你需要手动更新脚本以获取新版本。
 如果你希望锁定到特定版本，这可能是一个优点。
-然而，一些用户更倾向于在发布时自动获取较新版本。</li>
-<li>你依赖于 GitHub CDN 是否可用。</li>
+但是，一些用户更喜欢在新版本发布时自动获取更新的版本。</li>
+<li>你依赖于 GitHub CDN 的可用性。</li>
 </ul>
-<h3 id="building-from-source"><a class="header" href="#building-from-source">Building from source</a></h3>
-<p>从源代码构建将需要安装 Rust。
-一些服务已经预装了 Rust，但如果您的服务没有预装，则需要添加一个安装步骤。</p>
-<p>在安装完 Rust 后，<code>cargo install</code> 可以用来构建和安装 mdBook。<br>我们推荐使用 SemVer 版本标识符，以确保您获取到最新版的 <strong>非破坏性</strong> mdBook 版本。<br>例如：</p>
+<h3 id="从源代码构建"><a class="header" href="#从源代码构建">从源代码构建</a></h3>
+<p>从源代码构建需要安装 Rust。
+有些服务已经预装了 Rust，但如果你的服务没有预装，你需要添加一个安装步骤。</p>
+<p>安装 Rust 后，可以使用 <code>cargo install</code> 来构建并安装 mdBook。
+我们建议使用 SemVer 版本指定符以获取 mdBook 的最新 <strong>非破坏性</strong> 版本。
+例如：</p>
 <pre><code class="language-sh">cargo install mdbook --no-default-features --features search --vers "^0.5.4" --locked
 </code></pre>
 <p>这包括几个推荐的选项：</p>
 <ul>
-<li><code>--no-default-features</code> — 禁用诸如 <code>mdbook serve</code> 所使用的 HTTP 服务器等特性，这些特性在 CI 环境中可能并不需要。
+<li><code>--no-default-features</code> — 禁用 <code>mdbook serve</code> 使用的 HTTP 服务器等功能，这些功能在 CI 中通常不需要。
 这将显著加快构建时间。</li>
-<li><code>--features search</code> — 禁用默认特性意味着你需要手动启用你需要的特性，例如内置的 <a href="guide/reading.html#search">搜索</a> 功能。</li>
-<li><code>--vers "^0.5.4"</code> — 这将安装最新版本的 <code>0.5</code> 系列版本。
-然而，像 <code>0.6.0</code> 之后的 semver 不兼容版本将不会被安装，因为它们可能会破坏你的构建。
-如果你已经安装了旧版本的 mdBook，Cargo 会自动升级 mdBook。
+<li><code>--features search</code> — 禁用默认功能意味着你需要手动启用你所需要的特性，例如内置的 <a href="guide/reading.html#搜索">搜索</a> 功能。</li>
+<li><code>--vers "^0.5.4"</code> — 这将安装最新版本的 <code>0.5</code> 版本系列。
+然而，像 <code>0.6.0</code> 这样的不兼容版本不会被安装，因为它们可能会破坏你的构建。
+如果你已经安装了旧版本的 mdBook，Cargo 会自动升级它。
 如果你希望使用特定版本的 mdBook，请将 <code>^</code> 替换为 <code>=</code>。</li>
-<li><code>--locked</code> — 这将使用 mdBook 发布时所使用的依赖项。
-如果没有 <code>--locked</code>，它将使用所有依赖项的最新版本，这可能包含自上次发布以来的一些修复，但也可能（很少见）导致构建问题。</li>
+<li><code>--locked</code> — 这将使用 mdBook 发布时使用的依赖项。
+不使用 <code>--locked</code> 时，它将使用最新版本的所有依赖项，这可能包括自上一个发布以来的一些修复，但也可能（很少见）导致构建问题。</li>
 </ul>
-<p>你可能希望调查一下缓存选项，因为构建 mdBook 可能会有些慢。</p>
-<h2 id="running-tests"><a class="header" href="#running-tests">Running tests</a></h2>
-<p>你可能希望每次推送更改或创建拉取请求时都使用 <a href="cli/test.html">mdbook test</a> 运行测试。
-这可以用来验证书中 Rust 代码示例。</p>
-<p>这将需要安装 Rust。
-一些服务已经预装了 Rust，但如果您的服务没有预装，则需要添加一个安装步骤。</p>
-<p>除了确保安装了适当的 Rust 版本之外，除此之外，只需在书籍目录中运行 <code>mdbook test</code> 即可。</p>
-<p>你可能还想考虑运行其他类型的测试，比如 <a href="https://github.com/marxin/mdbook-linkcheck2#continuous-integration">mdbook-linkcheck2</a>，它会检查损坏的链接。<br>或者如果你有自己的风格检查、拼写检查器或其他测试，可能在 CI 中运行它们会更好。</p>
-<h2 id="deploying"><a class="header" href="#deploying">Deploying</a></h2>
-<p>你可能希望自动部署你的书。
-有些人可能希望每次有更改被推送到仓库时就进行部署，而另一些人可能只希望在特定版本被打标签时才进行部署。</p>
-<p>你还需要了解如何将更改推送到你的网络服务的具体方法。
-例如，<a href="https://docs.github.com/en/pages">GitHub 页面</a> 只需要将输出提交到特定的 git 分支。
-其他服务可能需要使用类似 SSH 的工具连接到远程服务器。</p>
-<p>基本思路是需要运行 <code>mdbook build</code> 来生成输出，然后将文件（位于 <code>book</code> 目录中）转移到正确的位置。</p>
-<p>然后你可能需要考虑是否需要在你的 web 服务上使任何缓存失效。</p>
-<p>查看 <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">自动化部署</a> 的维基页面，了解各种不同服务的示例。</p>
-<h3 id="404-handling"><a class="header" href="#404-handling">404 handling</a></h3>
-<p>mdBook 会自动生成一个 404 页面用于处理损坏的链接。
+<p>你可能希望调查缓存选项，因为构建 mdBook 可能会比较慢。</p>
+<h2 id="运行测试"><a class="header" href="#运行测试">运行测试</a></h2>
+<p>您可能希望在每次推送更改或创建拉取请求时运行[<code>mdbook test</code>]来运行测试。
+这可以用来验证书中的 Rust 代码示例。</p>
+<p>这需要安装 Rust。
+某些服务已经预装了 Rust，但如果您的服务没有预装，您需要添加一个安装步骤。</p>
+<p>除了确保安装了适当的 Rust 版本之外，只需从书籍目录中运行 <code>mdbook test</code> 即可。</p>
+<p>您也可能希望运行其他类型的测试，例如 <a href="https://github.com/marxin/mdbook-linkcheck2#持续集成">mdbook-linkcheck2</a>，它将检查断开的链接。
+或者如果您有自己的样式检查、拼写检查器或其他测试，最好在 CI 中运行它们。</p>
+<h2 id="部署"><a class="header" href="#部署">部署</a></h2>
+<p>您可以自动部署您的书籍。
+有些人希望在每次推送更改时都进行部署，而另一些人则希望仅在特定版本标记时进行部署。</p>
+<p>您还需要了解如何将更改推送到您的网络服务的详细信息。
+例如，<a href="https://docs.github.com/en/pages">GitHub Pages</a>只需要将输出提交到特定的git分支。
+其他服务可能需要使用SSH等工具连接到远程服务器。</p>
+<p>基本步骤是运行 <code>mdbook build</code> 以生成输出，然后将文件（位于 <code>book</code> 目录中）传输到正确的位置。</p>
+<p>您可能还需要考虑是否需要清除网页服务中的任何缓存。</p>
+<p>参见[Automated Deployment] wiki页面以查看各种不同服务的示例。</p>
+<h3 id="404处理"><a class="header" href="#404处理">404处理</a></h3>
+<p>mdBook 自动生成一个 404 页面用于处理断链。
 默认输出是一个名为 <code>404.html</code> 的文件，位于书籍的根目录下。
-一些服务如 <a href="https://docs.github.com/en/pages">GitHub 页面</a> 会自动使用此页面来处理损坏的链接。
-对于其他服务，您可能需要考虑配置 Web 服务器使用此页面，因为它可以为读者提供导航，使其返回书籍。</p>
-<p>如果你的书没有部署在域名的根目录下，那么你应该设置 <a href="format/configuration/renderers.html#html-renderer-options">output.html.site-url</a> 这个选项，以便 404 页面能正常工作。
-它需要知道书的部署位置，以便正确加载静态文件（如 CSS）。
-例如，本指南部署在 <a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>，而 <code>site-url</code> 这个设置配置如下： /no_think</p>
+一些服务如 <a href="https://docs.github.com/en/pages">GitHub Pages</a> 会自动使用该页面来处理断链。
+对于其他服务，您可能需要考虑配置 Web 服务器使用该页面，因为这将为读者提供导航回到书籍的路径。</p>
+<p>如果你的书不是部署在域的根目录下，那么你应该设置<a href="format/configuration/renderers.html#html-render器选项"><code>output.html.site-url</code></a>配置项，以便404页面能够正确工作。
+它需要知道书的部署位置，以便正确加载静态文件（如CSS）。
+例如，本指南部署在<a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>，<code>site-url</code>配置项应该这样设置：</p>
 <pre><code class="language-toml"># book.toml
 [output.html]
 site-url = "/mdBook/"
 </code></pre>
-<p>你可以通过在你的书目录中创建一个名为 <code>src/404.md</code> 的文件来自定义 404 页面的外观。如果你想使用不同的文件名，可以将 <a href="format/configuration/renderers.html#html-renderer-options">output.html.input-404</a> 设置为不同的文件名。</p>
+<p>您可以通过创建一个名为 <code>src/404.md</code> 的文件来自定义 404 页面的外观。
+如果您想使用不同的文件名，可以将 <a href="format/configuration/renderers.html#html-render器选项"><code>output.html.input-404</code></a> 设置为不同的文件名。</p>
 
                     </main>
 

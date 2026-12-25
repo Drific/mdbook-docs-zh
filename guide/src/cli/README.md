@@ -1,14 +1,14 @@
-# Command-line tool
+# 命令行工具
 
-The `mdbook` command-line tool is used to create and build books.
-After you have [installed](../guide/installation.md) `mdbook`, you can run the `mdbook help` command in your terminal to view the available commands.
+`mdbook` 命令行工具用于创建和构建书籍。
+安装完[mdbook](../guide/installation.md)后，您可以在终端中运行 `mdbook help` 命令来查看可用的命令。
 
-This following sections provide in-depth information on the different commands available.
+以下部分提供了有关可用命令的详细信息。
 
-* [`mdbook init <directory>`](init.md) --- Creates a new book with minimal boilerplate to start with.
-* [`mdbook build`](build.md) --- Renders the book.
-* [`mdbook watch`](watch.md) --- Rebuilds the book any time a source file changes.
-* [`mdbook serve`](serve.md) --- Runs a web server to view the book, and rebuilds on changes.
-* [`mdbook test`](test.md) --- Tests Rust code samples.
-* [`mdbook clean`](clean.md) --- Deletes the rendered output.
-* [`mdbook completions`](completions.md) --- Support for shell auto-completion.
+* [`mdbook init <目录>`](init.md) --- 创建一个新的书籍项目，包含最少的样板文件。
+* [`mdbook build`](build.md) --- 渲染书籍。
+* [`mdbook watch`](watch.md) --- 源文件发生变化时自动重新构建书籍。
+* [`mdbook serve`](serve.md) --- 运行一个Web服务器来查看书籍，并在源文件发生变化时自动重新构建。
+* [`mdbook test`](test.md) --- 测试Rust代码示例。
+* [`mdbook clean`](clean.md) --- 删除已渲染的输出文件。
+* [`mdbook completions`](completions.md) --- 提供Shell自动补全支持。
