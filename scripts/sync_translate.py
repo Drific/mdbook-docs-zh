@@ -2,7 +2,6 @@
 import argparse
 import json
 import os
-import re
 import subprocess
 import sys
 import urllib.request
@@ -17,7 +16,13 @@ Rules:
 - Keep Markdown syntax intact: #, ##, **bold**, *italic*, - lists, 1. numbered lists, > blockquotes, | tables |.
 - Keep fenced code blocks (``` ... ```) and inline code (`...`) unchanged, including their content.
 - Keep URLs in [text](url) and reference definitions [id]: url unchanged.
-- Reference-style links: if you translate an identifier inside [] in the body, translate it the SAME way in the matching [id]: definition line, so they stay paired.
+- Reference-style links: the identifier inside [] in the body and the identifier before ':' in the definition line MUST be translated to the SAME Chinese text. Example:
+    body: "See [search] for details."
+    def:  "[search]: guide/reading.md"
+    → translated:
+    body: "参见 [搜索] 了解详情。"
+    def:  "[搜索]: guide/reading.md"
+  Do NOT translate only one side. Do NOT add or remove spaces between Chinese characters and Latin words in the identifier.
 - Keep raw HTML tags (<style>, <div>, <span>, etc.) and their contents unchanged, except any visible English text inside them.
 - Keep template syntax like {{ ... }} and {{# ... }} unchanged.
 - Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.
@@ -27,6 +32,7 @@ PROMPT_ECHO_MARKERS = [
     "专有名词保持不变",
     "仅输出",
     "不要解释",
+    "占位符表示受保护",
     "Keep proper nouns",
     "Output only",
     "No explanations",
@@ -74,22 +80,17 @@ def looks_like_prompt_echo(translated):
 def translate_file(rel, translator, model, endpoint):
     with open(rel, encoding="utf-8") as f:
         content = f.read()
-    blocks = content.split("\n\n")
-    out = []
-    for block in blocks:
-        if not block.strip() or not has_english(block):
-            out.append(block)
-            continue
-        translated = call_model(
-            SYSTEM_PROMPT, block, translator, model, endpoint
-        ).strip()
-        if looks_like_prompt_echo(translated):
-            print("    ⚠️ prompt echo, keeping original block")
-            out.append(block)
-            continue
-        out.append(translated)
+    if not content.strip() or not has_english(content):
+        print("    skip (no English)")
+        return
+    translated = call_model(
+        SYSTEM_PROMPT, content, translator, model, endpoint
+    ).strip()
+    if looks_like_prompt_echo(translated):
+        print("    ⚠️ prompt echo detected, keeping original file")
+        return
     with open(rel, "w", encoding="utf-8") as f:
-        f.write("\n\n".join(out))
+        f.write(translated + "\n")
 
 
 def git_show(ref, path):
