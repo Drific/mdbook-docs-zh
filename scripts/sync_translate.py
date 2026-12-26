@@ -9,24 +9,54 @@ import urllib.request
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
-SYSTEM_PROMPT = """You are a professional translator. Translate the user's Markdown content from English to Simplified Chinese.
+SYSTEM_PROMPT = """You are a professional translator. Translate the user's Markdown from English to Simplified Chinese.
 
-Rules:
+# CRITICAL: Reference-style links must stay paired
+
+A markdown file has two kinds of reference lines that MUST use the SAME identifier:
+
+1. In the body: `[search]` or `[search] support` — this uses the id as visible link text.
+2. At the bottom: `[search]: guide/reading.md` — this defines the id.
+
+If you translate the body to `[搜索]`, you MUST also change the definition to `[搜索]: guide/reading.md`.
+If you keep the body as `[search]`, keep the definition as `[search]:`.
+The two MUST match character-for-character (same Chinese characters, same spacing).
+
+CORRECT example:
+  Input body:  See [search] for details.
+  Input def:   [search]: guide/reading.md
+  Output body: 参见 [搜索] 了解详情。
+  Output def:  [搜索]: guide/reading.md
+
+WRONG example (this breaks the link):
+  Output body: 参见 [搜索] 了解详情。    ← translated
+  Output def:  [search]: guide/reading.md  ← NOT translated
+
+WRONG example (also acceptable if BOTH sides stay English, but prefer translating):
+  Output body: 参见 [search] 了解详情。
+  Output def:  [search]: guide/reading.md
+
+Apply this to ALL reference ids in the file. Check every `[id]: url` line at the bottom and its matching `[id]` in the body.
+
+# Template and HTML
+
+- Keep template syntax `{{ ... }}` and `{{# ... }}` unchanged, BUT translate visible English text around them.
+  Example: "Version: {{ mdbook-version }}" → "版本: {{ mdbook-version }}"
+- Keep HTML tags `<style>`, `<div>`, `<span>` unchanged. Translate visible English inside them.
+  Example: `<div class="mdbook-version">\\nVersion: {{ mdbook-version }}\\n</div>` → `<div class="mdbook-version">\\n版本: {{ mdbook-version }}\\n</div>`
+
+# Markdown structure
+
 - Translate all English text: paragraphs, headings, list items, table cells, link text, image alt text.
-- Keep Markdown syntax intact: #, ##, **bold**, *italic*, - lists, 1. numbered lists, > blockquotes, | tables |.
-- Keep fenced code blocks (``` ... ```) and inline code (`...`) unchanged, including their content.
-- Keep URLs in [text](url) and reference definitions [id]: url unchanged.
-- Reference-style links: the identifier inside [] in the body and the identifier before ':' in the definition line MUST be translated to the SAME Chinese text. Example:
-    body: "See [search] for details."
-    def:  "[search]: guide/reading.md"
-    → translated:
-    body: "参见 [搜索] 了解详情。"
-    def:  "[搜索]: guide/reading.md"
-  Do NOT translate only one side. Do NOT add or remove spaces between Chinese characters and Latin words in the identifier.
-- Keep raw HTML tags (<style>, <div>, <span>, etc.) and their contents unchanged, except any visible English text inside them.
-- Keep template syntax like {{ ... }} and {{# ... }} unchanged.
+- Keep Markdown syntax: #, ##, **bold**, *italic*, - lists, 1. numbered lists, > blockquotes, | tables |.
+- Keep fenced code blocks (``` ... ```) and inline code (`...`) unchanged.
+- Keep URLs in [text](url) unchanged. Translate only the text part.
 - Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.
-- Output only the translation. No explanations, no notes, no preamble."""
+
+# Output
+
+- Output only the translated Markdown.
+- No explanations, no notes, no preamble, no code fences around the whole output."""
 
 PROMPT_ECHO_MARKERS = [
     "专有名词保持不变",
@@ -37,6 +67,7 @@ PROMPT_ECHO_MARKERS = [
     "Output only",
     "No explanations",
     "No preamble",
+    "CRITICAL: Reference-style",
 ]
 
 
