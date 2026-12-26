@@ -1,8 +1,8 @@
-# 格式
+# Format
 
-在此部分中，您将学习如何：
+In this section you will learn how to:
 
-- 正确地组织您的书籍
-- 格式化您的 `SUMMARY.md` 文件
-- 使用 `book.toml` 配置您的书籍
-- 自定义主题
+- Structure your book correctly
+- Format your `SUMMARY.md` file
+- Configure your book using `book.toml`
+- Customize your theme

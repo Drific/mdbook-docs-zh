@@ -1,36 +1,52 @@
-# 主题
+# Theme
 
-默认渲染器使用一个[handlebars](https://handlebarsjs.com)模板来
-渲染你的Markdown文件，并且包含在mdBook二进制文件中默认的主题。
+The default renderer uses a [handlebars](https://handlebarsjs.com) template to
+render your markdown files and comes with a default theme included in the mdBook
+binary.
 
-主题完全可自定义，您可以通过在项目根目录中 `src` 文件夹旁边添加一个 `theme` 目录来选择性地替换主题中的每个文件。创建一个与您想要覆盖的文件同名的新文件，现在将使用该文件而不是默认文件。
+The theme is totally customizable, you can selectively replace every file from
+the theme by your own by adding a `theme` directory next to `src` folder in your
+project root. Create a new file with the name of the file you want to override
+and now that file will be used instead of the default file.
 
-以下是你可以覆盖的文件：
+Here are the files you can override:
 
-- **_index.hbs_** 是 Handlebars 模板。
-- **_head.hbs_** 附加到 HTML 的 `<head>` 部分。
-- **_header.hbs_** 内容附加在每一本书页面的顶部。
-- **_css/_** 包含用于书籍样式的 CSS 文件。
-    - **_css/chrome.css_** 用于 UI 元素。
-    - **_css/general.css_** 是基础样式。
-    - **_css/print.css_** 用于打印机输出的样式。
-    - **_css/variables.css_** 包含在其他 CSS 文件中使用的变量。
-- **_book.js_** 主要用于添加客户端功能，如隐藏 / 显示侧边栏，更改主题等。
-- **_highlight.js_** 用于高亮显示代码片段的 JavaScript，通常不需要修改它。
-- **_highlight.css_** 用于代码高亮显示的主题。
-- **_favicon.svg_** 和 **_favicon.png_** 是将要使用的网页图标。SVG 版本被 [新浏览器] 使用。
-- **fonts/fonts.css** 包含加载哪些字体的定义。自定义字体可以放在 `fonts` 目录中。
+- **_index.hbs_** is the handlebars template.
+- **_head.hbs_** is appended to the HTML `<head>` section.
+- **_header.hbs_** content is appended on top of every book page.
+- **_css/_** contains the CSS files for styling the book.
+    - **_css/chrome.css_** is for UI elements.
+    - **_css/general.css_** is the base styles.
+    - **_css/print.css_** is the style for printer output.
+    - **_css/variables.css_** contains variables used in other CSS files.
+- **_book.js_** is mostly used to add client side functionality, like hiding /
+  un-hiding the sidebar, changing the theme, ...
+- **_highlight.js_** is the JavaScript that is used to highlight code snippets,
+  you should not need to modify this.
+- **_highlight.css_** is the theme used for the code highlighting.
+- **_favicon.svg_** and **_favicon.png_** the favicon that will be used. The SVG
+  version is used by [newer browsers].
+- **fonts/fonts.css** contains the definition of which fonts to load.
+  Custom fonts can be included in the `fonts` directory.
 
-通常，当你想要调整主题时，并不需要覆盖所有文件。如果你只需要在样式表中进行更改，那么覆盖其他文件是没有必要的。因为自定义文件的优先级高于内置文件，所以它们不会随着新修复的错误或新增的功能而更新。
+Generally, when you want to tweak the theme, you don't need to override all the
+files. If you only need changes in the stylesheet, there is no point in
+overriding all the other files. Because custom files take precedence over
+built-in ones, they will not get updated with new fixes / features.
 
-**注意：** 当你覆盖一个文件时，有可能会破坏某些功能。因此我建议使用默认主题中的文件作为模板，并且只添加或修改你需要的部分。你可以通过使用 `mdbook init --theme` 自动将默认主题复制到你的源目录中，然后只需移除你不希望覆盖的文件。
+**Note:** When you override a file, it is possible that you break some
+functionality. Therefore I recommend to use the file from the default theme as
+template and only add / modify what you need. You can copy the default theme
+into your source directory automatically by using `mdbook init --theme` and just
+remove the files you don't want to override.
 
-`mdbook init --theme` 不会创建上面列出的每个文件。
-一些文件，如 `head.hbs`，没有内置的等效文件。
-如果您需要这些文件，只需创建它们。
+`mdbook init --theme` will not create every file listed above.
+Some files, such as `head.hbs`, do not have built-in equivalents.
+Just create the file if you need it.
 
-如果您完全替换所有内置主题，请确保在配置中也设置
-[`output.html.preferred-dark-theme`]，其默认值为内置的 `navy` 主题。
+If you completely replace all built-in themes, be sure to also set
+[`output.html.preferred-dark-theme`] in the config, which defaults to the
+built-in `navy` theme.
 
-[`output.html.preferred-dark-theme`]: ../configuration/renderers.md#html-render器选项
-[新的浏览器]: https://caniuse.com/#feat=link-icon-svg
+[`output.html.preferred-dark-theme`]: ../configuration/renderers.md#html-renderer-options
+[newer browsers]: https://caniuse.com/#feat=link-icon-svg

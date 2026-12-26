@@ -1,6 +1,7 @@
-# 贡献者
+# Contributors
 
-以下是帮助改进mdBook的贡献者列表。向他们致敬！
+Here is a list of the contributors who have helped improving mdBook. Big
+shout-out to them!
 
 - [mdinger](https://github.com/mdinger)
 - Kevin ([kbknapp](https://github.com/kbknapp))
@@ -20,4 +21,4 @@
 - Eric Huss ([ehuss](https://github.com/ehuss))
 - Josh Rotenberg ([joshrotenberg](https://github.com/joshrotenberg))
 
-如果您觉得自己的名字缺失，欢迎通过 PR 自行添加。
+If you feel you're missing from this list, feel free to add yourself in a PR.
