@@ -1,13 +1,13 @@
-# Custom fonts
+# 自定义字体
 
-Since v0.5, fonts are considered as static assets and thus are fingerprinted.
-[This brought confusion](https://github.com/rust-lang/mdBook/issues/2958) about how to reference them from CSS files.
-This is an example showing how to do so:
+自 v0.5 版本以来，字体被视为静态资源并进行指纹处理。
+[这带来了混淆](https://github.com/rust-lang/mdBook/issues/2958)，关于如何从 CSS 文件中引用它们。
+这是一个示例，展示如何进行引用：
 
-As a reminder, all fonts living under `./theme/fonts/` will be considered static and will be fingerprinted.  
-Also, according to [the theme documentation](index.html#theme), additional fonts can be declared in `./theme/fonts/fonts.css`, which is also considered static.
+提醒一下，所有位于 `./theme/fonts/` 目录下的字体将被视为静态资源并进行指纹处理。
+另外，根据 [主题文档](index.html#theme)，可以在 `./theme/fonts/fonts.css` 中声明额外的字体，该文件也视为静态资源。
 
-That allows us to leverage the [`resource` helper](index-hbs.html#resource) inside `/theme/fonts/fonts.css`:
+这使我们能够利用 `/theme/fonts/fonts.css` 中的 [`resource` 辅助函数](index-hbs.html#resource)：
 
 ```css
 @font-face {
@@ -16,9 +16,9 @@ That allows us to leverage the [`resource` helper](index-hbs.html#resource) insi
 }
 ```
 
-The `{{ resource "fonts/Roboto.ttf" }}` will be replaced by the fingerprinted name of the file, and now any HTML block with `font-family: custom-font` will have a Roboto font.
+`{{ resource "fonts/Roboto.ttf" }}` 将被替换为文件的指纹名称，现在任何带有 `font-family: custom-font` 的 HTML 块都将使用 Roboto 字体。
 
-In my case:
+在我的情况下：
 
 ```bash
 $ ls book/fonts/

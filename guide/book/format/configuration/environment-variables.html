@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-e224dab9.js"></script>
+        <script src="../../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,28 +184,24 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="环境变量"><a class="header" href="#环境变量">环境变量</a></h1>
-<p>所有配置值都可以通过设置相应的环境变量从命令行覆盖。由于许多操作系统限制环境变量只能包含字母数字字符或 <code>_</code>，配置键需要以与正常 <code>foo.bar.baz</code> 形式稍有不同的格式进行设置。</p>
-<p>以 <code>MDBOOK_</code> 开头的变量用于配置。键名通过去掉 <code>MDBOOK_</code> 前缀并将剩余字符串转换为 <code>kebab-case</code> 来创建。双下划线 (<code>__</code>) 用于分隔嵌套键，而单下划线 (<code>_</code>) 则被替换为破折号 (<code>-</code>)。</p>
+<p>所有配置值都可以通过设置相应的环境变量在命令行中覆盖。由于许多操作系统限制环境变量只能包含字母数字字符或下划线 (<code>_</code>)，因此配置键需要以稍微不同的格式呈现，而不是正常的 <code>foo.bar.baz</code> 形式。</p>
+<p>以 <code>MDBOOK_</code> 开头的变量用于配置。通过移除 <code>MDBOOK_</code> 前缀并将结果字符串转换为 <code>kebab-case</code> 来创建键。双下划线 (<code>__</code>) 分隔嵌套键，而单下划线 (<code>_</code>) 会被替换为破折号 (<code>-</code>)。</p>
 <p>例如：</p>
 <ul>
-<li><code>MDBOOK_book</code> -&gt; <code>书</code></li>
-<li><code>MDBOOK_BOOK</code> -&gt; <code>书</code></li>
-<li><code>MDBOOK_BOOK__TITLE</code> -&gt; <code>书.title</code></li>
-<li><code>MDBOOK_BOOK__TEXT_DIRECTION</code> -&gt; <code>书.text-direction</code></li>
+<li><code>MDBOOK_book</code> -&gt; <code>book</code></li>
+<li><code>MDBOOK_BOOK</code> -&gt; <code>book</code></li>
+<li><code>MDBOOK_BOOK__TITLE</code> -&gt; <code>book.title</code></li>
+<li><code>MDBOOK_BOOK__TEXT_DIRECTION</code> -&gt; <code>book.text-direction</code></li>
 </ul>
-<p>通过设置 <code>MDBOOK_BOOK__TITLE</code> 环境变量，您可以覆盖书籍的标题而无需修改您的 <code>book.toml</code> 文件。</p>
+<p>因此，通过设置 <code>MDBOOK_BOOK__TITLE</code> 环境变量，您可以在不修改 <code>book.toml</code> 的情况下覆盖书籍的标题。</p>
 <blockquote>
-<p><strong>注意:</strong> 为了方便设置更复杂的配置项，环境变量的值首先被解析为 JSON，如果解析失败则退回到字符串。</p>
+<p><strong>注意：</strong> 为了方便设置更复杂的配置项，环境变量的值首先会被解析为 JSON，如果解析失败则会回退到字符串。</p>
 </blockquote>
-<blockquote>
-<p>这意味着，如果您希望这样做，您可以在构建书籍时用类似以下方式覆盖所有书籍元数据：</p>
-</blockquote>
-<blockquote>
-<pre><code class="language-shell">$ export MDBOOK_BOOK='{"title": "我的超棒书籍", "authors": ["Michael-F-Bryan"]}'
+<p>这意味着，如果您希望覆盖所有书籍元数据，您可以在构建书籍时使用类似以下方法：</p>
+<pre><code class="language-shell">$ export MDBOOK_BOOK='{"title": "My Awesome Book", "authors": ["Michael-F-Bryan"]}'
 $ mdbook build
 </code></pre>
-</blockquote>
-<p>在从脚本或 CI 调用 <code>mdbook</code> 的情况下，后一种情况可能很有用，因为在构建之前有时无法更新 <code>book.toml</code>。</p>
+<p>在 <code>mdbook</code> 从脚本或 CI 调用的情况下，这可能在构建之前更新 <code>book.toml</code> 时非常有用。</p>
 
                     </main>
 

@@ -1,15 +1,10 @@
-# The watch command
+# watch 命令
 
-The `watch` command is useful when you want your book to be rendered on every
-file change. You could repeatedly issue `mdbook build` every time a file is
-changed. But using `mdbook watch` once will watch your files and will trigger a
-build automatically whenever you modify a file; this includes re-creating
-deleted files still mentioned in `SUMMARY.md`!
+`watch` 命令在你希望每次文件更改时都能重新渲染书籍时非常有用。你可以反复执行 `mdbook build` 命令，或者使用一次 `mdbook watch` 命令来监视文件并在文件修改时自动触发构建，包括重新创建在 `SUMMARY.md` 中仍然提到的已删除文件！
 
-#### Specify a directory
+#### 指定目录
 
-The `watch` command can take a directory as an argument to use as the book's
-root instead of the current working directory.
+`watch` 命令可以接受一个目录作为参数，作为书籍的根目录，而不是当前工作目录。
 
 ```bash
 mdbook watch path/to/book
@@ -17,25 +12,16 @@ mdbook watch path/to/book
 
 #### `--open`
 
-When you use the `--open` (`-o`) option, mdbook will open the rendered book in
-your default web browser.
+使用 `--open` (`-o`) 选项时，mdbook 会使用默认的网页浏览器打开渲染后的书籍。
 
 #### `--dest-dir`
 
-The `--dest-dir` (`-d`) option allows you to change the output directory for the
-book. Relative paths are interpreted relative to the current directory. If
-not specified it will default to the value of the `build.build-dir` key in
-`book.toml`, or to `./book`.
+使用 `--dest-dir` (`-d`) 选项可以更改书籍的输出目录。相对路径会相对于当前目录进行解释。如果不指定，默认为 `book.toml` 中的 `build.build-dir` 键的值，或者为 `./book`。
 
 {{#include arg-watcher.md}}
 
-#### Specify exclude patterns
+#### 指定排除模式
 
-The `watch` command will not automatically trigger a build for files listed in
-the `.gitignore` file in the book root directory. The `.gitignore` file may
-contain file patterns described in the [gitignore
-documentation](https://git-scm.com/docs/gitignore). This can be useful for
-ignoring temporary files created by some editors.
+`watch` 命令不会自动为 `book` 根目录中的 `.gitignore` 文件中列出的文件触发构建。`.gitignore` 文件可以包含在 [gitignore 文档](https://git-scm.com/docs/gitignore) 中描述的文件模式。这可以用于忽略某些编辑器创建的临时文件。
 
-_Note: Only `.gitignore` from book root directory is used. Global
-`$HOME/.gitignore` or `.gitignore` files in parent directories are not used._
+_注意：仅使用书籍根目录中的 `.gitignore` 文件。全局 `$HOME/.gitignore` 或父目录中的 `.gitignore` 文件不被使用。_

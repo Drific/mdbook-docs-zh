@@ -1,7 +1,7 @@
 #### `--watcher`
 
-There are different backends used to determine when a file has changed.
+用于确定文件何时发生变化的不同后端。
 
-* `poll` (default) --- Checks for file modifications by scanning the filesystem every second.
-* `native` --- Uses the native operating system facilities to receive notifications when files change.
-  This can have less constant overhead, but may not be as reliable as the `poll` based watcher. See these issues for more information: [#383](https://github.com/rust-lang/mdBook/issues/383) [#1441](https://github.com/rust-lang/mdBook/issues/1441) [#1707](https://github.com/rust-lang/mdBook/issues/1707) [#2035](https://github.com/rust-lang/mdBook/issues/2035) [#2102](https://github.com/rust-lang/mdBook/issues/2102)
+* `poll`（默认）--- 通过每秒扫描文件系统来检查文件修改。
+* `native` --- 使用操作系统的原生设施来接收文件变化的通知。
+  这可能会有较少的恒定开销，但可能不如基于 `poll` 的监视器可靠。更多信息请参阅这些问题：[#383](https://github.com/rust-lang/mdBook/issues/383) [#1441](https://github.com/rust-lang/mdBook/issues/1441) [#1707](https://github.com/rust-lang/mdBook/issues/1707) [#2035](https://github.com/rust-lang/mdBook/issues/2035) [#2102](https://github.com/rust-lang/mdBook/issues/2102)

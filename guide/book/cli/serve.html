@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>serve - mdBook Documentation</title>
+        <title>服务 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-e224dab9.js"></script>
+        <script src="../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,33 +183,34 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="serve命令"><a class="header" href="#serve命令">serve命令</a></h1>
-<p>serve 命令用于通过在默认的 <code>localhost:3000</code> 通过 HTTP 提供预览来预览书籍。</p>
+                        <h1 id="serve-命令"><a class="header" href="#serve-命令">serve 命令</a></h1>
+<p>serve 命令用于通过在默认的 <code>localhost:3000</code> 通过 HTTP 服务器预览书籍：</p>
 <pre><code class="language-bash">mdbook serve
 </code></pre>
-<p><code>serve</code> 命令会监视书籍的 <code>src</code> 目录中的更改，每次更改时重建书籍并刷新客户端；这包括重新创建在 <code>SUMMARY.md</code> 中仍然提及的已删除文件！使用 websocket 连接来触发客户端刷新。</p>
-<p><em><strong>注：</strong></em> <em><code>serve</code> 命令用于测试书籍的 HTML 输出，不打算作为网站的完整 HTTP 服务器。</em></p>
-<h4 id="指定一个目录"><a class="header" href="#指定一个目录">指定一个目录</a></h4>
-<p><code>serve</code> 命令可以接受一个目录作为参数，用作书的根目录，而不是当前工作目录。</p>
+<p><code>serve</code> 命令会监视书籍的 <code>src</code> 目录中的更改，重建书籍并为每个更改刷新客户端；这包括重新创建在 <code>SUMMARY.md</code> 中提到但已被删除的文件！会话式连接用于触发客户端刷新。</p>
+<p><em><strong>注意：</strong></em> <code>serve</code> 命令用于测试书籍的 HTML 输出，不是完整的网站 HTTP 服务器。</p>
+<h4 id="指定目录"><a class="header" href="#指定目录">指定目录</a></h4>
+<p><code>serve</code> 命令可以将目录作为参数，用作书籍的根目录而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook serve path/to/book
 </code></pre>
 <h3 id="服务器选项"><a class="header" href="#服务器选项">服务器选项</a></h3>
-<p><code>serve</code> 的主机名默认为 <code>localhost</code>，端口默认为 <code>3000</code>。这两个选项都可以在命令行中指定：</p>
+<p><code>serve</code> 的主机名默认为 <code>localhost</code>，端口默认为 <code>3000</code>。这两个选项可以在命令行中指定：</p>
 <pre><code class="language-bash">mdbook serve path/to/book -p 8000 -n 127.0.0.1 
 </code></pre>
 <h4 id="--open"><a class="header" href="#--open"><code>--open</code></a></h4>
-<p>当您使用 <code>--open</code> (<code>-o</code>) 标志时，mdbook 将在启动服务器后使用默认的网络浏览器打开书籍。</p>
+<p>使用 <code>--open</code> (<code>-o</code>) 标志时，mdbook 将在启动服务器后在默认的网络浏览器中打开书籍。</p>
 <h4 id="--dest-dir"><a class="header" href="#--dest-dir"><code>--dest-dir</code></a></h4>
-<p><code>--dest-dir</code> (<code>-d</code>) 选项允许您更改书籍的输出目录。相对路径相对于当前目录进行解释。如果没有指定，默认值为 <code>book.toml</code> 中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p><code>--dest-dir</code> (<code>-d</code>) 选项允许您更改书籍的输出目录。相对路径相对于当前目录解释。如果没有指定，默认值为 <code>book.toml</code> 文件中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
 <h4 id="--watcher"><a class="header" href="#--watcher"><code>--watcher</code></a></h4>
-<p>有不同的后端用于确定文件何时发生变化。</p>
+<p>用于确定文件何时发生变化的不同后端。</p>
 <ul>
-<li><code>poll</code> （默认）— 通过每秒扫描文件系统来检查文件修改。</li>
-<li><code>native</code> — 使用操作系统提供的原生功能来接收文件变化的通知。这可能具有较少的常规定时开销，但可能不如基于 <code>poll</code> 的监视器可靠。更多信息请参见这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
+<li><code>poll</code>（默认）— 通过每秒扫描文件系统来检查文件修改。</li>
+<li><code>native</code> — 使用操作系统的原生设施来接收文件变化的通知。
+这可能会有较少的恒定开销，但可能不如基于 <code>poll</code> 的监视器可靠。更多信息请参阅这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
 </ul>
 <h4 id="指定排除模式"><a class="header" href="#指定排除模式">指定排除模式</a></h4>
-<p><code>serve</code> 命令不会自动为书的根目录中 <code>.gitignore</code> 文件列出的文件触发构建。<code>.gitignore</code> 文件可能包含在 <a href="https://git-scm.com/docs/gitignore">gitignore 文档</a> 中描述的文件模式。这可以用于忽略某些编辑器创建的临时文件。</p>
-<p><em><strong>注意：</strong></em> <em>仅使用书的根目录下的 <code>.gitignore</code> 文件。不会使用全局 <code>$HOME/.gitignore</code> 或父目录下的 <code>.gitignore</code> 文件。</em></p>
+<p><code>serve</code> 命令不会自动触发对位于书籍根目录中的 <code>.gitignore</code> 文件中列出的文件的构建。<code>.gitignore</code> 文件可以包含在 <a href="https://git-scm.com/docs/gitignore">gitignore 文档</a> 中描述的文件模式。这可以用于忽略某些编辑器创建的临时文件。</p>
+<p><em><strong>注意：</strong></em> 仅使用书籍根目录中的 <code>.gitignore</code> 文件。不会使用全局的 <code>$HOME/.gitignore</code> 或父目录中的 <code>.gitignore</code> 文件。</p>
 
                     </main>
 

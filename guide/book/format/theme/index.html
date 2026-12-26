@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-e224dab9.js"></script>
+        <script src="../../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,35 +184,34 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="主题"><a class="header" href="#主题">主题</a></h1>
-<p>默认渲染器使用一个<a href="https://handlebarsjs.com">handlebars</a>模板来
-渲染你的Markdown文件，并且包含在mdBook二进制文件中默认的主题。</p>
-<p>主题完全可自定义，您可以通过在项目根目录中 <code>src</code> 文件夹旁边添加一个 <code>theme</code> 目录来选择性地替换主题中的每个文件。创建一个与您想要覆盖的文件同名的新文件，现在将使用该文件而不是默认文件。</p>
-<p>以下是你可以覆盖的文件：</p>
+<p>默认渲染器使用 <a href="https://handlebarsjs.com">handlebars</a> 模板来
+渲染你的 Markdown 文件，并且包含在 mdBook 二进制文件中的默认主题。</p>
+<p>主题是完全可定制的，你可以通过在项目根目录的 <code>src</code> 文件夹旁边添加一个 <code>theme</code> 目录来选择性地替换每一个文件。创建一个你想要覆盖的文件名的新文件，那么该文件就会替代默认文件。</p>
+<p>你可以覆盖的文件包括：</p>
 <ul>
-<li><strong><em>index.hbs</em></strong> 是 Handlebars 模板。</li>
-<li><strong><em>head.hbs</em></strong> 附加到 HTML 的 <code>&lt;head&gt;</code> 部分。</li>
-<li><strong><em>header.hbs</em></strong> 内容附加在每一本书页面的顶部。</li>
+<li><strong><em>index.hbs</em></strong> 是 handlebars 模板。</li>
+<li><strong><em>head.hbs</em></strong> 会追加到 HTML <code>&lt;head&gt;</code> 部分。</li>
+<li><strong><em>header.hbs</em></strong> 内容会追加到每本书的页面顶部。</li>
 <li><strong><em>css/</em></strong> 包含用于书籍样式的 CSS 文件。
 <ul>
 <li><strong><em>css/chrome.css</em></strong> 用于 UI 元素。</li>
 <li><strong><em>css/general.css</em></strong> 是基础样式。</li>
-<li><strong><em>css/print.css</em></strong> 用于打印机输出的样式。</li>
-<li><strong><em>css/variables.css</em></strong> 包含在其他 CSS 文件中使用的变量。</li>
+<li><strong><em>css/print.css</em></strong> 是用于打印机输出的样式。</li>
+<li><strong><em>css/variables.css</em></strong> 包含其他 CSS 文件中使用的变量。</li>
 </ul>
 </li>
-<li><strong><em>book.js</em></strong> 主要用于添加客户端功能，如隐藏 / 显示侧边栏，更改主题等。</li>
-<li><strong><em>highlight.js</em></strong> 用于高亮显示代码片段的 JavaScript，通常不需要修改它。</li>
-<li><strong><em>highlight.css</em></strong> 用于代码高亮显示的主题。</li>
-<li><strong><em>favicon.svg</em></strong> 和 <strong><em>favicon.png</em></strong> 是将要使用的网页图标。SVG 版本被 [新浏览器] 使用。</li>
-<li><strong>fonts/fonts.css</strong> 包含加载哪些字体的定义。自定义字体可以放在 <code>fonts</code> 目录中。</li>
+<li><strong><em>book.js</em></strong> 主要用于添加客户端功能，比如隐藏 / 显示侧边栏，更改主题等。</li>
+<li><strong><em>highlight.js</em></strong> 是用于高亮代码片段的 JavaScript，通常不需要修改。</li>
+<li><strong><em>highlight.css</em></strong> 是代码高亮的主题。</li>
+<li><strong><em>favicon.svg</em></strong> 和 <strong><em>favicon.png</em></strong> 是将使用的网站图标。SVG 版本被 [新浏览器] 使用。</li>
+<li><strong>fonts/fonts.css</strong> 包含要加载的字体定义。自定义字体可以包含在 <code>fonts</code> 目录中。</li>
 </ul>
-<p>通常，当你想要调整主题时，并不需要覆盖所有文件。如果你只需要在样式表中进行更改，那么覆盖其他文件是没有必要的。因为自定义文件的优先级高于内置文件，所以它们不会随着新修复的错误或新增的功能而更新。</p>
-<p><strong>注意：</strong> 当你覆盖一个文件时，有可能会破坏某些功能。因此我建议使用默认主题中的文件作为模板，并且只添加或修改你需要的部分。你可以通过使用 <code>mdbook init --theme</code> 自动将默认主题复制到你的源目录中，然后只需移除你不希望覆盖的文件。</p>
-<p><code>mdbook init --theme</code> 不会创建上面列出的每个文件。
-一些文件，如 <code>head.hbs</code>，没有内置的等效文件。
-如果您需要这些文件，只需创建它们。</p>
-<p>如果您完全替换所有内置主题，请确保在配置中也设置
-<a href="../configuration/renderers.html#html-render器选项"><code>output.html.preferred-dark-theme</code></a>，其默认值为内置的 <code>navy</code> 主题。</p>
+<p>通常，当你想要调整主题时，你不需要覆盖所有文件。如果你只需要在样式表中进行修改，没有必要覆盖其他所有文件。因为自定义文件优先于内置文件，因此它们不会随着新的修复 / 功能更新。</p>
+<p><strong>注意：</strong> 当你覆盖一个文件时，可能会破坏一些功能。因此我建议使用默认主题中的文件作为模板，并且只添加 / 修改你需要的部分。你可以使用 <code>mdbook init --theme</code> 自动将默认主题复制到你的源目录中，然后移除你不想要覆盖的文件。</p>
+<p><code>mdbook init --theme</code> 不会创建上述列出的所有文件。
+例如，像 <code>head.hbs</code> 这样的文件没有内置的等效文件。
+只需要创建你需要的文件即可。</p>
+<p>如果你完全替换了所有内置主题，请确保也设置<a href="../configuration/renderers.html#html-renderer-options"><code>output.html.preferred-dark-theme</code></a> 配置项，默认为内置的 <code>navy</code> 主题。</p>
 
                     </main>
 

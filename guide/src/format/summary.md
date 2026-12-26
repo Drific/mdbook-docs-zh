@@ -1,99 +1,71 @@
 # SUMMARY.md
 
-The summary file is used by mdBook to know what chapters to include, in what
-order they should appear, what their hierarchy is and where the source files
-are. Without this file, there is no book.
+摘要文件用于mdBook来确定包含哪些章节，它们的顺序，层级结构以及源文件的位置。没有此文件，就无法生成书籍。
 
-This markdown file must be named `SUMMARY.md`. Its formatting
-is very strict and must follow the structure outlined below to allow for easy
-parsing. Any element not specified below, be it formatting or textual, is likely
-to be ignored at best, or may cause an error when attempting to build the book.
+此Markdown文件必须命名为`SUMMARY.md`。其格式非常严格，必须遵循以下结构以方便解析。任何未在此指定的格式或文本，可能会被忽略，或在尝试构建书籍时导致错误。
 
-### Structure
+### 结构
 
-1. ***Title*** - While optional, it's common practice to begin with a title, generally <code
-   class="language-markdown"># Summary</code>. This is ignored by the parser however, and
-   can be omitted.
+1. ***标题*** - 虽然可选，但通常会在文件开头加上一个标题，通常是<code class="language-markdown"># Summary</code>。不过解析器会忽略此标题，可以省略。
    ```markdown
    # Summary
    ```
 
-1. ***Prefix Chapter*** - Before the main numbered chapters, prefix chapters can be added
-   that will not be numbered. This is useful for forewords,
-   introductions, etc. There are, however, some constraints. Prefix chapters cannot be
-   nested; they should all be on the root level. And you cannot add
-   prefix chapters once you have added numbered chapters.
+1. ***前缀章节*** - 在主要的编号章节之前，可以添加非编号的前缀章节，如前言、简介等。但前缀章节有以下限制：它们不能嵌套，必须在根级别；且一旦添加了编号章节，就无法再添加前缀章节。
    ```markdown
-   [A Prefix Chapter](relative/path/to/markdown.md)
+   [一个前缀章节](相对路径/to/markdown.md)
 
-   - [First Chapter](relative/path/to/markdown2.md)
+   - [第一章](相对路径/to/markdown2.md)
    ```
 
-1. ***Part Title*** -
-   Level 1 headers can be used as a title for the following numbered chapters.
-   This can be used to logically separate different sections of the book.
-   The title is rendered as unclickable text.
-   Titles are optional, and the numbered chapters can be broken into as many parts as desired.
-   Part titles must be h1 headers (one `#`), other heading levels are ignored.
+1. ***部分标题*** -
+   一级标题可以作为后续编号章节的标题。这可以用于逻辑上分隔书籍的不同部分。标题是可选的，可以根据需要将编号章节分成多个部分。部分标题必须是h1级别（一个`#`），其他级别的标题会被忽略。
    ```markdown
-   # My Part Title
+   # 我的部分标题
 
-   - [First Chapter](relative/path/to/markdown.md)
+   - [第一章](相对路径/to/markdown.md)
    ```
 
-1. ***Numbered Chapter*** - Numbered chapters outline the main content of the book
-   and can be nested, resulting in a nice hierarchy
-   (chapters, sub-chapters, etc.).
+1. ***编号章节*** - 编号章节是书籍的主要内容，可以嵌套以形成层次结构（章节、子章节等）。
    ```markdown
-   # Title of Part
+   # 部分标题
 
-   - [First Chapter](relative/path/to/markdown.md)
-   - [Second Chapter](relative/path/to/markdown2.md)
-      - [Sub Chapter](relative/path/to/markdown3.md)
+   - [第一章](相对路径/to/markdown.md)
+   - [第二章](相对路径/to/markdown2.md)
+      - [子章节](相对路径/to/markdown3.md)
 
-   # Title of Another Part
+   # 另一部分标题
 
-   - [Another Chapter](relative/path/to/markdown4.md)
+   - [另一章](相对路径/to/markdown4.md)
    ```
-   Numbered chapters can be denoted with either `-` or `*` (do not mix delimiters). 
+   编号章节可以使用`-`或`*`（不要混用分隔符）。
+
+1. ***后缀章节*** - 与前缀章节类似，后缀章节是非编号的，但它们出现在编号章节之后。
+   ```markdown
+   - [最后章节](相对路径/to/markdown.md)
+
+   [后缀章节标题](相对路径/to/markdown2.md)
+   ```
+
+1. ***草稿章节*** - 草稿章节是没有文件和内容的章节。草稿章节的目的是标记尚未编写的未来章节，或者在书籍结构仍在调整时避免创建文件。草稿章节在HTML中会以禁用链接的形式出现在目录中。草稿章节的编写方式与普通章节相同，但不写文件路径。
+   ```markdown
+   - [草稿章节]()
+   ```
+
+1. ***分隔符*** - 分隔符可以在任何其他元素之前、之间或之后添加。它们在生成的目录中会显示为HTML中的横线，至少包含三个连字符：`---`。
+   ```markdown
+   # 我的部分标题
    
-1. ***Suffix Chapter*** - Like prefix chapters, suffix chapters are unnumbered, but they come after 
-   numbered chapters.
-   ```markdown
-   - [Last Chapter](relative/path/to/markdown.md)
-
-   [Title of Suffix Chapter](relative/path/to/markdown2.md)
-   ```
-
-1. ***Draft chapters*** - Draft chapters are chapters without a file and thus content.
-   The purpose of a draft chapter is to signal future chapters still to be written.
-   Or when still laying out the structure of the book to avoid creating the files
-   while you are still changing the structure of the book a lot.
-   Draft chapters will be rendered in the HTML renderer as disabled links in the table
-   of contents, as you can see for the next chapter in the table of contents on the left.
-   Draft chapters are written like normal chapters but without writing the path to the file.
-   ```markdown
-   - [Draft Chapter]()
-   ```
-
-1. ***Separators*** - Separators can be added before, in between, and after any other element. They result
-   in an HTML rendered line in the built table of contents.  A separator is
-   a line containing exclusively dashes and at least three of them: `---`.
-   ```markdown
-   # My Part Title
-   
-   [A Prefix Chapter](relative/path/to/markdown.md)
+   [一个前缀章节](相对路径/to/markdown.md)
 
    ---
 
-   - [First Chapter](relative/path/to/markdown2.md)
+   - [第一章](相对路径/to/markdown2.md)
    ```
-  
 
-### Example
+### 示例
 
-Below is the markdown source for the `SUMMARY.md` for this guide, with the resulting table
-of contents as rendered to the left.
+下面是此指南的`SUMMARY.md`的Markdown源代码，以及其生成的目录。
 
 ```markdown
 {{#include ../SUMMARY.md}}

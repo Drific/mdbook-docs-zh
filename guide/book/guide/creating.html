@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>创建一本书 - mdBook Documentation</title>
+        <title>创建书籍 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-e224dab9.js"></script>
+        <script src="../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -186,78 +186,70 @@
                         <h1 id="创建一本书"><a class="header" href="#创建一本书">创建一本书</a></h1>
 <p>一旦安装了 <code>mdbook</code> 命令行工具，您就可以使用它来创建和渲染一本书。</p>
 <h2 id="初始化一本书"><a class="header" href="#初始化一本书">初始化一本书</a></h2>
-<p><code>mdbook init</code> 命令将创建一个新目录，其中包含一个空白的书籍供你开始使用。
-给新目录指定一个名称：</p>
-<pre><code class="language-sh">mdbook init 我的第一个书
+<p>使用 <code>mdbook init</code> 命令可以在您指定的目录中创建一个空的书籍项目，让您开始编写。</p>
+<pre><code class="language-sh">mdbook init my-first-book
 </code></pre>
-<p>它将在生成书籍之前提出几个问题。
-回答完问题后，您可以将当前目录更改为新书籍：</p>
+<p>在生成书籍之前，它会询问您几个问题。
+回答完问题后，您可以进入新创建的目录：</p>
 <pre><code class="language-sh">cd my-first-book
 </code></pre>
-<p>有几种方法可以渲染一本书，但最简单的方法之一是使用 <code>serve</code> 命令，这将构建你的书并启动一个本地Web服务器：</p>
+<p>有许多方法可以渲染书籍，其中最简单的方法是使用 <code>serve</code> 命令，该命令会构建您的书籍并启动本地服务器：</p>
 <pre><code class="language-sh">mdbook serve --open
 </code></pre>
-<p><code>--open</code> 选项将打开您的默认网络浏览器以查看新的书籍。
-您可以在编辑书籍内容的同时保持服务器运行，<code>mdbook</code> 将会自动重建输出 <em>并</em> 自动刷新您的网络浏览器。</p>
-<p>参阅 <a href="../cli/index.html">CLI Guide</a> 以获取有关其他 <code>mdbook</code> 命令和 CLI 选项的更多信息。</p>
-<h2 id="书的结构"><a class="header" href="#书的结构">书的结构</a></h2>
-<p>一本书是由几个文件组成的，这些文件定义了书的设置和布局。</p>
+<p>使用 <code>--open</code> 选项将会打开您的默认网页浏览器来查看您的新书。
+在您编辑书籍内容时，可以继续运行该服务器，<code>mdbook</code> 会自动重建输出并刷新您的浏览器。</p>
+<p>更多关于其他 <code>mdbook</code> 命令和 CLI 选项的信息，请参阅 <a href="../cli/index.html">CLI 指南</a>。</p>
+<h2 id="书籍的结构"><a class="header" href="#书籍的结构">书籍的结构</a></h2>
+<p>一本书是由若干文件构成的，这些文件定义了书籍的设置和布局。</p>
 <h3 id="booktoml"><a class="header" href="#booktoml"><code>book.toml</code></a></h3>
-<p>在你的书的根目录中有一个 <code>book.toml</code> 文件，它包含了构建你的书的设置。
-这是用 <a href="https://toml.io/">TOML 标记语言</a> 编写的。
-默认设置通常足以让你开始使用。
-当你有兴趣探索 mdBook 提供的更多功能和选项时，请查看 <a href="../format/configuration/index.html">配置章节</a> 以获取更多详细信息。</p>
-<p>一个非常基本的 <code>book.toml</code> 可以简单到如下所示：</p>
+<p>在您书籍的根目录中有一个 <code>book.toml</code> 文件，它包含用于描述如何构建您书籍的设置。
+这些设置使用 <a href="https://toml.io/">TOML 标记语言</a> 编写。
+默认设置通常足以让您开始。
+当您想探索更多 mdBook 提供的特性和选项时，请查阅 <a href="../format/configuration/index.html">配置章节</a> 以获取更多细节。</p>
+<p>一个非常基本的 <code>book.toml</code> 文件可以像这样简单：</p>
 <pre><code class="language-toml">[book]
 title = "我的第一本书"
 </code></pre>
 <h3 id="summarymd"><a class="header" href="#summarymd"><code>SUMMARY.md</code></a></h3>
-<p>书的下一个主要部分是位于 <code>src/SUMMARY.md</code> 的概要文件。
-该文件包含书中所有章节的列表。
-在可以查看一个章节之前，必须将其添加到此列表中。</p>
-<p>这里有一个包含几个章节的基本摘要文件：</p>
-<h1 id="概要"><a class="header" href="#概要">概要</a></h1>
-<p><a href="index.html">介绍</a></p>
-<ul>
-<li><a href="my-first-chapter.html">我的第一章</a></li>
-<li><a href="nested/index.html">嵌套示例</a>
-<ul>
-<li><a href="nested/sub-chapter.html">子章节</a></li>
-</ul>
-</li>
-</ul>
-<pre><code>
-尝试打开 `src/SUMMARY.md` 文件并添加几个章节。
-如果任何章节文件不存在，`mdbook` 将会自动为您创建它们。
+<p>书籍的下一个主要部分是位于 <code>src/SUMMARY.md</code> 的摘要文件。
+该文件包含书籍中所有章节的列表。
+在章节可以被查看之前，必须将其添加到此列表中。</p>
+<p>这是一个包含几个章节的基本摘要文件：</p>
+<pre><code class="language-md"># 摘要
 
-有关总结文件其他格式选项的更多细节，请参阅[Summary章节](../format/summary.md)。
+[简介](README.md)
 
-### 源文件
-
-您的书的所有内容都包含在 `src` 目录中。
-每个章节是一个单独的 Markdown 文件。
-通常，每个章节都以一级标题（章节标题）开始。
-
-# 我的第一章
-
-请在此处填写您的内容。
+- [我的第一个章节](my-first-chapter.md)
+- [嵌套示例](nested/README.md)
+    - [子章节](nested/sub-chapter.md)
 </code></pre>
-<p>文件的精确布局由你决定。
-文件的组织将对应生成的HTML文件，因此请记住文件布局是每个章节URL的一部分。</p>
-<p>当运行 <code>mdbook serve</code> 命令时，你可以打开任何章节文件并开始编辑它们。
-每次保存文件时，<code>mdbook</code> 会重新构建书籍并刷新你的网络浏览器。</p>
-<p>查看 <a href="../format/markdown.html">Markdown 章节</a> 以获取有关格式化章节内容的更多信息。</p>
-<p><code>src</code>目录中的所有其他文件都将包含在输出中。
-因此，如果您有图片或其他静态文件，只需将它们放在<code>src</code>目录中的某个位置即可。</p>
+<p>尝试在您的编辑器中打开 <code>src/SUMMARY.md</code> 文件并添加一些章节。
+如果任何章节文件不存在，<code>mdbook</code> 将会自动为您创建它们。</p>
+<p>更多关于摘要文件的格式选项，请查阅 <a href="../format/summary.html">摘要章节</a>。</p>
+<h3 id="源文件"><a class="header" href="#源文件">源文件</a></h3>
+<p>书籍内容全部位于 <code>src</code> 目录中。
+每个章节都是一个独立的 Markdown 文件。
+通常，每个章节从一个一级标题开始，标题为章节的名称。</p>
+<pre><code class="language-md"># 我的第一个章节
+
+在这里填充您的内容。
+</code></pre>
+<p>文件的具体布局由您决定。
+文件的组织结构对应于生成的 HTML 文件的 URL，因此请注意文件的布局是每个章节 URL 的一部分。</p>
+<p>当 <code>mdbook serve</code> 命令运行时，您可以打开任何章节文件并开始编辑它们。
+每次保存文件时，<code>mdbook</code> 会重建书籍并刷新您的网页浏览器。</p>
+<p>更多关于章节内容格式的信息，请查阅 <a href="../format/markdown.html">Markdown 章节</a>。</p>
+<p><code>src</code> 目录中的所有其他文件都将包含在输出中。
+因此，如果您有图像或其他静态文件，只需将它们放在 <code>src</code> 目录中的某个位置即可。</p>
 <h2 id="发布一本书"><a class="header" href="#发布一本书">发布一本书</a></h2>
-<p>一旦你写好了书，你可能希望将其托管在某个地方供他人查看。
-第一步是构建书的输出。
-这可以通过在 <code>book.toml</code> 文件所在的同一目录下运行 <code>mdbook build</code> 命令来完成：</p>
+<p>一旦您编写完书籍，您可能希望将其托管在一个地方供他人查看。
+第一步是构建书籍的输出。
+这可以通过在包含 <code>book.toml</code> 文件的同一目录中运行 <code>mdbook build</code> 命令来完成：</p>
 <pre><code class="language-sh">mdbook build
 </code></pre>
-<p>这将生成一个名为 <code>book</code> 的目录，其中包含您的书籍的 HTML 内容。
-然后您可以将此目录放置在任何 Web 服务器上以进行托管。</p>
-<p>有关发布和部署的更多信息，请参阅<a href="../continuous-integration.html">持续集成章节</a>。</p>
+<p>这将会生成一个名为 <code>book</code> 的目录，其中包含您书籍的 HTML 内容。
+然后，您可以将该目录放置在任何 Web 服务器上进行托管。</p>
+<p>有关发布和部署的更多信息，请查阅 <a href="../continuous-integration.html">持续集成章节</a>。</p>
 
                     </main>
 

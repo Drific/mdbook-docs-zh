@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-e224dab9.js"></script>
+        <script src="toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,80 +183,81 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="在持续集成中运行mdbook"><a class="header" href="#在持续集成中运行mdbook">在持续集成中运行<code>mdbook</code></a></h1>
-<p>有多种服务，如<a href="https://docs.github.com/en/actions">GitHub Actions</a>或<a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a>，可以用来自动测试和部署您的书。</p>
-<p>以下提供了一些关于如何配置您的服务以运行mdBook的一般性指导。具体的操作方案可以在[Automated Deployment] wiki页面上找到。</p>
-<h2 id="安装mdbook"><a class="header" href="#安装mdbook">安装mdBook</a></h2>
-<p>有几种不同的策略可以用来安装mdBook。
-具体的方法取决于你的需求和偏好。</p>
-<h3 id="预编译的二进制文件"><a class="header" href="#预编译的二进制文件">预编译的二进制文件</a></h3>
-<p>也许最简单的方法是使用在[GitHub Releases页面][releases]上找到的预编译二进制文件。
-一个简单的方法是使用流行的<code>curl</code> CLI工具下载可执行文件:</p>
+                        <h1 id="running-mdbook-in-continuous-integration"><a class="header" href="#running-mdbook-in-continuous-integration">Running <code>mdbook</code> in continuous integration</a></h1>
+<p>There are a variety of services such as <a href="https://docs.github.com/en/actions">GitHub Actions</a> or <a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a> which can be used to test and deploy your book automatically.</p>
+<p>The following provides some general guidelines on how to configure your service to run mdBook.
+Specific recipes can be found at the <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">Automated Deployment</a> wiki page.</p>
+<h2 id="installing-mdbook"><a class="header" href="#installing-mdbook">Installing mdBook</a></h2>
+<p>There are several different strategies for installing mdBook.
+The particular method depends on your needs and preferences.</p>
+<h3 id="pre-compiled-binaries"><a class="header" href="#pre-compiled-binaries">Pre-compiled binaries</a></h3>
+<p>Perhaps the easiest method is to use the pre-compiled binaries found on the <a href="https://github.com/rust-lang/mdBook/releases">GitHub Releases page</a>.
+A simple approach would be to use the popular <code>curl</code> CLI tool to download the executable:</p>
 <pre><code class="language-sh">mkdir bin
 curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
 bin/mdbook build
 </code></pre>
-<p>对此方法的一些考虑：</p>
+<p>Some considerations for this approach:</p>
 <ul>
-<li>这相对较快，不一定需要处理缓存问题。</li>
-<li>这不需要安装 Rust。</li>
-<li>指定特定的 URL 意味着你需要手动更新脚本以获取新版本。
-如果你希望锁定到特定版本，这可能是一个优点。
-但是，一些用户更喜欢在新版本发布时自动获取更新的版本。</li>
-<li>你依赖于 GitHub CDN 的可用性。</li>
+<li>This is relatively fast, and does not necessarily require dealing with caching.</li>
+<li>This does not require installing Rust.</li>
+<li>Specifying a specific URL means you have to manually update your script to get a new version.
+This may be a benefit if you want to lock to a specific version.
+However, some users prefer to automatically get a newer version when they are published.</li>
+<li>You are reliant on the GitHub CDN being available.</li>
 </ul>
-<h3 id="从源代码构建"><a class="header" href="#从源代码构建">从源代码构建</a></h3>
-<p>从源代码构建需要安装 Rust。
-有些服务已经预装了 Rust，但如果你的服务没有预装，你需要添加一个安装步骤。</p>
-<p>安装 Rust 后，可以使用 <code>cargo install</code> 来构建并安装 mdBook。
-我们建议使用 SemVer 版本指定符以获取 mdBook 的最新 <strong>非破坏性</strong> 版本。
-例如：</p>
+<h3 id="building-from-source"><a class="header" href="#building-from-source">Building from source</a></h3>
+<p>Building from source will require having Rust installed.
+Some services have Rust pre-installed, but if your service does not, you will need to add a step to install it.</p>
+<p>After Rust is installed, <code>cargo install</code> can be used to build and install mdBook.
+We recommend using a SemVer version specifier so that you get the latest <strong>non-breaking</strong> version of mdBook.
+For example:</p>
 <pre><code class="language-sh">cargo install mdbook --no-default-features --features search --vers "^0.5.4" --locked
 </code></pre>
-<p>这包括几个推荐的选项：</p>
+<p>This includes several recommended options:</p>
 <ul>
-<li><code>--no-default-features</code> — 禁用 <code>mdbook serve</code> 使用的 HTTP 服务器等功能，这些功能在 CI 中通常不需要。
-这将显著加快构建时间。</li>
-<li><code>--features search</code> — 禁用默认功能意味着你需要手动启用你所需要的特性，例如内置的 <a href="guide/reading.html#搜索">搜索</a> 功能。</li>
-<li><code>--vers "^0.5.4"</code> — 这将安装最新版本的 <code>0.5</code> 版本系列。
-然而，像 <code>0.6.0</code> 这样的不兼容版本不会被安装，因为它们可能会破坏你的构建。
-如果你已经安装了旧版本的 mdBook，Cargo 会自动升级它。
-如果你希望使用特定版本的 mdBook，请将 <code>^</code> 替换为 <code>=</code>。</li>
-<li><code>--locked</code> — 这将使用 mdBook 发布时使用的依赖项。
-不使用 <code>--locked</code> 时，它将使用最新版本的所有依赖项，这可能包括自上一个发布以来的一些修复，但也可能（很少见）导致构建问题。</li>
+<li><code>--no-default-features</code> — Disables features like the HTTP server used by <code>mdbook serve</code> that is likely not needed on CI.
+This will speed up the build time significantly.</li>
+<li><code>--features search</code> — Disabling default features means you should then manually enable features that you want, such as the built-in <a href="guide/reading.html#search">search</a> capability.</li>
+<li><code>--vers "^0.5.4"</code> — This will install the most recent version of the <code>0.5</code> version series.
+However, semver-incompatible versions after like <code>0.6.0</code> won’t be installed, as they may break your build.
+Cargo will automatically upgrade mdBook if you have an older version already installed.
+If you want to stick to a specific version of mdBook, replace the <code>^</code> with an <code>=</code>.</li>
+<li><code>--locked</code> — This will use the dependencies that were used when mdBook was released.
+Without <code>--locked</code>, it will use the latest version of all dependencies, which may include some fixes since the last release, but may also (rarely) cause build problems.</li>
 </ul>
-<p>你可能希望调查缓存选项，因为构建 mdBook 可能会比较慢。</p>
-<h2 id="运行测试"><a class="header" href="#运行测试">运行测试</a></h2>
-<p>您可能希望在每次推送更改或创建拉取请求时运行[<code>mdbook test</code>]来运行测试。
-这可以用来验证书中的 Rust 代码示例。</p>
-<p>这需要安装 Rust。
-某些服务已经预装了 Rust，但如果您的服务没有预装，您需要添加一个安装步骤。</p>
-<p>除了确保安装了适当的 Rust 版本之外，只需从书籍目录中运行 <code>mdbook test</code> 即可。</p>
-<p>您也可能希望运行其他类型的测试，例如 <a href="https://github.com/marxin/mdbook-linkcheck2#持续集成">mdbook-linkcheck2</a>，它将检查断开的链接。
-或者如果您有自己的样式检查、拼写检查器或其他测试，最好在 CI 中运行它们。</p>
-<h2 id="部署"><a class="header" href="#部署">部署</a></h2>
-<p>您可以自动部署您的书籍。
-有些人希望在每次推送更改时都进行部署，而另一些人则希望仅在特定版本标记时进行部署。</p>
-<p>您还需要了解如何将更改推送到您的网络服务的详细信息。
-例如，<a href="https://docs.github.com/en/pages">GitHub Pages</a>只需要将输出提交到特定的git分支。
-其他服务可能需要使用SSH等工具连接到远程服务器。</p>
-<p>基本步骤是运行 <code>mdbook build</code> 以生成输出，然后将文件（位于 <code>book</code> 目录中）传输到正确的位置。</p>
-<p>您可能还需要考虑是否需要清除网页服务中的任何缓存。</p>
-<p>参见[Automated Deployment] wiki页面以查看各种不同服务的示例。</p>
-<h3 id="404处理"><a class="header" href="#404处理">404处理</a></h3>
-<p>mdBook 自动生成一个 404 页面用于处理断链。
-默认输出是一个名为 <code>404.html</code> 的文件，位于书籍的根目录下。
-一些服务如 <a href="https://docs.github.com/en/pages">GitHub Pages</a> 会自动使用该页面来处理断链。
-对于其他服务，您可能需要考虑配置 Web 服务器使用该页面，因为这将为读者提供导航回到书籍的路径。</p>
-<p>如果你的书不是部署在域的根目录下，那么你应该设置<a href="format/configuration/renderers.html#html-render器选项"><code>output.html.site-url</code></a>配置项，以便404页面能够正确工作。
-它需要知道书的部署位置，以便正确加载静态文件（如CSS）。
-例如，本指南部署在<a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>，<code>site-url</code>配置项应该这样设置：</p>
+<p>You will likely want to investigate caching options, as building mdBook can be somewhat slow.</p>
+<h2 id="running-tests"><a class="header" href="#running-tests">Running tests</a></h2>
+<p>You may want to run tests using <a href="cli/test.html"><code>mdbook test</code></a> every time you push a change or create a pull request.
+This can be used to validate Rust code examples in the book.</p>
+<p>This will require having Rust installed.
+Some services have Rust pre-installed, but if your service does not, you will need to add a step to install it.</p>
+<p>Other than making sure the appropriate version of Rust is installed, there’s not much more than just running <code>mdbook test</code> from the book directory.</p>
+<p>You may also want to consider running other kinds of tests, like <a href="https://github.com/marxin/mdbook-linkcheck2#continuous-integration">mdbook-linkcheck2</a> which will check for broken links.
+Or if you have your own style checks, spell checker, or any other tests it might be good to run them in CI.</p>
+<h2 id="deploying"><a class="header" href="#deploying">Deploying</a></h2>
+<p>You may want to automatically deploy your book.
+Some may want to do this every time a change is pushed, and others may want to only deploy when a specific release is tagged.</p>
+<p>You’ll also need to understand the specifics on how to push a change to your web service.
+For example, <a href="https://docs.github.com/en/pages">GitHub Pages</a> just requires committing the output onto a specific git branch.
+Other services may require using something like SSH to connect to a remote server.</p>
+<p>The basic outline is that you need to run <code>mdbook build</code> to generate the output, and then transfer the files (which are in the <code>book</code> directory) to the correct location.</p>
+<p>You may then want to consider if you need to invalidate any caches on your web service.</p>
+<p>See the <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">Automated Deployment</a> wiki page for examples of various different services.</p>
+<h3 id="404-handling"><a class="header" href="#404-handling">404 handling</a></h3>
+<p>mdBook automatically generates a 404 page to be used for broken links.
+The default output is a file named <code>404.html</code> at the root of the book.
+Some services like <a href="https://docs.github.com/en/pages">GitHub Pages</a> will automatically use this page for broken links.
+For other services, you may want to consider configuring the web server to use this page as it will provide the reader navigation to get back to the book.</p>
+<p>If your book is not deployed at the root of the domain, then you should set the <a href="format/configuration/renderers.html#html-renderer-options"><code>output.html.site-url</code></a> setting so that the 404 page works correctly.
+It needs to know where the book is deployed in order to load the static files (like CSS) correctly.
+For example, this guide is deployed at <a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>, and the <code>site-url</code> setting is configured like this:</p>
 <pre><code class="language-toml"># book.toml
 [output.html]
 site-url = "/mdBook/"
 </code></pre>
-<p>您可以通过创建一个名为 <code>src/404.md</code> 的文件来自定义 404 页面的外观。
-如果您想使用不同的文件名，可以将 <a href="format/configuration/renderers.html#html-render器选项"><code>output.html.input-404</code></a> 设置为不同的文件名。</p>
+<p>You can customize the look of the 404 page by creating a file named <code>src/404.md</code> in your book.
+If you want to use a different filename, you can set <a href="format/configuration/renderers.html#html-renderer-options"><code>output.html.input-404</code></a> to a different filename.</p>
 
                     </main>
 

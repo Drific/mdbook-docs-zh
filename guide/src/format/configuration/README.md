@@ -1,10 +1,10 @@
-# Configuration
+# 配置
 
-This section details the configuration options available in the ***book.toml***:
-- **[General]** configuration including the `book`, `rust`, `build` sections
-- **[Preprocessor]** configuration for default and custom book preprocessors
-- **[Renderer]** configuration for the HTML, Markdown and custom renderers
-- **[Environment Variable]** configuration for overriding configuration options in your environment
+本部分详细介绍了在 ***book.toml*** 中可用的配置选项：
+- **[通用]** 配置，包括 `book`、`rust`、`build` 部分
+- **[预处理器]** 配置，用于默认和自定义书的预处理器
+- **[渲染器]** 配置，用于 HTML、Markdown 和自定义渲染器
+- **[环境变量]** 配置，用于在您的环境中覆盖配置选项
 
 [General]: general.md
 [Preprocessor]: preprocessors.md

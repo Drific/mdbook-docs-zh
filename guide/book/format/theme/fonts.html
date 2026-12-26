@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-e224dab9.js"></script>
+        <script src="../../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,17 +184,18 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="自定义字体"><a class="header" href="#自定义字体">自定义字体</a></h1>
-<p>自从 v0.5 版本起，字体被视为静态资源并因此被打上了指纹。
-<a href="https://github.com/rust-lang/mdBook/issues/2958">这带来了困惑</a> 关于如何从 CSS 文件中引用它们。
+<p>自 v0.5 版本以来，字体被视为静态资源并进行指纹处理。
+<a href="https://github.com/rust-lang/mdBook/issues/2958">这带来了混淆</a>，关于如何从 CSS 文件中引用它们。
 这是一个示例，展示如何进行引用：</p>
-<p>作为提醒，所有位于 <code>./theme/fonts/</code> 下的字体将被视为静态文件并进行指纹处理。<br>此外，根据<a href="index.html#theme">主题文档</a>，可以在 <code>./theme/fonts/fonts.css</code> 中声明额外的字体，该文件也视为静态文件。</p>
-<p>这使我们可以在 <code>/theme/fonts/fonts.css</code> 中利用 <a href="index-hbs.html#resource"><code>resource</code> 帮助函数</a>：</p>
+<p>提醒一下，所有位于 <code>./theme/fonts/</code> 目录下的字体将被视为静态资源并进行指纹处理。
+另外，根据 <a href="index.html#theme">主题文档</a>，可以在 <code>./theme/fonts/fonts.css</code> 中声明额外的字体，该文件也视为静态资源。</p>
+<p>这使我们能够利用 <code>/theme/fonts/fonts.css</code> 中的 <a href="index-hbs.html#resource"><code>resource</code> 辅助函数</a>：</p>
 <pre><code class="language-css">@font-face {
     font-family: 'custom-font';
     src: url('{{ resource "fonts/Roboto.ttf" }}') format('truetype');
 }
 </code></pre>
-<p><code>{{ resource "fonts/Roboto.ttf" }}</code> 将被替换为文件的指纹名称，现在任何带有 <code>font-family: custom-font</code> 的 HTML 块将使用 Roboto 字体。</p>
+<p><code>{{ resource "fonts/Roboto.ttf" }}</code> 将被替换为文件的指纹名称，现在任何带有 <code>font-family: custom-font</code> 的 HTML 块都将使用 Roboto 字体。</p>
 <p>在我的情况下：</p>
 <pre><code class="language-bash">$ ls book/fonts/
 fonts-f9156add.css  Roboto-27bccdc7.ttf

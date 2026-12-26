@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>init - mdBook Documentation</title>
+        <title>初始化 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-e224dab9.js"></script>
+        <script src="../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,12 +183,12 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="init命令"><a class="header" href="#init命令">init命令</a></h1>
-<p>有一些基本的样板代码对于每本新书都是相同的。为此，mdBook 包括一个 <code>init</code> 命令。</p>
-<p><code>init</code> 命令的使用方法如下：</p>
+                        <h1 id="init-命令"><a class="header" href="#init-命令">init 命令</a></h1>
+<p>对于每一个新书，有一些最基本的样板文件是通用的。为此，mdBook 包含了一个 <code>init</code> 命令。</p>
+<p>使用 <code>init</code> 命令如下：</p>
 <pre><code class="language-bash">mdbook init
 </code></pre>
-<p>当第一次使用 <code>init</code> 命令时，会为你设置几个文件：</p>
+<p>首次使用 <code>init</code> 命令时，会为你创建一些文件：</p>
 <pre><code class="language-bash">book-test/
 ├── book
 └── src
@@ -197,39 +197,38 @@
 </code></pre>
 <ul>
 <li>
-<p><code>src</code> 目录是你用 Markdown 编写书籍的地方。它包含所有源文件、配置文件等。</p>
+<p><code>src</code> 目录是您用 Markdown 编写书籍的地方。它包含所有源文件、配置文件等。</p>
 </li>
 <li>
-<p><code>book</code> 目录是你的书被渲染的地方。所有的输出都已经准备好上传到服务器，以便你的读者查看。</p>
+<p><code>book</code> 目录是书籍渲染的地方。所有的输出都准备好可以上传到服务器供读者查看。</p>
 </li>
 <li>
-<p><code>SUMMARY.md</code> 是你的书的骨架，更多细节请参见<a href="../format/summary.html">另一章</a>。</p>
+<p><code>SUMMARY.md</code> 是书籍的骨架，并且在 <a href="../format/summary.html">另一章</a> 中会详细讨论。</p>
 </li>
 </ul>
-<h4 id="提示从summarymd生成章节"><a class="header" href="#提示从summarymd生成章节">提示：从SUMMARY.md生成章节</a></h4>
-<p>当 <code>SUMMARY.md</code> 文件已经存在时，<code>init</code> 命令将首先解析它
-并根据 <code>SUMMARY.md</code> 中使用的路径生成缺失的文件。
-这允许您先构思和创建整个书籍的结构，然后让 mdBook 为您生成它。</p>
+<h4 id="小贴士从-summarymd-生成章节"><a class="header" href="#小贴士从-summarymd-生成章节">小贴士：从 SUMMARY.md 生成章节</a></h4>
+<p>当 <code>SUMMARY.md</code> 文件已经存在时，<code>init</code> 命令会首先解析它，并根据 <code>SUMMARY.md</code> 中使用的路径生成缺失的文件。这允许你先构思整个书籍的结构，然后让 mdBook 为你生成。</p>
 <h4 id="指定一个目录"><a class="header" href="#指定一个目录">指定一个目录</a></h4>
-<p><code>init</code> 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。</p>
+<p><code>init</code> 命令可以接受一个目录作为参数，作为书籍的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook init path/to/book
 </code></pre>
-<h4 id="--主题"><a class="header" href="#--主题"><code>--主题</code></a></h4>
-<p>当您使用 <code>--theme</code> 标志时，默认主题将被复制到您的源目录中的一个名为 <code>theme</code> 的目录中，以便您可以对其进行修改。</p>
-<p>主题是选择性覆盖的，这意味着如果你不想覆盖特定文件，只需删除它，系统将使用默认文件。</p>
-<h4 id="--标题"><a class="header" href="#--标题"><code>--标题</code></a></h4>
-<p>指定书籍的标题。如果没有提供，默认会弹出一个交互式提示来获取标题。</p>
-<pre><code class="language-bash">mdbook init --title="我的神奇书籍"
+<h4 id="--theme"><a class="header" href="#--theme"><code>--theme</code></a></h4>
+<p>当使用 <code>--theme</code> 标志时，默认的主题会被复制到一个名为 <code>theme</code> 的目录中，这样你可以对其进行修改。</p>
+<p>主题是选择性覆盖的，这意味着如果你不想覆盖特定文件，只需删除该文件，系统会使用默认文件。</p>
+<h4 id="--title"><a class="header" href="#--title"><code>--title</code></a></h4>
+<p>为书籍指定一个标题。如果未提供，则会弹出一个交互式提示询问标题。</p>
+<pre><code class="language-bash">mdbook init --title="我的超棒书籍"
 </code></pre>
 <h4 id="--ignore"><a class="header" href="#--ignore"><code>--ignore</code></a></h4>
-<p>创建一个 <code>.gitignore</code> 文件，配置为忽略构建书籍时创建的 <code>book</code> 目录。
-如果未提供，则会通过交互式提示询问是否应创建该文件。</p>
+<p>创建一个配置为忽略在 <a href="build.html">构建</a> 书籍时创建的 <code>book</code> 目录的 <code>.gitignore</code> 文件。如果不提供，则会弹出一个交互式提示询问是否创建。</p>
 <pre><code class="language-bash">mdbook init --ignore=none
 </code></pre>
 <pre><code class="language-bash">mdbook init --ignore=git
 </code></pre>
 <h4 id="--force"><a class="header" href="#--force"><code>--force</code></a></h4>
-<p>跳过创建 <code>.gitignore</code> 的提示以及书籍标题的提示。</p>
+<p>跳过创建 <code>.gitignore</code> 文件和书籍标题的提示。</p>
+<pre><code class="language-bash">mdbook init --force
+</code></pre>
 
                     </main>
 

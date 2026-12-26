@@ -1,9 +1,9 @@
-# The completions command
+# completions 命令
 
-The completions command is used to generate auto-completions for some common shells.
-This means when you type `mdbook` in your shell, you can then press your shell's auto-complete key (usually the Tab key) and it may display what the valid options are, or finish partial input.
+completions 命令用于为一些常见的 shell 生成自动补全。
+这意味着当你在 shell 中输入 `mdbook` 时，可以按下你的 shell 的自动补全键（通常是 Tab 键），它会显示有效的选项，或完成部分输入。
 
-The completions first need to be installed for your shell:
+首先需要为你的 shell 安装自动补全：
 
 ```bash
 # bash
@@ -13,8 +13,8 @@ mdbook completions zsh > ~/.oh-my-zsh/completions/_mdbook
 autoload -U compinit && compinit
 ```
 
-The command prints a completion script for the given shell.
-Run `mdbook completions --help` for a list of supported shells.
+该命令会为给定的 shell 打印一个补全脚本。
+运行 `mdbook completions --help` 可以查看支持的 shell 列表。
 
-Where to place the completions depend on which shell you are using and your operating system.
-Consult your shell's documentation for more information one where to place the script.
+将补全脚本放置在哪里取决于你使用的 shell 和操作系统。
+请参阅你的 shell 的文档以获取更多信息。

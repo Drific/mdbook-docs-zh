@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>build - mdBook Documentation</title>
+        <title>构建 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-06c75acd.js";
+            window.path_to_searchindex_js = "../searchindex-23055386.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-e224dab9.js"></script>
+        <script src="../toc-ce960245.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,21 +184,21 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="构建命令"><a class="header" href="#构建命令">构建命令</a></h1>
-<p>构建命令用于渲染你的书：</p>
+<p>构建命令用于渲染您的书：</p>
 <pre><code class="language-bash">mdbook build
 </code></pre>
-<p>它将尝试解析你的 <code>SUMMARY.md</code> 文件以理解书的结构并获取相应的文件。请注意，这也会创建 <code>SUMMARY.md</code> 中提到但尚未存在的文件。</p>
-<p>渲染输出将保持与源文件相同的目录结构，以便于使用。因此，大型书籍在渲染后仍将保持结构化。</p>
-<h4 id="指定一个目录"><a class="header" href="#指定一个目录">指定一个目录</a></h4>
+<p>它会尝试解析您的 <code>SUMMARY.md</code> 文件以理解书的结构并获取相应的文件。请注意，这也会创建 <code>SUMMARY.md</code> 中提到但尚未存在的文件。</p>
+<p>渲染的输出将保持与源目录相同的目录结构，以便于使用。因此，大型书籍在渲染后也会保持结构。</p>
+<h4 id="指定目录"><a class="header" href="#指定目录">指定目录</a></h4>
 <p><code>build</code> 命令可以接受一个目录作为参数，使用该目录作为书的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook build path/to/book
 </code></pre>
 <h4 id="--open"><a class="header" href="#--open"><code>--open</code></a></h4>
-<p>当你使用 <code>--open</code> (<code>-o</code>) 选项时，mdbook 在构建完成后会用默认的网页浏览器打开渲染后的书。</p>
+<p>使用 <code>--open</code> (<code>-o</code>) 选项时，mdbook 在构建完成后会使用默认的网络浏览器打开渲染的书。</p>
 <h4 id="--dest-dir"><a class="header" href="#--dest-dir"><code>--dest-dir</code></a></h4>
-<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你更改书籍的输出目录。相对路径相对于当前目录进行解释。如果没有指定，默认值为 <code>book.toml</code> 中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p>使用 <code>--dest-dir</code> (<code>-d</code>) 选项可以更改书的输出目录。相对路径相对于当前目录解析。如果没有指定，默认值为 <code>book.toml</code> 中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
 <hr>
-<p><em><strong>注意：</strong></em> <em>构建命令会将源目录中所有非 <code>.md</code> 扩展名的文件复制到构建目录中。</em></p>
+<p><em><strong>注意：</strong></em> <em>构建命令会将源目录中的所有文件（不包括 <code>.md</code> 扩展名的文件）复制到构建目录中。</em></p>
 
                     </main>
 
