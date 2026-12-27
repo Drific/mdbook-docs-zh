@@ -1,57 +1,57 @@
-# 安装
+# Installation
 
-有多种方式可以安装 mdBook 命令行工具。
-请选择最适合您需求的方法。
-如果您是为自动部署安装 mdBook，请查看 [持续集成] 章节，了解更多安装示例。
+There are multiple ways to install the mdBook CLI tool.
+Choose any one of the methods below that best suit your needs.
+If you are installing mdBook for automatic deployment, check out the [continuous integration] chapter for more examples on how to install.
 
-[持续集成]: ../continuous-integration.md
+[continuous integration]: ../continuous-integration.md
 
-## 预编译二进制文件
+## Pre-compiled binaries
 
-可执行二进制文件可以在 [GitHub Releases 页面][releases] 下载。
-下载适用于您平台（Windows、macOS 或 Linux）的二进制文件并解压。
-解压后的文件夹包含一个 `mdbook` 可执行文件，您可以通过该文件构建书籍。
+Executable binaries are available for download on the [GitHub Releases page][releases].
+Download the binary for your platform (Windows, macOS, or Linux) and extract the archive.
+The archive contains an `mdbook` executable which you can run to build your books.
 
-为了便于运行，请将二进制文件路径添加到您的 `PATH` 环境变量中。
+To make it easier to run, put the path to the binary into your `PATH`.
 
 [releases]: https://github.com/rust-lang/mdBook/releases
 
-## 使用 Rust 从源代码构建
+## Build from source using Rust
 
-要从源代码构建 `mdbook` 可执行文件，您需要先安装 Rust 和 Cargo。
-请按照 [Rust 安装页面] 上的说明进行操作。
-目前，mdBook 至少需要 Rust 版本 1.91。
+To build the `mdbook` executable from source, you will first need to install Rust and Cargo.
+Follow the instructions on the [Rust installation page].
+mdBook currently requires at least Rust version 1.91.
 
-安装 Rust 后，可以使用以下命令构建和安装 mdBook：
+Once you have installed Rust, the following command can be used to build and install mdBook:
 
 ```sh
 cargo install mdbook
 ```
 
-此命令会自动从 [crates.io] 下载 mdBook，构建并安装到 Cargo 的全局二进制目录（默认为 `~/.cargo/bin/`）。
+This will automatically download mdBook from [crates.io], build it, and install it in Cargo's global binary directory (`~/.cargo/bin/` by default).
 
-您可以通过再次运行 `cargo install mdbook` 更新到新版本。
-该命令会检查是否有新版本，并在找到新版本时重新安装 mdBook。
+You can run `cargo install mdbook` again whenever you want to update to a new version.
+That command will check if there is a newer version, and re-install mdBook if a newer version is found.
 
-要卸载，可以运行命令 `cargo uninstall mdbook`。
+To uninstall, run the command `cargo uninstall mdbook`.
 
-[Rust 安装页面]: https://www.rust-lang.org/tools/install
+[Rust installation page]: https://www.rust-lang.org/tools/install
 [crates.io]: https://crates.io/
 
-### 安装最新主版本
+### Installing the latest main version
 
-发布到 crates.io 的版本可能会比 GitHub 上的版本稍微落后一点。
-如果您需要最新版本，可以自行构建 mdBook 的 git 版本。
-Cargo 使这 ***非常简单***！
+The version published to crates.io will ever so slightly be behind the version hosted on GitHub.
+If you need the latest version you can build the git version of mdBook yourself.
+Cargo makes this ***super easy***!
 
 ```sh
 cargo install --git https://github.com/rust-lang/mdBook.git mdbook
 ```
 
-请确保将 Cargo 二进制目录添加到您的 `PATH` 环境变量中。
+Again, make sure to add the Cargo bin directory to your `PATH`.
 
-## 修改和贡献
+## Modifying and contributing
 
-如果您有兴趣对 mdBook 进行修改和贡献，请查看 [贡献指南] 了解更多详情。
+If you are interested in making modifications to mdBook itself, check out the [Contributing Guide] for more information.
 
-[贡献指南]: https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md
+[Contributing Guide]: https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md

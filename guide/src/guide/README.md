@@ -1,7 +1,7 @@
-# 用户指南
+# User guide
 
-本用户指南提供了使用mdBook的基本概念的介绍。
+This user guide provides an introduction to basic concepts of using mdBook.
 
-- [安装](installation.md)
-- [阅读书籍](reading.md)
-- [创建一本书](creating.md)
+- [Installation](installation.md)
+- [Reading Books](reading.md)
+- [Creating a Book](creating.md)
