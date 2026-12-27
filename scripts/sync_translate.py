@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import datetime
 import json
 import os
 import subprocess
@@ -49,6 +50,14 @@ Apply this to ALL reference ids in the file. Check every `[id]: url` line at the
 - Keep URLs in [text](url) unchanged. Translate only the text part.
 - Keep proper nouns unchanged: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.
 
+# FORBIDDEN behaviors
+
+- Do NOT summarize the content.
+- Do NOT explain what the content means.
+- Do NOT produce "Here's a summary", "This section controls", "breakdown of each", or any analytical text.
+- Do NOT respond in English. The output must be Chinese (except code, URLs, proper nouns).
+- If the content contains configuration examples or TOML/YAML/code blocks, keep them intact — do not explain them.
+
 # Output
 
 - Output only the translated Markdown.
@@ -64,6 +73,16 @@ PROMPT_ECHO_MARKERS = [
     "No explanations",
     "No preamble",
     "CRITICAL: Reference-style",
+]
+
+META_MARKERS = [
+    "Here's a summary",
+    "Here is a summary",
+    "breakdown of each",
+    "This section configures",
+    "This section controls",
+    "In summary",
+    "To summarize",
 ]
 
 
@@ -119,24 +138,55 @@ def call_model(system_prompt, user_content, translator, model, endpoint):
     raise ValueError(f"未知翻译器: {translator}")
 
 
-def looks_like_prompt_echo(translated):
-    return sum(1 for m in PROMPT_ECHO_MARKERS if m in translated) >= 2
+def looks_like_bad_translation(original, translated):
+    if not translated.strip():
+        return "empty output"
+
+    cjk = sum(1 for c in translated if "\u4e00" <= c <= "\u9fff")
+    total = len(translated)
+    if total > 200 and cjk / total < 0.05:
+        return f"mostly non-Chinese (cjk={cjk}/{total})"
+
+    for marker in META_MARKERS:
+        if marker in translated:
+            return f"meta-marker: {marker!r}"
+
+    echo_hits = [m for m in PROMPT_ECHO_MARKERS if m in translated]
+    if len(echo_hits) >= 2:
+        return f"prompt echo: {echo_hits[:3]}"
+
+    return None
 
 
-def translate_file(rel, translator, model, endpoint):
+def translate_file(rel, translator, model, endpoint, max_attempts=2):
     with open(rel, encoding="utf-8") as f:
         content = f.read()
     if not content.strip() or not has_english(content):
         print("    skip (no English)")
-        return
-    translated = call_model(
-        SYSTEM_PROMPT, content, translator, model, endpoint
-    ).strip()
-    if looks_like_prompt_echo(translated):
-        print("    ⚠️ prompt echo detected, keeping original file")
-        return
-    with open(rel, "w", encoding="utf-8") as f:
-        f.write(translated + "\n")
+        return ("skipped", "no English", 0)
+
+    last_reason = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            translated = call_model(
+                SYSTEM_PROMPT, content, translator, model, endpoint
+            ).strip()
+        except Exception as e:
+            last_reason = f"exception: {e}"
+            print(f"    attempt {attempt}: exception {e}")
+            continue
+
+        bad = looks_like_bad_translation(content, translated)
+        if bad is None:
+            with open(rel, "w", encoding="utf-8") as f:
+                f.write(translated + "\n")
+            status = "ok" if attempt == 1 else "ok_retry"
+            return (status, None, attempt)
+
+        last_reason = bad
+        print(f"    attempt {attempt}: bad ({bad})")
+
+    return ("failed", last_reason, max_attempts)
 
 
 def git_show(ref, path):
@@ -223,20 +273,48 @@ def do_translate(args):
             md_files = all_files
             remaining = []
         persist = True
+
+    report = []
     for rel in md_files:
         if not os.path.exists(rel):
             print(f"跳过（不存在）: {rel}")
+            report.append({"file": rel, "status": "missing", "attempts": 0, "reason": "file not found"})
             continue
         print(f"翻译: {rel}")
         try:
-            translate_file(rel, args.translator, args.model, args.endpoint)
+            status, reason, attempts = translate_file(
+                rel, args.translator, args.model, args.endpoint
+            )
+            print(f"  → {status} (attempts={attempts}{', ' + reason if reason else ''})")
+            report.append({
+                "file": rel,
+                "status": status,
+                "attempts": attempts,
+                "reason": reason,
+            })
         except Exception as e:
             print(f"  失败: {e}")
+            report.append({
+                "file": rel,
+                "status": "error",
+                "attempts": 0,
+                "reason": str(e),
+            })
+
     if persist:
         with open(changed_file, "w", encoding="utf-8") as f:
             for rel in remaining:
                 f.write(rel + "\n")
         print(f"本批完成 {len(md_files)} 个，剩余 {len(remaining)} 个")
+
+    if args.report_file:
+        report_obj = {
+            "generated_at": datetime.datetime.now().isoformat(),
+            "files": report,
+        }
+        with open(args.report_file, "w", encoding="utf-8") as f:
+            json.dump(report_obj, f, ensure_ascii=False, indent=2)
+        print(f"Report written: {args.report_file}")
 
 
 def main():
@@ -250,6 +328,7 @@ def main():
     ap.add_argument("--changed-files", default=".changed_md_files")
     ap.add_argument("--max-files", type=int, default=0)
     ap.add_argument("--force-files", default="")
+    ap.add_argument("--report-file", default="")
     args = ap.parse_args()
     if args.mode == "translate":
         do_translate(args)
