@@ -32,10 +32,6 @@ WRONG example (this breaks the link):
   Output body: 参见 [搜索] 了解详情。    ← translated
   Output def:  [search]: guide/reading.md  ← NOT translated
 
-WRONG example (also acceptable if BOTH sides stay English, but prefer translating):
-  Output body: 参见 [search] 了解详情。
-  Output def:  [search]: guide/reading.md
-
 Apply this to ALL reference ids in the file. Check every `[id]: url` line at the bottom and its matching `[id]` in the body.
 
 # Template and HTML
@@ -90,7 +86,7 @@ def call_model(system_prompt, user_content, translator, model, endpoint):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_content},
             ],
-            "stream": False,
+            "stream": True,
             "think": False,
         }
         req = urllib.request.Request(
@@ -98,9 +94,28 @@ def call_model(system_prompt, user_content, translator, model, endpoint):
             data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json"},
         )
+        chunks = []
+        print("    ↓ streaming...", flush=True)
         with urllib.request.urlopen(req, timeout=600) as resp:
-            data = json.loads(resp.read().decode())
-        return data.get("message", {}).get("content", "")
+            for raw_line in resp:
+                line = raw_line.decode("utf-8").strip()
+                if not line:
+                    continue
+                try:
+                    data = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                msg = data.get("message") or {}
+                content = msg.get("content", "")
+                if content:
+                    chunks.append(content)
+                    sys.stdout.write(content)
+                    sys.stdout.flush()
+                if data.get("done"):
+                    break
+        sys.stdout.write("\n    ↑ done\n")
+        sys.stdout.flush()
+        return "".join(chunks)
     raise ValueError(f"未知翻译器: {translator}")
 
 
