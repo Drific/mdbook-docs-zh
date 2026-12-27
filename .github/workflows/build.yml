@@ -60,7 +60,7 @@ jobs:
     needs: sync
     if: needs.sync.outputs.indices != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
