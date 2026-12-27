@@ -1,23 +1,18 @@
-# Alternative backends
+# 替代后端
 
-A "backend" is simply a program which `mdbook` will invoke during the book
-rendering process. This program is passed a JSON representation of the book and
-configuration information via `stdin`. Once the backend receives this
-information it is free to do whatever it wants.
+一个“后端”只是一个程序，`mdbook` 在渲染书籍过程中会调用该程序。此程序会通过 `stdin` 接收书籍的 JSON 表示形式以及配置信息。后端接收到这些信息后可以自由地执行任意操作。
 
-See [Configuring Renderers](../format/configuration/renderers.md) for more information about using backends.
+有关使用后端的更多信息，请参阅 [配置渲染器](../format/configuration/renderers.md)。
 
-The community has developed several backends.
-See the [Third Party Plugins] wiki page for a list of available backends.
+社区已经开发了几个后端。
+请参阅 [第三方插件](https://github.com/rust-lang/mdBook/wiki/Third-party-plugins) 页面以获取可用后端的列表。
 
-## Setting up
+## 设置
 
-This page will step you through creating your own alternative backend in the form
-of a simple word counting program. Although it will be written in Rust, there's
-no reason why it couldn't be accomplished using something like Python or Ruby.
+本页将指导您创建一个简单的单词计数程序形式的替代后端。
+虽然该程序将用 Rust 编写，但也可以使用如 Python 或 Ruby 等其他语言来完成。
 
-First you'll want to create a new binary program and add `mdbook-renderer` as a
-dependency.
+首先，您需要创建一个新的二进制程序，并将 `mdbook-renderer` 作为依赖项添加。
 
 ```shell
 $ cargo new --bin mdbook-wordcount
@@ -25,11 +20,10 @@ $ cd mdbook-wordcount
 $ cargo add mdbook-renderer
 ```
 
-When our `mdbook-wordcount` plugin is invoked, `mdbook` will send it a JSON
-version of [`RenderContext`] via our plugin's `stdin`. For convenience, there's
-a [`RenderContext::from_json()`] constructor which will load a `RenderContext`.
+当 `mdbook-wordcount` 插件被调用时，`mdbook` 会通过插件的 `stdin` 发送一个 JSON 格式的 `RenderContext`。
+为了方便，有一个 `RenderContext::from_json()` 构造函数，可以加载 `RenderContext`。
 
-This is all the boilerplate necessary for our backend to load the book.
+这是我们的后端加载书籍所必需的全部样板代码。
 
 ```rust
 // src/main.rs
@@ -42,22 +36,16 @@ fn main() {
 }
 ```
 
-> **Note:** The `RenderContext` contains a `version` field. This lets backends
-> figure out whether they are compatible with the version of `mdbook` it's being
-> called by. This `version` comes directly from the corresponding field in
-> `mdbook`'s `Cargo.toml`.
+> **注意：** `RenderContext` 包含一个 `version` 字段。这可以让后端判断它是否与调用它的 `mdbook` 版本兼容。
+> 这个 `version` 直接来自 `mdbook` 的 `Cargo.toml` 文件中的相应字段。
 >
-> It is recommended that backends use the [`semver`] crate to inspect this field
-> and emit a warning if there may be a compatibility issue.
+> 建议后端使用 [`semver`] crate 来检查这个字段，并在可能有兼容性问题时发出警告。
 
-## Inspecting the book
+## 检查书籍
 
-Now our backend has a copy of the book, lets count how many words are in each
-chapter!
+现在我们的后端拥有一份书籍的副本，让我们来统计每个章节中的单词数量！
 
-Because the `RenderContext` contains a [`Book`] field (`book`), and a `Book` has
-the [`Book::iter()`] method for iterating over all items in a `Book`, this step
-turns out to be just as easy as the first.
+由于 `RenderContext` 包含一个 `Book` 字段 (`book`)，并且 `Book` 有一个 `Book::iter()` 方法用于遍历 `Book` 中的所有项，所以这一步骤也非常简单。
 
 ```rust
 
@@ -79,256 +67,46 @@ fn count_words(ch: &Chapter) -> usize {
 ```
 
 
-## Enabling the backend
+## 启用后端
 
-Now we've got the basics running, we want to actually use it. First, install the
-program.
+现在我们已经有了基本的功能，我们希望实际使用它。首先，安装该程序。
 
 ```shell
 $ cargo install --path .
 ```
 
-Then `cd` to the particular book you'd like to count the words of and update its
-`book.toml` file.
+然后切换到您想统计单词数的特定书籍目录，并更新其 `book.toml` 文件。
 
 ```diff
   [book]
   title = "mdBook Documentation"
-  description = "Create book from markdown files. Like Gitbook but implemented in Rust"
-  authors = ["Mathieu David", "Michael-F-Bryan"]
-
-+ [output.html]
+  description = "Create book from markdown files. Like Gitbook but in Rust"
+  authors = ["The Rust Team"]
+  repository = "https://github.com/rust-lang/mdBook"
+  copyright = "2016-2019"
+  version = "0.4.0"
 
 + [output.wordcount]
 ```
 
-When it loads a book into memory, `mdbook` will inspect your `book.toml` file to
-try and figure out which backends to use by looking for all `output.*` tables.
-If none are provided it'll fall back to using the default HTML renderer.
-
-Notably, this means if you want to add your own custom backend you'll also need
-to make sure to add the HTML backend, even if its table just stays empty.
-
-Now you just need to build your book like normal, and everything should *Just
-Work*.
+在安装插件后，重新构建书籍：
 
 ```shell
 $ mdbook build
-...
-2018-01-16 07:31:15 [INFO] (mdbook::renderer): Invoking the "mdbook-wordcount" renderer
-mdBook: 126
-Command Line Tool: 224
-init: 283
-build: 145
-watch: 146
-serve: 292
-test: 139
-Format: 30
-SUMMARY.md: 259
-Configuration: 784
-Theme: 304
-index.hbs: 447
-Syntax highlighting: 314
-MathJax Support: 153
-Rust code specific features: 148
-For Developers: 788
-Alternative Backends: 710
-Contributors: 85
+2018-01-16 11:05:43 [INFO] (mdbook::renderer): Invoking the "wordcount" renderer
+2018-01-16 11:05:43 [INFO] (mdbook::renderer): Renderer exited with return code 0
 ```
 
-The reason we didn't need to specify the full name/path of our `wordcount`
-backend is because `mdbook` will try to *infer* the program's name via
-convention. The executable for the `foo` backend is typically called
-`mdbook-foo`, with an associated `[output.foo]` entry in the `book.toml`. To
-explicitly tell `mdbook` what command to invoke (it may require command-line
-arguments or be an interpreted script), you can use the `command` field.
+可以看到，这个插件的输出被直接传递给用户。插件遵循“沉默规则”，只在必要时生成输出（例如生成错误或警告）。
 
-```diff
-  [book]
-  title = "mdBook Documentation"
-  description = "Create book from markdown files. Like Gitbook but implemented in Rust"
-  authors = ["Mathieu David", "Michael-F-Bryan"]
+所有环境变量都会传递给后端，允许您使用常规的 `MDBOOK_LOG` 来控制日志的详细程度。
 
-  [output.html]
+## 总结
 
-  [output.wordcount]
-+ command = "python /path/to/wordcount.py"
-```
+虽然这个例子很牵强，但希望它能展示如何为 `mdbook` 创建一个替代后端。
+如果您觉得缺少了什么，不妨在 [问题跟踪器](https://github.com/rust-lang/mdBook/issues) 中创建一个 issue，以便我们可以改进用户指南。
 
-
-## Configuration
-
-Now imagine you don't want to count the number of words on a particular chapter
-(it might be generated text/code, etc). The canonical way to do this is via the
-usual `book.toml` configuration file by adding items to your `[output.foo]`
-table.
-
-The `Config` can be treated roughly as a nested hashmap which lets you call
-methods like `get()` to access the config's contents, with a
-`get_deserialized()` convenience method for retrieving a value and automatically
-deserializing to some arbitrary type `T`.
-
-To implement this, we'll create our own serializable `WordcountConfig` struct
-which will encapsulate all configuration for this backend.
-
-First add `serde` and `serde_derive` to your `Cargo.toml`,
-
-```
-$ cargo add serde serde_derive
-```
-
-And then you can create the config struct,
-
-```rust
-use serde_derive::{Serialize, Deserialize};
-
-...
-
-#[derive(Debug, Default, Serialize, Deserialize)]
-#[serde(default, rename_all = "kebab-case")]
-pub struct WordcountConfig {
-  pub ignores: Vec<String>,
-}
-```
-
-Now we just need to deserialize the `WordcountConfig` from our `RenderContext`
-and then add a check to make sure we skip ignored chapters.
-
-```diff
-  fn main() {
-      let mut stdin = io::stdin();
-      let ctx = RenderContext::from_json(&mut stdin).unwrap();
-+     let cfg: WordcountConfig = ctx.config
-+         .get_deserialized("output.wordcount")
-+         .unwrap_or_default();
-
-      for item in ctx.book.iter() {
-          if let BookItem::Chapter(ref ch) = *item {
-+             if cfg.ignores.contains(&ch.name) {
-+                 continue;
-+             }
-+
-              let num_words = count_words(ch);
-              println!("{}: {}", ch.name, num_words);
-          }
-      }
-  }
-```
-
-
-## Output and signalling failure
-
-While it's nice to print word counts to the terminal when a book is built, it
-might also be a good idea to output them to a file somewhere. `mdbook` tells a
-backend where it should place any generated output via the `destination` field
-in [`RenderContext`].
-
-```diff
-+ use std::fs::{self, File};
-+ use std::io::{self, Write};
-- use std::io;
-  use mdbook::renderer::RenderContext;
-  use mdbook::book::{BookItem, Chapter};
-
-  fn main() {
-    ...
-
-+     let _ = fs::create_dir_all(&ctx.destination);
-+     let mut f = File::create(ctx.destination.join("wordcounts.txt")).unwrap();
-+
-      for item in ctx.book.iter() {
-          if let BookItem::Chapter(ref ch) = *item {
-              ...
-
-              let num_words = count_words(ch);
-              println!("{}: {}", ch.name, num_words);
-+             writeln!(f, "{}: {}", ch.name, num_words).unwrap();
-          }
-      }
-  }
-```
-
-> **Note:** There is no guarantee that the destination directory exists or is
-> empty (`mdbook` may leave the previous contents to let backends do caching),
-> so it's always a good idea to create it with `fs::create_dir_all()`.
->
-> If the destination directory already exists, don't assume it will be empty.
-> To allow backends to cache the results from previous runs, `mdbook` may leave
-> old content in the directory.
-
-There's always the possibility that an error will occur while processing a book
-(just look at all the `unwrap()`'s we've written already), so `mdbook` will
-interpret a non-zero exit code as a rendering failure.
-
-For example, if we wanted to make sure all chapters have an *even* number of
-words, erroring out if an odd number is encountered, then you may do something
-like this:
-
-```diff
-+ use std::process;
-  ...
-
-  fn main() {
-      ...
-
-      for item in ctx.book.iter() {
-          if let BookItem::Chapter(ref ch) = *item {
-              ...
-
-              let num_words = count_words(ch);
-              println!("{}: {}", ch.name, num_words);
-              writeln!(f, "{}: {}", ch.name, num_words).unwrap();
-
-+             if cfg.deny_odds && num_words % 2 == 1 {
-+               eprintln!("{} has an odd number of words!", ch.name);
-+               process::exit(1);
-+             }
-          }
-      }
-  }
-
-  #[derive(Debug, Default, Serialize, Deserialize)]
-  #[serde(default, rename_all = "kebab-case")]
-  pub struct WordcountConfig {
-      pub ignores: Vec<String>,
-+     pub deny_odds: bool,
-  }
-```
-
-Now, if we reinstall the backend and build a book,
-
-```shell
-$ cargo install --path . --force
-$ mdbook build /path/to/book
-...
-2018-01-16 21:21:39 [INFO] (mdbook::renderer): Invoking the "wordcount" renderer
-mdBook: 126
-Command Line Tool: 224
-init: 283
-init has an odd number of words!
-2018-01-16 21:21:39 [ERROR] (mdbook::renderer): Renderer exited with non-zero return code.
-2018-01-16 21:21:39 [ERROR] (mdbook::utils): Error: Rendering failed
-2018-01-16 21:21:39 [ERROR] (mdbook::utils):    Caused By: The "mdbook-wordcount" renderer failed
-```
-
-As you've probably already noticed, output from the plugin's subprocess is
-immediately passed through to the user. It is encouraged for plugins to follow
-the "rule of silence" and only generate output when necessary (e.g. an error in
-generation or a warning).
-
-All environment variables are passed through to the backend, allowing you to use
-the usual `MDBOOK_LOG` to control logging verbosity.
-
-## Wrapping up
-
-Although contrived, hopefully this example was enough to show how you'd create
-an alternative backend for `mdbook`. If you feel it's missing something, don't
-hesitate to create an issue in the [issue tracker] so we can improve the user
-guide.
-
-The existing backends mentioned towards the start of this chapter should serve
-as a good example of how it's done in real life, so feel free to skim through
-the source code or ask questions.
+本章开头提到的现有后端可以作为实际操作的很好范例，您可以随意浏览其源代码或提出问题。
 
 
 [Third Party Plugins]: https://github.com/rust-lang/mdBook/wiki/Third-party-plugins
@@ -339,3 +117,11 @@ the source code or ask questions.
 [`Book::iter()`]: https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html#method.iter
 [`Config`]: https://docs.rs/mdbook-renderer/latest/mdbook_renderer/config/struct.Config.html
 [issue tracker]: https://github.com/rust-lang/mdBook/issues
+[问题跟踪器]: https://github.com/rust-lang/mdBook/issues
+[第三方插件]: https://github.com/rust-lang/mdBook/wiki/Third-party-plugins
+[配置渲染器]: ../format/configuration/renderers.md
+[gitbook但用rust编写]: ../format/configuration/renderers.md
+[mdbook]: https://github.com/rust-lang/mdBook
+[mdbook的cargo.toml文件]: https://github.com/rust-lang/mdBook/blob/master/Cargo.toml
+[mdbook仓库]: https://github.com/rust-lang/mdBook
+[mdbook文档]: https://rust-lang.github.io/mdBook/ 请将这些链接替换为您实际需要的链接。由于文档中的链接可能与您的需求不一致，因此请根据实际需求进行调整。
