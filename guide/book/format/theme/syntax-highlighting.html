@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-054a0e7f.js";
+            window.path_to_searchindex_js = "../../searchindex-e249dc82.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-98205c6e.js"></script>
+        <script src="../../toc-eb7029a3.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,9 +184,8 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="语法高亮"><a class="header" href="#语法高亮">语法高亮</a></h1>
-<p>mdBook 使用 <a href="https://highlightjs.org">Highlight.js</a> 和一个自定义主题
-进行语法高亮。</p>
-<p>自动语言检测已被关闭，因此您可能需要像这样指定您使用的编程语言：</p>
+<p>mdBook 使用 <a href="https://highlightjs.org">Highlight.js</a> 和一个自定义主题进行语法高亮。</p>
+<p>自动语言检测已关闭，因此您可能需要像下面这样指定使用的编程语言：</p>
 <pre><code class="language-markdown">```rust
 fn main() {
     // 一些代码
@@ -194,7 +193,7 @@ fn main() {
 ```
 </code></pre>
 <h2 id="支持的语言"><a class="header" href="#支持的语言">支持的语言</a></h2>
-<p>默认支持以下语言，但您可以通过提供自己的 <code>highlight.js</code> 文件来添加更多语言：</p>
+<p>这些语言默认受支持，但您可以通过提供自己的 <code>highlight.js</code> 文件添加更多语言：</p>
 <ul>
 <li>apache</li>
 <li>armasm</li>
@@ -243,17 +242,17 @@ fn main() {
 <li>yaml</li>
 </ul>
 <h2 id="自定义主题"><a class="header" href="#自定义主题">自定义主题</a></h2>
-<p>与其他主题文件一样，您可以用自己的文件覆盖语法高亮文件。</p>
+<p>与其他主题文件一样，用于语法高亮的文件可以被自定义。</p>
 <ul>
-<li><em><strong>highlight.js</strong></em> 通常您不需要替换此文件，除非您想使用更新的版本。</li>
-<li><em><strong>highlight.css</strong></em> 由 highlight.js 使用的语法高亮主题。</li>
+<li><em><strong>highlight.js</strong></em> 通常情况下您不需要覆盖这个文件，除非您想使用更新的版本。</li>
+<li><em><strong>highlight.css</strong></em> Highlight.js 使用的语法高亮主题。</li>
 </ul>
-<p>如果您想使用另一个主题，请从其网站下载或自己创建，并将其重命名为 <code>highlight.css</code>，然后放在您的书籍的 <code>theme</code> 文件夹中。</p>
-<p>现在，您的主题将取代默认主题。</p>
+<p>如果您想使用另一个主题，可以从他们的网站下载或自己创建一个，将其重命名为 <code>highlight.css</code> 并放在您书籍的 <code>theme</code> 文件夹中。</p>
+<p>现在您的主题将取代默认主题。</p>
 <h2 id="改进默认主题"><a class="header" href="#改进默认主题">改进默认主题</a></h2>
-<p>如果您认为默认主题对于特定语言看起来不太合适，或者可以改进，请随时<a href="https://github.com/rust-lang/mdBook/issues">提交新问题</a>说明您的想法，团队会查看它。</p>
-<p>您也可以创建一个包含改进的拉取请求。</p>
-<p>总体而言，主题应简洁，不过于花哨。</p>
+<p>如果您认为默认主题对某些语言看起来不太合适，或者可以改进，请随时 <a href="https://github.com/rust-lang/mdBook/issues">提交一个新的问题</a> 说明您的想法，团队会查看它。</p>
+<p>您也可以创建一个包含提议改进的拉取请求。</p>
+<p>总体来说，主题应该简洁而低调，不要使用太多的炫目颜色。</p>
 
                     </main>
 

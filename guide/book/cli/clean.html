@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-054a0e7f.js";
+            window.path_to_searchindex_js = "../searchindex-e249dc82.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-98205c6e.js"></script>
+        <script src="../toc-eb7029a3.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -188,11 +188,11 @@
 <pre><code class="language-bash">mdbook clean
 </code></pre>
 <h4 id="指定目录"><a class="header" href="#指定目录">指定目录</a></h4>
-<p>clean 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。</p>
+<p><code>clean</code> 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook clean path/to/book
 </code></pre>
 <h4 id="--dest-dir"><a class="header" href="#--dest-dir"><code>--dest-dir</code></a></h4>
-<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你覆盖书籍的输出目录，该目录将被此命令删除。相对路径相对于当前目录解析。如果没有指定，默认为 <code>book.toml</code> 文件中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你覆盖书籍的输出目录，该目录将被此命令删除。相对路径相对于当前目录解释。如果未指定，默认值为 <code>book.toml</code> 文件中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
 <pre><code class="language-bash">mdbook clean --dest-dir=path/to/book
 </code></pre>
 <p><code>path/to/book</code> 可以是绝对路径或相对路径。</p>

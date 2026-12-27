@@ -1,23 +1,20 @@
-# Syntax highlighting
+# 语法高亮
 
-mdBook uses [Highlight.js](https://highlightjs.org) with a custom theme
-for syntax highlighting.
+mdBook 使用 [Highlight.js](https://highlightjs.org) 和一个自定义主题进行语法高亮。
 
-Automatic language detection has been turned off, so you will probably want to
-specify the programming language you use like this:
+自动语言检测已关闭，因此您可能需要像下面这样指定使用的编程语言：
 
 ~~~markdown
 ```rust
 fn main() {
-    // Some code
+    // 一些代码
 }
 ```
 ~~~
 
-## Supported languages
+## 支持的语言
 
-These languages are supported by default, but you can add more by supplying
-your own `highlight.js` file:
+这些语言默认受支持，但您可以通过提供自己的 `highlight.js` 文件添加更多语言：
 
 - apache
 - armasm
@@ -65,27 +62,20 @@ your own `highlight.js` file:
 - xml
 - yaml
 
-## Custom theme
-Like the rest of the theme, the files used for syntax highlighting can be
-overridden with your own.
+## 自定义主题
+与其他主题文件一样，用于语法高亮的文件可以被自定义。
 
-- ***highlight.js*** normally you shouldn't have to overwrite this file, unless
-  you want to use a more recent version.
-- ***highlight.css*** theme used by highlight.js for syntax highlighting.
+- ***highlight.js*** 通常情况下您不需要覆盖这个文件，除非您想使用更新的版本。
+- ***highlight.css*** Highlight.js 使用的语法高亮主题。
 
-If you want to use another theme for `highlight.js` download it from their
-website, or make it yourself, rename it to `highlight.css` and put it in
-the `theme` folder of your book.
+如果您想使用另一个主题，可以从他们的网站下载或自己创建一个，将其重命名为 `highlight.css` 并放在您书籍的 `theme` 文件夹中。
 
-Now your theme will be used instead of the default theme.
+现在您的主题将取代默认主题。
 
-## Improve default theme
+## 改进默认主题
 
-If you think the default theme doesn't look quite right for a specific language,
-or could be improved, feel free to [submit a new
-issue](https://github.com/rust-lang/mdBook/issues) explaining what you
-have in mind and the team will take a look at it.
+如果您认为默认主题对某些语言看起来不太合适，或者可以改进，请随时 [提交一个新的问题](https://github.com/rust-lang/mdBook/issues) 说明您的想法，团队会查看它。
 
-You could also create a pull-request with the proposed improvements.
+您也可以创建一个包含提议改进的拉取请求。
 
-Overall the theme should be light and sober, without too many flashy colors.
+总体来说，主题应该简洁而低调，不要使用太多的炫目颜色。

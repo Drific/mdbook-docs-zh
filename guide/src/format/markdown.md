@@ -1,14 +1,13 @@
 # Markdown
 
-mdBook's [parser](https://github.com/raphlinus/pulldown-cmark) adheres to the [CommonMark](https://commonmark.org/) specification with some extensions described below.
-You can take a quick [tutorial](https://commonmark.org/help/tutorial/),
-or [try out](https://spec.commonmark.org/dingus/) CommonMark in real time. A complete Markdown overview is out of scope for 
-this documentation, but below is a high level overview of some of the basics. For a more in-depth experience, check out the
-[Markdown Guide](https://www.markdownguide.org).
+mdBook 的 [解析器](https://github.com/raphlinus/pulldown-cmark) 遵循 [CommonMark](https://commonmark.org/) 规范，并包含一些扩展，如下所述。
+您可以快速浏览 [教程](https://commonmark.org/help/tutorial/)，
+或 [尝试](https://spec.commonmark.org/dingus/) 实时使用 CommonMark。本文档不涵盖 Markdown 的完整概述，但以下是一些基本内容的高层次概述。更深入的体验，请查看
+[Markdown 指南](https://www.markdownguide.org)。
 
-## Text and paragraphs
+## 文本和段落
 
-Text is rendered relatively predictably: 
+文本的渲染相对可预测：
 
 ```markdown
 Here is a line of text.
@@ -16,309 +15,283 @@ Here is a line of text.
 This is a new line.
 ```
 
-Will look like you might expect:
+看起来就像您期望的那样：
 
-Here is a line of text.
+这里是一行文本。
 
-This is a new line.
+这是一行新文本。
 
-## Headings
+## 标题
 
-Headings use the `#` marker and should be on a line by themselves. More `#` mean smaller headings:
-
-```markdown
-### A heading 
-
-Some text.
-
-#### A smaller heading 
-
-More text.
-```
-
-### A heading 
-
-Some text.
-
-#### A smaller heading 
-
-More text.
-
-## Lists
-
-Lists can be unordered or ordered. Ordered lists will order automatically:
+标题使用 `#` 符号，应单独放在一行中。更多 `#` 表示更小的标题：
 
 ```markdown
-* milk
-* eggs
-* butter
+### 一个标题
 
-1. carrots
-1. celery
-1. radishes
+一些文本。
+
+#### 一个更小的标题
+
+更多文本。
 ```
 
-* milk
-* eggs
-* butter
+### 一个标题
 
-1. carrots
-1. celery
-1. radishes
+一些文本。
 
-## Links
+#### 一个更小的标题
 
-Linking to a URL or local file is easy:
+更多文本。
+
+## 列表
+
+列表可以是无序的或有序的。有序列表会自动排序：
 
 ```markdown
-Use [mdBook](https://github.com/rust-lang/mdBook). 
+* 牛奶
+* 鸡蛋
+* 黄油
 
-Read about [mdBook](mdbook.md).
-
-And now [an mdBook link] that is not inline, unlike the above.
-
-A bare url: <https://www.rust-lang.org>.
-
-[an mdBook link]: https://github.com/rust-lang/mdBook
+1. 胡萝卜
+1. 芹菜
+1. 萝卜
 ```
 
-Use [mdBook](https://github.com/rust-lang/mdBook). 
+* 牛奶
+* 鸡蛋
+* 黄油
 
-Read about [mdBook](mdbook.md).
+1. 胡萝卜
+1. 芹菜
+1. 萝卜
 
-And now [an mdBook link] that is not inline, unlike the above.
+## 链接
 
-A bare url: <https://www.rust-lang.org>.
+链接到 URL 或本地文件很简单：
 
-[an mdBook link]: https://github.com/rust-lang/mdBook
-----
+```markdown
+使用 [mdBook](https://github.com/rust-lang/mdBook)。
 
-Relative links that end with `.md` will be converted to the `.html` extension.
-It is recommended to use `.md` links when possible.
-This is useful when viewing the Markdown file outside of mdBook, for example on GitHub or GitLab which render Markdown automatically.
+阅读 [mdBook](mdbook.md)。
 
-Links to `README.md` will be converted to `index.html`.
-This is done since some services like GitHub render README files automatically, but web servers typically expect the root file to be called `index.html`.
+现在有一个 [mdBook 链接]，不像上面的链接，不是内联的。
 
-You can link to individual headings with `#` fragments.
-For example, `mdbook.md#text-and-paragraphs` would link to the [Text and Paragraphs](#text-and-paragraphs) section above.
-The ID is created by transforming the heading such as converting to lowercase and replacing spaces with dashes.
-You can click on any heading and look at the URL in your browser to see what the fragment looks like.
+一个裸 URL: <https://www.rust-lang.org>。
 
-## Images
+[mdBook 链接]: https://github.com/rust-lang/mdBook
+```
 
-Including images is simply a matter of including a link to them, much like in the _Links_ section above. The following markdown
-includes the Rust logo SVG image found in the `images` directory at the same level as this file:
+使用 [mdBook](https://github.com/rust-lang/mdBook)。
+
+阅读 [mdBook](mdbook.md)。
+
+现在有一个 [mdBook 链接]，不像上面的链接，不是内联的。
+
+一个裸 URL: <https://www.rust-lang.org>。
+
+[mdBook 链接]: https://github.com/rust-lang/mdBook
+
+---
+
+相对链接以 `.md` 结尾的会被转换为 `.html` 扩展名。
+建议尽可能使用 `.md` 链接。
+这在不在 mdBook 外查看 Markdown 文件时很有用，例如在 GitHub 或 GitLab 中，它们会自动渲染 Markdown。
+
+链接到 `README.md` 的会被转换为 `index.html`。
+这是因为一些服务（如 GitHub）会自动渲染 README 文件，但 Web 服务器通常期望根文件名为 `index.html`。
+
+您可以使用 `#` 片段链接到单独的标题。
+例如，`mdbook.md#text-and-paragraphs` 会链接到上面的 [文本和段落](#text-and-paragraphs) 部分。
+ID 是通过将标题转换为小写并将空格替换为破折号创建的。
+您可以点击任何标题并查看浏览器中的 URL 以查看片段的样子。
+
+## 图像
+
+包含图像的方式与 _链接_ 部分中所述类似。以下 Markdown
+包括在与该文件同一目录下的 `images` 目录中的 Rust 标志 SVG 图像：
 
 ```markdown
 ![The Rust Logo](images/rust-logo-blk.svg)
 ```
 
-Produces the following HTML when built with mdBook:
+构建时会生成以下 HTML：
 
 ```html
 <p><img src="images/rust-logo-blk.svg" alt="The Rust Logo" /></p>
 ```
 
-Which, of course displays the image like so:
+当然，会显示如下图像：
 
 ![The Rust Logo](images/rust-logo-blk.svg)
 
-## Extensions
+## 扩展
 
-mdBook has several extensions beyond the standard CommonMark specification.
+mdBook 有几个超出标准 CommonMark 规范的扩展。
 
-### Strikethrough
+### 删除线
 
-Text may be rendered with a horizontal line through the center by wrapping the
-text with one or two tilde characters on each side:
-
-```text
-An example of ~~strikethrough text~~.
-```
-
-This example will render as:
-
-> An example of ~~strikethrough text~~.
-
-This follows the [GitHub Strikethrough extension][strikethrough].
-
-### Footnotes
-
-A footnote generates a small numbered link in the text which when clicked
-takes the reader to the footnote text at the bottom of the item. The footnote
-label is written similarly to a link reference with a caret at the front. The
-footnote text is written like a link reference definition, with the text
-following the label. Example:
+通过在文本周围包裹一个或两个波浪线字符，可以将文本渲染成带有水平删除线的形式：
 
 ```text
-This is an example of a footnote[^note].
-
-[^note]: This text is the contents of the footnote, which will be rendered
-    towards the bottom.
+这是一个 ~~删除线文本~~ 的例子。
 ```
 
-This example will render as:
+此示例将渲染为：
 
-> This is an example of a footnote[^note].
+> 这是一个 ~~删除线文本~~ 的例子。
+
+这遵循 [GitHub 删除线扩展][strikethrough]。
+
+### 脚注
+
+脚注会生成一个小的编号链接，点击该链接会将读者带到脚注文本在项目底部的位置。脚注标签的写法类似于链接引用，前面有 ^ 符号。脚注文本的写法类似于链接引用定义，标签后面的文本即为内容。示例：
+
+```text
+这是一个脚注[^note]的例子。
+
+[^note]: 这是脚注的内容，会在底部渲染出来。
+```
+
+此示例将渲染为：
+
+> 这是一个脚注[^note]的例子。
 >
-> [^note]: This text is the contents of the footnote, which will be rendered
->     towards the bottom.
+> [^note]: 这是脚注的内容，会在底部渲染出来。
 
-The footnotes are automatically numbered based on the order the footnotes are
-written.
+脚注会根据写入的顺序自动编号。
 
-### Tables
+### 表格
 
-Tables can be written using pipes and dashes to draw the rows and columns of
-the table. These will be translated to HTML table matching the shape. Example:
+可以使用竖线和破折号绘制表格的行和列，这些会被转换为 HTML 表格以匹配形状。示例：
 
 ```text
-| Header1 | Header2 |
-|---------|---------|
-| abc     | def     |
+| 头1 | 头2 |
+|-----|-----|
+| abc | def |
 ```
 
-This example will render similarly to this:
+此示例将渲染为：
 
-| Header1 | Header2 |
-|---------|---------|
-| abc     | def     |
+| 头1 | 头2 |
+|-----|-----|
+| abc | def |
 
-See the specification for the [GitHub Tables extension][tables] for more
-details on the exact syntax supported.
+请参阅 [GitHub 表格扩展][tables] 的规范，了解更多确切支持的语法。
 
-### Task lists
+### 任务列表
 
-Task lists can be used as a checklist of items that have been completed.
-Example:
+任务列表可以作为已完成事项的清单使用。示例：
 
 ```md
-- [x] Complete task
-- [ ] Incomplete task
+- [x] 完成任务
+- [ ] 未完成任务
 ```
 
-This will render as:
+这将渲染为：
 
-> - [x] Complete task
-> - [ ] Incomplete task
+> - [x] 完成任务
+> - [ ] 未完成任务
 
-See the specification for the [task list extension] for more details.
+请参阅 [任务列表扩展] 规范，了解更多详情。
 
-### Smart punctuation
+### 智能标点
 
-Some ASCII punctuation sequences will be automatically turned into fancy Unicode
-characters:
+某些 ASCII 标点序列会自动转换为智能标点：
 
-| ASCII sequence | Unicode |
-|----------------|---------|
-| `--`           | –       |
-| `---`          | —       |
-| `...`          | …       |
-| `"`            | “ or ”, depending on context |
-| `'`            | ‘ or ’, depending on context |
-
-So, no need to manually enter those Unicode characters!
-
-This feature is enabled by default.
-To disable it, see the [`output.html.smart-punctuation`] config option.
-
-[strikethrough]: https://github.github.com/gfm/#strikethrough-extension-
-[tables]: https://github.github.com/gfm/#tables-extension-
-[task list extension]: https://github.github.com/gfm/#task-list-items-extension-
-[`output.html.smart-punctuation`]: configuration/renderers.md#html-renderer-options
-
-### Heading attributes
-
-Headings can have a custom HTML ID and classes. This lets you maintain the same ID even if you change the heading's text, it also lets you add multiple classes in the heading.
-
-Example:
-```md
-# Example heading { #first .class1 .class2 }
+```text
+这是“智能标点”的例子。
 ```
 
-This makes the level 1 heading with the content `Example heading`, ID `first`, and classes `class1` and `class2`. Note that the attributes should be space-separated.
+此示例将渲染为：
 
-More information can be found in the [heading attrs spec page](https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt).
+这是“智能标点”的例子。
 
-### Definition lists
+### 标题属性
 
-Definition lists can be used for things like glossary entries. The term is listed on a line by itself, followed by one or more definitions. Each definition must begin with a `:` (after 0-2 spaces).
+标题可以有自定义的 HTML ID 和类。这可以让您在更改标题文本时保留相同的 ID，还可以让您向标题添加多个类。
 
-Example:
+示例：
 
 ```md
-term A
-  : This is a definition of term A. Text
-    can span multiple lines.
-
-term B
-  : This is a definition of term B.
-  : This has more than one definition.
+# 示例标题 { #first .class1 .class2 }
 ```
 
-This will render as:
+这会生成一个含有 `Example heading` 内容、ID `first` 和类 `class1` 和 `class2` 的一级标题。注意属性应该用空格分隔。
 
-term A
-  : This is a definition of term A. Text
-    can span multiple lines.
+更多信息请参阅 [标题属性规范页面](https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt)。
 
-term B
-  : This is a definition of term B.
-  : This has more than one definition.
+### 定义列表
 
-Terms are clickable just like headers, which will set the browser's URL to point directly to that term.
+定义列表可用于如词典条目等用途。词典条目单独列出，后跟一个或多个定义。每个定义必须以 `:` 开头（0-2 个空格后）。
 
-See the [definition lists spec](https://github.com/pulldown-cmark/pulldown-cmark/blob/HEAD/pulldown-cmark/specs/definition_lists.txt) for more information on the specifics of the syntax. See the [Wikipedia guidelines for glossaries](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Glossaries#General_guidelines_for_writing_glossaries) for some guidelines on how to write a glossary.
+示例：
 
-This feature is enabled by default.
-To disable it, see the [`output.html.definition-lists`] config option.
+```md
+术语 A
+  : 这是术语 A 的定义。文本可以跨越多行。
 
-[`output.html.definition-lists`]: configuration/renderers.md#html-renderer-options
+术语 B
+  : 这是术语 B 的定义。
+  : 这有一个以上的定义。
+```
 
-### Admonitions
+这将渲染为：
 
-An admonition is a special type of callout or notice block used to highlight important information. It is written as a blockquote with a special tag on the first line.
+术语 A
+  : 这是术语 A 的定义。文本可以跨越多行。
+
+术语 B
+  : 这是术语 B 的定义。
+  : 这有一个以上的定义。
+
+术语和标题一样可以点击，点击会将浏览器的 URL 指向该术语。
+
+更多信息请参阅 [定义列表规范](https://github.com/pulldown-cmark/pulldown-cmark/blob/HEAD/pulldown-cmark/specs/definition_lists.txt) 和 [维基百科词典编写指南](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Glossaries#General_guidelines_for_writing_glossaries)。
+
+此功能默认启用。
+要禁用，请参阅 [配置选项](configuration/renderers.md#html-renderer-options)。
+
+### 提示
+
+提示是一种用于高亮重要信息的特殊类型的通知块。它写成一个带特殊标签的引用块。
 
 ```md
 > [!NOTE]
-> General information or additional context.
+> 通用信息或附加上下文。
 
 > [!TIP]
-> A helpful suggestion or best practice.
+> 有用的建议或最佳实践。
 
 > [!IMPORTANT]
-> Key information that shouldn't be missed.
+> 不可错过的关键信息。
 
 > [!WARNING]
-> Critical information that highlights a potential risk.
+> 突出潜在风险的关键信息。
 
 > [!CAUTION]
-> Information about potential issues that require caution.
+> 需要谨慎处理的潜在问题的信息。
 ```
 
-These will render as:
+这将渲染为：
 
 > [!NOTE]
-> General information or additional context.
+> 通用信息或附加上下文。
 
 > [!TIP]
-> A helpful suggestion or best practice.
+> 有用的建议或最佳实践。
 
 > [!IMPORTANT]
-> Key information that shouldn't be missed.
+> 不可错过的关键信息。
 
 > [!WARNING]
-> Critical information that highlights a potential risk.
+> 突出潜在风险的关键信息。
 
 > [!CAUTION]
-> Information about potential issues that require caution.
+> 需要谨慎处理的潜在问题的信息。
 
-This feature is enabled by default.
-To disable it, see the [`output.html.admonitions`] config option.
+此功能默认启用。
+要禁用，请参阅 [配置选项](configuration/renderers.md#html-renderer-options)。
 
-[`output.html.admonitions`]: configuration/renderers.md#html-renderer-options
+## 放大
 
-## Zoom-in
-
-All images in the chapters content have a "zoom-in" feature: you can click on it to make it bigger, and click it again to zoom out. You can focus the image with the keyboard as well, and press the spacebar to zoom in and out as well.
+章节中的所有图片都有一个“放大”功能：点击它可以变大，再次点击可以变回原尺寸。您还可以使用键盘聚焦图片，并按下空格键来放大和缩小。
