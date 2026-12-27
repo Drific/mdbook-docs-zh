@@ -1,73 +1,87 @@
 # index.hbs
 
-`index.hbs` 是用于渲染书籍的 handlebars 模板。markdown 文件被处理为 HTML，然后注入到该模板中。
+`index.hbs` is the handlebars template that is used to render the book. The
+markdown files are processed to html and then injected in that template.
 
-如果你想改变书籍的布局或样式，可能需要稍微修改这个模板。以下是你需要知道的内容。
+If you want to change the layout or style of your book, chances are that you
+will have to modify this template a little bit. Here is what you need to know.
 
-## 数据
+## Data
 
-大量的数据通过 "context" 暴露给 handlebars 模板。在 handlebars 模板中，你可以使用
+A lot of data is exposed to the handlebars template with the "context". In the
+handlebars template you can access this information by using
 
 ```handlebars
 {{name_of_property}}
 ```
 
-来访问这些信息。以下是暴露的属性列表：
+Here is a list of the properties that are exposed:
 
-- ***language*** 书籍的语言形式为 `en`，在 `book.toml` 中指定（如果未指定，则默认为 `en`）。例如可以在 <code class="language-html"><html lang="{{ language }}"></code> 中使用。
-- ***title*** 当前页面的标题。这与 `{{ chapter_title }} - {{ book_title }}` 相同，除非 `book_title` 在 `book.toml` 中未设置，此时默认为 `chapter_title`。
-- ***book_title*** 书籍的标题，由 `book.toml` 中指定。
-- ***chapter_title*** 当前章节的标题，由 `SUMMARY.md` 列出。
-- ***path*** 相对于源目录的原始 markdown 文件的相对路径。
-- ***content*** 这是已渲染的 markdown 内容。
-- ***path_to_root*** 这是一个包含 `../` 的路径，指向书籍的根目录。由于原始目录结构被保留，因此对相对链接使用此 `path_to_root` 非常有用。
-- ***previous*** 和 ***next*** 这些对象用于链接到前一章节和后一章节。它们包含相应章节的 `title` 和 `link` 属性。
-- ***chapters*** 是一个包含所有书籍章节的字典数组，格式如下：
+- ***language*** Language of the book in the form `en`, as specified in `book.toml` (if not specified, defaults to `en`). To use in <code
+  class="language-html">\<html lang=\"{{ language }}\"></code> for example.
+- ***title*** Title used for the current page. This is identical to `{{ chapter_title }} - {{ book_title }}` unless `book_title` is not set in which case it just defaults to the `chapter_title`.
+- ***book_title*** Title of the book, as specified in `book.toml`.
+- ***chapter_title*** Title of the current chapter, as listed in `SUMMARY.md`.
 
-```json
-{"section": "1.2.1", "name": "章节名称", "path": "dir/markdown.md"}
-```
+- ***path*** Relative path to the original markdown file from the source
+  directory.
+- ***content*** This is the rendered markdown.
+- ***path_to_root*** This is a path containing exclusively `../`'s that points
+  to the root of the book from the current file. Since the original directory
+  structure is maintained, it is useful to prepend relative links with this
+  `path_to_root`.
+- ***previous*** and ***next*** These are objects used for linking to the previous and next chapter. They contain the properties `title` and `link` of the corresponding chapter.
+- ***chapters*** Is an array of dictionaries of the form
+  ```json
+  {"section": "1.2.1", "name": "name of this chapter", "path": "dir/markdown.md"}
+  ```
+  containing all the chapters of the book. It is used for example to construct
+  the table of contents (sidebar).
 
-它用于构造例如目录（侧边栏）。
+## Handlebars helpers
 
-## Handlebars 辅助函数
-
-除了可以访问的属性外，还有一些 handlebars 辅助函数供你使用。
+In addition to the properties you can access, there are some handlebars helpers
+at your disposal.
 
 ### toc
 
-toc 辅助函数的使用方法如下：
+The toc helper is used like this
 
 ```handlebars
 {{#toc}}{{/toc}}
 ```
 
-根据书籍的结构，它输出类似以下内容：
+and outputs something that looks like this, depending on the structure of your
+book
 
 ```html
 <ul class="chapter">
-    <li><a href="link/to/file.html">一些章节</a></li>
+    <li><a href="link/to/file.html">Some chapter</a></li>
     <li>
         <ul class="section">
-            <li><a href="link/to/other_file.html">一些其他章节</a></li>
+            <li><a href="link/to/other_file.html">Some other Chapter</a></li>
         </ul>
     </li>
 </ul>
 ```
 
-如果你希望使用另一种结构的 toc，你可以访问包含所有数据的 `chapters` 属性。目前的限制是，你必须使用 JavaScript 而不是 handlebars 辅助函数来实现。
+If you would like to make a toc with another structure, you have access to the
+chapters property containing all the data. The only limitation at the moment
+is that you would have to do it with JavaScript instead of with a handlebars
+helper.
 
 ```html
 <script>
 var chapters = {{chapters}};
-// 处理代码
+// Processing here
 </script>
 ```
 
 ### resource
 
-静态文件的路径。
-它隐式包含 `path_to_root`，并考虑到文件名被哈希重命名的情况。
+The path to a static file.
+It implicitly includes `path_to_root`,
+and accounts for files that are renamed with a hash in their filename.
 
 ```handlebars
 <link rel="stylesheet" href="{{ resource "css/chrome.css" }}">
@@ -75,13 +89,17 @@ var chapters = {{chapters}};
 
 ### fa
 
-mdBook 包含了 [Font Awesome Free](https://fontawesome.com) 的 MIT 许可证 SVG 文件。它接受三个位置参数：
+mdBook includes a copy of [Font Awesome Free's](https://fontawesome.com)
+MIT-licensed SVG files. It accepts three positional arguments:
 
-1. 类型：一个 "solid"、"regular" 或 "brands"（light 和 duotone 当前不支持）
-2. 图标：任何从 [免费图标集](https://fontawesome.com/v6/search) 选择的图标
-3. ID（可选）：如果包含，将向图标的 `<span>` 包裹标签添加一个 HTML ID 属性
+1. Type: one of "solid", "regular", and "brands" (light and duotone are not
+   currently supported)
+2. Icon: anything chosen from the
+   [free icon set](https://fontawesome.com/v6/search)
+3. ID (optional): if included, an HTML ID attribute will be added to the
+   icon's wrapping `<span>` tag
 
-例如，这个 handlebars 语法将生成以下 HTML：
+For example, this handlebars syntax will become this HTML:
 
 ```handlebars
 {{fa "solid" "print" "print-button"}}

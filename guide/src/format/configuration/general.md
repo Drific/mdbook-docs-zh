@@ -1,14 +1,14 @@
-# 通用配置
+# General configuration
 
-您可以在 ***book.toml*** 文件中配置书籍的参数。
+You can configure the parameters for your book in the ***book.toml*** file.
 
-这是一个 ***book.toml*** 文件的示例：
+Here is an example of what a ***book.toml*** file might look like:
 
 ```toml
 [book]
-title = "示例书籍"
+title = "Example book"
 authors = ["John Doe"]
-description = "示例书籍涵盖了各种示例。"
+description = "The example book covers examples."
 
 [rust]
 edition = "2018"
@@ -28,73 +28,99 @@ additional-css = ["custom.css"]
 limit-results = 15
 ```
 
-## 支持的配置选项
+## Supported configuration options
 
-请注意，配置文件中指定的任何相对路径都将始终相对于配置文件所在的书籍根目录。
+It is important to note that **any** relative path specified in the
+configuration will always be taken relative from the root of the book where the
+configuration file is located.
 
-### 通用元数据
+### General metadata
 
-这是关于您的书籍的一般信息。
+This is general information about your book.
 
-- **title:** 书籍的标题
-- **authors:** 书籍的作者
-- **description:** 书籍的描述，作为 HTML `<head>` 中的元信息添加到每一页
-- **src:** 默认情况下，源目录位于根文件夹下的 `src` 目录中。但您可以通过配置文件中的 `src` 键进行配置。
-- **language:** 书籍的主要语言，用于作为 HTML `<html lang="en">` 的语言属性（例如）。这还用于确定书籍中的文本方向（RTL、LTR）。
-- **text-direction:** 书籍中的文本方向：从左到右（LTR）或从右到左（RTL）。可能的值：`ltr`，`rtl`。如果不指定，则根据书籍的 `language` 属性推导文本方向。
-- **logo:** 导航栏顶部显示的徽标的路径，相对于 `<book_root>/<src>/`。
+- **title:** The title of the book
+- **authors:** The author(s) of the book
+- **description:** A description for the book, which is added as meta
+  information in the html `<head>` of each page
+- **src:** By default, the source directory is found in the directory named
+  `src` directly under the root folder. But this is configurable with the `src`
+  key in the configuration file.
+- **language:** The main language of the book, which is used as a language attribute `<html lang="en">` for example.
+  This is also used to derive the direction of text (RTL, LTR) within the book.
+- **text-direction**: The direction of text in the book: Left-to-right (LTR) or Right-to-left (RTL). Possible values: `ltr`, `rtl`.
+  When not specified, the text direction is derived from the book's `language` attribute.
+- **logo:** Path to a logo to displayed at the top of the navigation bar, relative to `<book_root>/<src>/`.
 
 **book.toml**
 
 ```toml
 [book]
-title = "示例书籍"
+title = "Example book"
 authors = ["John Doe", "Jane Doe"]
-description = "示例书籍涵盖了各种示例。"
-src = "my-src"  # 源文件位于 `root/my-src` 而不是 `root/src`
+description = "The example book covers examples."
+src = "my-src"  # the source files will be found in `root/my-src` instead of `root/src`
 language = "en"
 text-direction = "ltr"
-logo = "static/logo.svg"  # 徽标位于 `root/my-src/static/logo.svg`
+logo = "static/logo.svg"  # logo lives at `root/my-src/static/logo.svg`
 ```
 
-### Rust 选项
+### Rust options
 
-用于 Rust 语言的选项，与运行测试和在线编辑器集成相关。
+Options for the Rust language, relevant to running tests and playground
+integration.
 
 ```toml
 [rust]
-edition = "2015"   # 代码块的默认版本
+edition = "2015"   # the default edition for code blocks
 ```
 
-- **edition:** 代码片段的默认 Rust 版本。默认值是 `"2015"`。可以通过 `edition2015`、`edition2018`、`edition2021` 或 `edition2024` 标注单独控制每个代码块，例如：
+- **edition**: Rust edition to use by default for the code snippets. Default
+  is `"2015"`. Individual code blocks can be controlled with the `edition2015`,
+  `edition2018`, `edition2021` or `edition2024` annotations, such as:
 
   ~~~text
   ```rust,edition2015
-  // 这仅在 2015 版本中有效。
+  // This only works in 2015.
   let try = true;
   ```
   ~~~
 
-### 构建选项
+### Build options
 
-此选项控制书籍的构建过程。
+This controls the build process of your book.
 
 ```toml
 [build]
-build-dir = "book"                # 输出文件所在的目录，默认为 `book/`，在书籍的根目录下
-create-missing = true             # 是否创建 `SUMMARY.md` 中指定的缺失文件
-use-default-preprocessors = true  # 使用默认的预处理器
-extra-watch-dirs = []             # 目录列表，用于触发构建的命令
-ignore = []                       # 构建时忽略的模式
+build-dir = "book"                # the directory where the output is placed
+create-missing = true             # whether or not to create missing pages
+use-default-preprocessors = true  # use the default preprocessors
+extra-watch-dirs = []             # directories to watch for triggering builds
+ignore = []                       # globs to ignore when building
 ```
 
-- **build-dir:** 输出书籍的目录。默认情况下，这位于书籍根目录下的 `book/` 目录中。可以通过 `--dest-dir` 命令行选项覆盖此设置。
-- **create-missing:** 默认情况下，如果在 `SUMMARY.md` 中指定的文件缺失，构建过程会创建这些文件（即 `create-missing = true`）。如果设置为 `false`，则构建过程将在缺失文件时退出并报错。
-- **use-default-preprocessors:** 将此选项设置为 `false` 可以禁用默认的预处理器（例如 `links` 和 `index`）。
+- **build-dir:** The directory to put the rendered book in. By default this is
+  `book/` in the book's root directory.
+  This can overridden with the `--dest-dir` CLI option.
+- **create-missing:** By default, any missing files specified in `SUMMARY.md`
+  will be created when the book is built (i.e. `create-missing = true`). If this
+  is `false` then the build process will instead exit with an error if any files
+  do not exist.
+- **use-default-preprocessors:** Disable the default preprocessors (of `links` &
+  `index`) by setting this option to `false`.
 
-  - 如果您有相同或其它预处理器通过配置表声明，它们将运行。
-  - 无配置的情况下，默认的 `links` 和 `index` 预处理器将运行。
-  - 设置 `use-default-preprocessors = false` 将禁用这些默认预处理器。
-  - 添加 `[preprocessor.links]`，例如，将确保无论 `use-default-preprocessors` 如何，`links` 预处理器将运行。
-- **extra-watch-dirs**: 在 `watch` 和 `serve` 命令中监视的路径列表。这些目录下的文件更改将触发重新构建。如果您书籍依赖于 `src` 目录之外的文件，这很有用。
-- **ignore**: 在从源目录复制文件到书籍输出目录时忽略的模式列表。所有模式将在添加源目录（默认为 `src/`）后解释。如果模式无效，`mdbook` 将引发错误。
+  If you have the same, and/or other preprocessors declared via their table
+  of configuration, they will run instead.
+
+  - For clarity, with no preprocessor configuration, the default `links` and
+    `index` will run.
+  - Setting `use-default-preprocessors = false` will disable these
+    default preprocessors from running.
+  - Adding `[preprocessor.links]`, for example, will ensure, regardless of
+    `use-default-preprocessors` that `links` it will run.
+- **extra-watch-dirs**: A list of paths to directories that will be watched in
+  the `watch` and `serve` commands. Changes to files under these directories will
+  trigger rebuilds. Useful if your book depends on files outside its `src` directory.
+- **ignore**: A list of globs that will be ignored when copying files from the source
+  directory to the book's output directory. All globs will be interpreted after preppending
+  the source directory specified in the `[book]` config (`src/` by default).
+  `mdbook` will panic if a glob is invalid.

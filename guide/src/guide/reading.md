@@ -1,47 +1,60 @@
-# 阅读书籍
+# Reading books
 
-本章介绍如何与由 mdBook 生成的书籍进行交互。这里假设您正在阅读 HTML 格式的书籍。其他输出格式（例如 PDF）的选项和格式可能会有所不同。
+This chapter gives an introduction on how to interact with a book produced by mdBook.
+This assumes you are reading an HTML book.
+The options and formatting will be different for other output formats such as PDF.
 
-书籍按 *章节* 组织。每个章节都是单独的一页。章节可以嵌套成子章节的层级结构。通常，每个章节会按照一系列 *标题* 来划分。
+A book is organized into *chapters*.
+Each chapter is a separate page.
+Chapters can be nested into a hierarchy of sub-chapters.
+Typically, each chapter will be organized into a series of *headings* to subdivide a chapter.
 
-## 导航
+## Navigation
 
-有几种方法可以在书籍的章节之间进行导航。
+There are several methods for navigating through the chapters of a book.
 
-左边的 **侧边栏** 提供了所有章节的列表。点击任何章节标题即可加载该页面。
+The **sidebar** on the left provides a list of all chapters.
+Clicking on any of the chapter titles will load that page.
 
-如果窗口太窄，特别是移动设备上，侧边栏可能不会自动显示。在这种情况下，页面左上角的菜单图标（三条横线）可以用来打开和关闭侧边栏。
+The sidebar may not automatically appear if the window is too narrow, particularly on mobile displays.
+In that situation, the menu icon (three horizontal bars) at the top-left of the page can be pressed to open and close the sidebar.
 
-页面底部的 **箭头按钮** 可用于导航到上一章或下一章。
+The **arrow buttons** at the bottom of the page can be used to navigate to the previous or the next chapter.
 
-键盘上的 **左箭头键和右箭头键** 可用于导航到上一章或下一章。
+The **left and right arrow keys** on the keyboard can be used to navigate to the previous or the next chapter.
 
-## 顶部菜单栏
+## Top menu bar
 
-页面顶部的菜单栏提供了一些与书籍交互的图标。显示的图标取决于书籍生成时的设置。
+The menu bar at the top of the page provides some icons for interacting with the book.
+The icons displayed will depend on the settings of how the book was generated.
 
-| 图标 | 描述 |
-|------|------|
-| <i class="fas fa-bars"></i> | 打开和关闭章节列表侧边栏。 |
-| <i class="fas fa-paintbrush"></i> | 打开一个颜色主题选择器。 |
-| <i class="fas fa-magnifying-glass"></i> | 打开搜索栏以在书籍内搜索。 |
-| <i class="fas fa-print"></i> | 启动网页浏览器打印整本书。 |
-| <i class="fab fa-github"></i> | 打开托管书籍源代码的网站链接。 |
-| <i class="fas fa-pencil"></i> | 打开直接编辑您正在阅读的页面源代码的页面。 |
+| Icon | Description |
+|------|-------------|
+| <i class="fas fa-bars"></i> | Opens and closes the chapter listing sidebar. |
+| <i class="fas fa-paintbrush"></i> | Opens a picker to choose a different color theme. |
+| <i class="fas fa-magnifying-glass"></i> | Opens a search bar for searching within the book. |
+| <i class="fas fa-print"></i> | Instructs the web browser to print the entire book. |
+| <i class="fab fa-github"></i> | Opens a link to the website that hosts the source code of the book. |
+| <i class="fas fa-pencil"></i> | Opens a page to directly edit the source of the page you are currently reading. |
 
-点击菜单栏将页面滚动到顶部。
+Tapping the menu bar will scroll the page to the top.
 
-## 搜索
+## Search
 
-每本书都有内置的搜索系统。点击菜单栏中的搜索图标 <i class="fas fa-magnifying-glass"></i>，或按键盘上的 <kbd>/</kbd> 或 <kbd>S</kbd> 键，将打开一个输入框以输入搜索词。输入一些词后，将实时显示匹配的章节和部分。
+Each book has a built-in search system.
+Pressing the search icon <i class="fas fa-magnifying-glass"></i> in the menu bar, or pressing the <kbd>/</kbd> or <kbd>S</kbd> key on the keyboard will open an input box for entering search terms.
+Typing some terms will show matching chapters and sections in real time.
 
-点击任何结果将跳转到该部分。使用上箭头和下箭头键可以在结果中导航，按回车键将打开高亮的部分。
+Clicking any of the results will jump to that section.
+The up and down arrow keys can be used to navigate the results, and enter will open the highlighted section.
 
-加载搜索结果后，匹配的搜索词将在文本中高亮显示。点击高亮的单词或按 <kbd>Escape</kbd> 键将移除高亮显示。
+After loading a search result, the matching search terms will be highlighted in the text.
+Clicking a highlighted word or pressing the <kbd>Escape</kbd> key will remove the highlighting.
 
-## 代码块
+## Code blocks
 
-mdBook 书籍常用于编程项目，因此支持高亮显示代码块和示例。代码块可能包含几个不同的图标用于与其交互：
+mdBook books are often used for programming projects, and thus support highlighting code blocks and samples.
+Code blocks may contain several different icons for interacting with them:
 
 <style>
 .light .table-wrapper .clip-button, .rust .table-wrapper .clip-button {
@@ -58,14 +71,14 @@ mdBook 书籍常用于编程项目，因此支持高亮显示代码块和示例�
 }
 </style>
 
-| 图标 | 描述 |
-|------|------|
-| <i class="clip-button"></i> | 将代码块复制到本地剪贴板，允许粘贴到其他应用程序。 |
-| <i class="fas fa-play"></i> | 对于 Rust 代码示例，这将执行示例代码并显示编译输出（参见 [playground]）。 |
-| <i class="fa fa-eye"></i> | 对于 Rust 代码示例，这将切换“隐藏”行的可见性。有时，较大的示例会隐藏那些不特别相关的行（参见 [hiding code lines]）。 |
-| <i class="fas fa-clock-rotate-left"></i> | 对于 [editable code examples][editor]，这将撤销所做的任何更改。 |
+| Icon | Description |
+|------|-------------|
+| <i class="clip-button"></i> | Copies the code block into your local clipboard, to allow pasting into another application. |
+| <i class="fas fa-play"></i> | For Rust code examples, this will execute the sample code and display the compiler output just below the example (see [playground]). |
+| <i class="fa fa-eye"></i> | For Rust code examples, this will toggle visibility of "hidden" lines. Sometimes, larger examples will hide lines which are not particularly relevant to what is being illustrated (see [hiding code lines]). |
+| <i class="fas fa-clock-rotate-left"></i> | For [editable code examples][editor], this will undo any changes you have made. |
 
-这里有一个示例：
+Here's an example:
 
 ```rust
 println!("Hello, World!");
