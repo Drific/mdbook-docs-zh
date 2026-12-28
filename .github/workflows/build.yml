@@ -2,6 +2,11 @@ name: Sync and Build Guide
 
 on:
   workflow_dispatch:
+    inputs:
+      force_files:
+        description: 'Comma-separated files to force re-translate (empty = normal sync)'
+        required: false
+        default: ''
 
 concurrency:
   group: sync-build-guide
@@ -27,7 +32,27 @@ jobs:
           python-version: "3.11"
 
       - name: Sync guide from upstream
-        run: python -u scripts/sync_translate.py --mode sync
+        run: python scripts/sync_translate.py --mode sync
+
+      - name: Override changed files (force)
+        if: inputs.force_files != ''
+        run: |
+          echo "${{ inputs.force_files }}" | tr ',' '\n' \
+            | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' \
+            | sed '/^$/d' > .changed_md_files
+          echo "Forcing re-translation of:"
+          cat .changed_md_files
+          echo "---"
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if git cat-file -e "upstream/main:$f" 2>/dev/null; then
+              mkdir -p "$(dirname "$f")"
+              git show "upstream/main:$f" > "$f"
+              echo "Reset to EN: $f"
+            else
+              echo "WARN: $f not in upstream"
+            fi
+          done < .changed_md_files
 
       - name: Plan batches
         id: plan
@@ -40,7 +65,7 @@ jobs:
           if [ "$N" -eq 0 ]; then
             INDICES="[]"
           else
-            COUNT=$(( (N + 3) / 4 ))
+            COUNT=$(( (N + 1) / 2 ))
             INDICES=$(seq 0 $((COUNT - 1)) | jq -R . | jq -sc .)
           fi
           echo "indices=$INDICES" >> $GITHUB_OUTPUT
@@ -99,8 +124,8 @@ jobs:
       - name: Extract slice
         id: slice
         run: |
-          START=$(( ${{ matrix.index }} * 4 + 1 ))
-          END=$(( ${{ matrix.index }} * 4 + 4 ))
+          START=$(( ${{ matrix.index }} * 2 + 1 ))
+          END=$(( ${{ matrix.index }} * 2 + 2 ))
           sed -n "${START},${END}p" .changed_md_files > slice-files.txt
           cat slice-files.txt
           echo "---"
