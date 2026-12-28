@@ -1,0 +1,88 @@
+name: Build Guide
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'guide/src/**'
+      - 'guide/book.toml'
+      - '.latest_build_source_commit'
+      - 'scripts/linkcheck.py'
+      - '.github/workflows/build-guide.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: build-guide
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Link check
+        run: python scripts/linkcheck.py --root guide/src --report linkcheck-report.json
+
+      - name: Upload link check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linkcheck-report
+          path: linkcheck-report.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Fetch upstream at pinned commit
+        run: |
+          git remote add upstream https://github.com/rust-lang/mdBook.git || true
+          COMMIT=$(cat .latest_build_source_commit)
+          git fetch upstream "$COMMIT"
+          echo "BUILD_COMMIT=$COMMIT" >> $GITHUB_ENV
+
+      - name: Prepare build environment
+        run: |
+          mkdir -p /tmp/mdbook-build
+          git archive "$BUILD_COMMIT" | tar -x -C /tmp/mdbook-build
+          rm -rf /tmp/mdbook-build/guide
+          cp -r guide /tmp/mdbook-build/guide
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            /tmp/mdbook-build/target
+          key: ${{ runner.os }}-mdbook-target
+          restore-keys: |
+            ${{ runner.os }}-mdbook-target-
+
+      - name: Install guide-helper
+        working-directory: /tmp/mdbook-build
+        run: cargo install --path guide/guide-helper
+
+      - name: Build
+        working-directory: /tmp/mdbook-build
+        run: cargo run --no-default-features -F search -- build guide
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: /tmp/mdbook-build/guide/book
+          retention-days: 7
