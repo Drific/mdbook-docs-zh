@@ -10,10 +10,8 @@ LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
 REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S+)", re.M)
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
-
-SKIP_PREFIXES = ("http://", "https://", "mailto:", "tel:", "//", "data:")
-
 FOOTNOTE_RE = re.compile(r"^\[\^")
+SKIP_PREFIXES = ("http://", "https://", "mailto:", "tel:", "//", "data:")
 
 
 def is_external(link):
@@ -52,6 +50,20 @@ def resolve_candidates(base, target):
     return candidates
 
 
+def is_ref_like(id_):
+    if not id_:
+        return False
+    if len(id_) > 50:
+        return False
+    if any(c in id_ for c in "./\\:|{}[]<>"):
+        return False
+    if any(c in id_ for c in "。，！？；：,;!?"):
+        return False
+    if id_ != id_.strip():
+        return False
+    return True
+
+
 def check_urls(md_path, src_root, missing):
     with open(md_path, encoding="utf-8") as f:
         content = f.read()
@@ -72,23 +84,6 @@ def check_urls(md_path, src_root, missing):
         })
 
 
-def is_ref_like(id_):
-    if not id_:
-        return False
-    if len(id_) > 50:
-        return False
-    # TOML 表名、文件路径、代码类标识
-    if any(c in id_ for c in "./\\:|{}[]<>"):
-        return False
-    # 句子片段/标点
-    if any(c in id_ for c in "。，！？；：,;!?"):
-        return False
-    # 空白字符只在 ref-like 短语里合法（如 `syntax highlighting`），但过长或开头就是空白不行
-    if id_ != id_.strip():
-        return False
-    return True
-
-
 def check_refs(md_path, src_root, dangling):
     with open(md_path, encoding="utf-8") as f:
         content = f.read()
@@ -105,25 +100,36 @@ def check_refs(md_path, src_root, dangling):
     if not defs:
         return
 
-    # 去掉定义行 + 行内链接（[text](url)）
     content_no_defs = REF_DEF_RE.sub("", content)
     content_no_defs = re.sub(r"!?\[[^\]]*\]\([^)]*\)", "", content_no_defs)
 
     dangling_ids = set()
     for m in re.finditer(r"\[([^\]]+)\]", content_no_defs):
-        id_ = m.group(1).strip().lower()
+        raw = m.group(1)
+        id_ = raw.strip().lower()
         if not id_ or id_.startswith("^"):
             continue
+
         # `[text][ref]` 的 text 部分，跳过
         after = content_no_defs[m.end():m.end() + 1]
         if after == "[":
             continue
-        # 图片 `![alt]`：看匹配前一个字符
+
+        # 图片 `![alt]`，跳过
         before = content_no_defs[m.start() - 1:m.start()] if m.start() > 0 else ""
         if before == "!":
             continue
-        if not is_ref_like(id_):
+
+        # GFM 任务列表：- [x] / - [ ] / * [X] / + [ ]
+        if id_ in ("", "x"):
+            line_start = content_no_defs.rfind("\n", 0, m.start()) + 1
+            prefix = content_no_defs[line_start:m.start()].rstrip()
+            if prefix.endswith(("-", "*", "+")):
+                continue
+
+        if not is_ref_like(raw):
             continue
+
         if id_ not in defs:
             dangling_ids.add(id_)
 
@@ -132,6 +138,7 @@ def check_refs(md_path, src_root, dangling):
             "file": os.path.relpath(md_path, src_root),
             "id": id_,
         })
+
 
 def main():
     ap = argparse.ArgumentParser()
