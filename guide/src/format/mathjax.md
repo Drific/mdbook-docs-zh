@@ -1,31 +1,42 @@
-# MathJax 支持
+# MathJax support
 
-mdBook 可选支持通过[MathJax](https://www.mathjax.org/)显示数学方程。
+mdBook has optional support for math equations through
+[MathJax](https://www.mathjax.org/).
 
-要启用 MathJax 支持，需要在 `book.toml` 文件中的 `output.html` 部分添加 `mathjax-support` 键并设置为 `true`。
+To enable MathJax, you need to add the `mathjax-support` key to your `book.toml`
+under the `output.html` section.
 
 ```toml
 [output.html]
 mathjax-support = true
 ```
 
->**注意:** MathJax 通常使用的分隔符尚未支持。目前不能使用 `$$ ... $$` 分隔符，而 `\[ ... \]` 分隔符需要额外的反斜杠才能工作。希望这一限制很快会被取消。
+>**Note:** The usual delimiters MathJax uses are not yet supported. You can't
+currently use `$$ ... $$` as delimiters and the `\[ ... \]` delimiters need an
+extra backslash to work. Hopefully this limitation will be lifted soon.
 
->**注意:** 当你在 MathJax 块中使用双反斜杠（例如在 `\begin{cases} \frac 1 2 \\ \frac 3 4 \end{cases}` 命令中）时，需要添加 _两个额外的_ 反斜杠（例如 `\begin{cases} \frac 1 2 \\\\ \frac 3 4 \end{cases}`）。
+>**Note:** When you use double backslashes in MathJax blocks (for example in
+> commands such as `\begin{cases} \frac 1 2 \\ \frac 3 4 \end{cases}`) you need
+> to add _two extra_ backslashes (e.g., `\begin{cases} \frac 1 2 \\\\ \frac 3 4
+> \end{cases}`).
 
-### 行内方程
-行内方程使用 `\\(` 和 `\\)` 分隔。例如，要显示以下行内方程 \\( \int x dx = \frac{x^2}{2} + C \\)，你需要写：
 
+### Inline equations
+Inline equations are delimited by `\\(` and `\\)`. So for example, to render the
+following inline equation \\( \int x dx = \frac{x^2}{2} + C \\) you would write
+the following:
 ```
 \\( \int x dx = \frac{x^2}{2} + C \\)
 ```
 
-### 块方程
-块方程使用 `\\[` 和 `\\]` 分隔。要显示以下方程
+### Block equations
+Block equations are delimited by `\\[` and `\\]`. To render the following
+equation
 
 \\[ \mu = \frac{1}{N} \sum_{i=0} x_i \\]
 
-你需要写：
+
+you would write:
 
 ```bash
 \\[ \mu = \frac{1}{N} \sum_{i=0} x_i \\]
