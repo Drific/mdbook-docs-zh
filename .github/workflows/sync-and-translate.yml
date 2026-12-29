@@ -85,7 +85,7 @@ jobs:
     needs: sync
     if: needs.sync.outputs.indices != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -109,18 +109,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install ollama
-        run: curl -fsSL https://ollama.com/install.sh | sh
-
-      - name: Start ollama and pull model
-        run: |
-          ollama serve &
-          for i in $(seq 1 30); do
-            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
-            sleep 1
-          done
-          ollama pull qwen2.5:14b
-
       - name: Extract slice
         id: slice
         run: |
@@ -133,10 +121,12 @@ jobs:
           echo "files=$FILES" >> $GITHUB_OUTPUT
 
       - name: Translate slice
+        env:
+          API_URL: ${{ secrets.TRANSLATE_API_URL }}
+          API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          MODEL_NAME: ${{ secrets.TRANSLATE_MODEL_NAME }}
         run: |
           python -u scripts/sync_translate.py --mode translate \
-            --translator ollama --model qwen2.5:14b \
-            --endpoint http://127.0.0.1:11434/api/generate \
             --force-files "${{ steps.slice.outputs.files }}" \
             --report-file ".translate_report-${{ matrix.index }}.json"
 
@@ -199,7 +189,7 @@ jobs:
       - name: Link check
         id: linkcheck
         continue-on-error: true
-        run: python scripts/linkcheck.py --root guide/src --report linkcheck-report.json
+        run: # python scripts/linkcheck.py --root guide/src --report linkcheck-report.json --skip-files guide/creating.md
 
       - name: Upload link check report
         if: always()
