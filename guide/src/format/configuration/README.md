@@ -6,7 +6,7 @@
 - **[渲染器]** 配置，包括 HTML、Markdown 和自定义渲染器
 - **[环境变量]** 配置，用于通过环境变量覆盖配置选项
 
-[General]: general.md
-[Preprocessor]: preprocessors.md
-[Renderer]: renderers.md
-[Environment Variable]: environment-variables.md
+[通用]: general.md
+[预处理器]: preprocessors.md
+[渲染器]: renderers.md
+[环境变量]: environment-variables.md
