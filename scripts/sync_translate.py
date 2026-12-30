@@ -55,9 +55,12 @@ META_MARKERS = [
 DATA_START = "<<<DATA>>>"
 DATA_END = "<<<END_DATA>>>"
 
-MAX_RETRIES_429 = 4
-RETRY_MIN_SLEEP = 5.0
-RETRY_MAX_SLEEP = 10.0
+MAX_RETRIES_429 = 5
+RETRY_MIN_SLEEP = 15.0
+RETRY_MAX_SLEEP = 30.0
+RETRY_AFTER_CAP = 120.0
+FILE_GAP_MIN = 15.0
+FILE_GAP_MAX = 25.0
 
 
 def run(cmd, cwd=None, check=True):
@@ -69,7 +72,6 @@ def has_english(text):
 
 
 def _get_retry_delay(e):
-    """From 429 HTTPError, respect Retry-After if present, else random 5-10s."""
     retry_after = None
     try:
         retry_after = e.headers.get("Retry-After") if e.headers else None
@@ -79,22 +81,21 @@ def _get_retry_delay(e):
         try:
             val = float(retry_after)
             if val > 0:
-                return min(val, 60.0)  # cap at 60s to avoid huge waits
+                capped = min(val, RETRY_AFTER_CAP)
+                print(f"    [429] Retry-After header: {val}s (using {capped:.1f}s)")
+                return capped
         except ValueError:
             pass
     return random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
 
 
 def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RETRIES_429):
-    """
-    Call OpenAI-compatible chat/completions API with streaming.
-    Retries on 429 with Retry-After or random 5-10s backoff.
-    """
     if not API_URL or not API_KEY or not MODEL_NAME:
         raise RuntimeError(
             "Missing API configuration. Set API_URL, API_KEY, MODEL_NAME env vars."
         )
 
+    last_exc = None
     for attempt in range(1, max_retries + 1):
         payload = {
             "model": MODEL_NAME,
@@ -119,6 +120,8 @@ def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RET
         try:
             print(f"    ↓ streaming... (attempt {attempt}/{max_retries})", flush=True)
             chunks = []
+            finish_reason = None
+            usage = None
             with urllib.request.urlopen(req, timeout=600) as resp:
                 for raw_line in resp:
                     line = raw_line.decode("utf-8").strip()
@@ -134,30 +137,62 @@ def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RET
                             continue
                         choices = data.get("choices") or []
                         if not choices:
+                            if data.get("error"):
+                                print(f"\n    [stream error] {data['error']}", flush=True)
                             continue
-                        delta = choices[0].get("delta") or {}
+                        ch = choices[0]
+                        if ch.get("finish_reason"):
+                            finish_reason = ch["finish_reason"]
+                        delta = ch.get("delta") or {}
                         content = delta.get("content", "")
                         if content:
                             chunks.append(content)
                             sys.stdout.write(content)
                             sys.stdout.flush()
+                        if data.get("usage"):
+                            usage = data["usage"]
                     elif line.startswith("{"):
                         try:
                             data = json.loads(line)
-                            err = data.get("error")
-                            if err:
-                                raise RuntimeError(f"API error: {err}")
+                            if data.get("error"):
+                                raise RuntimeError(f"API error: {data['error']}")
                         except json.JSONDecodeError:
                             pass
-            sys.stdout.write("\n    ↑ done\n")
-            sys.stdout.flush()
-            return "".join(chunks)
+
+            print(
+                f"\n    ↑ done (finish={finish_reason}, usage={usage})",
+                flush=True,
+            )
+            result = "".join(chunks)
+            if not result.strip():
+                print(
+                    f"    [empty] finish_reason={finish_reason}, usage={usage}",
+                    flush=True,
+                )
+            return result
 
         except urllib.error.HTTPError as e:
+            last_exc = e
             if e.code == 429 and attempt < max_retries:
                 delay = _get_retry_delay(e)
                 print(
-                    f"\n    [429] attempt {attempt}/{max_retries} hit rate limit, "
+                    f"\n    [429] attempt {attempt}/{max_retries}, "
+                    f"sleeping {delay:.1f}s...",
+                    flush=True,
+                )
+                time.sleep(delay)
+                continue
+            if e.code == 429:
+                # 最后一次尝试的 429，不睡眠直接抛出
+                raise RuntimeError(f"429 retries exhausted after {max_retries} attempts")
+            raise
+        except urllib.error.URLError as e:
+            # 网络层错误，短暂重试
+            last_exc = e
+            if attempt < max_retries:
+                delay = random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
+                print(
+                    f"\n    [URLError] {e}, attempt {attempt}/{max_retries}, "
                     f"sleeping {delay:.1f}s...",
                     flush=True,
                 )
@@ -165,7 +200,9 @@ def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RET
                 continue
             raise
 
-    raise RuntimeError(f"429 retries exhausted after {max_retries} attempts")
+    if last_exc:
+        raise last_exc
+    raise RuntimeError(f"retries exhausted after {max_retries} attempts")
 
 
 def looks_like_bad_translation(original, translated):
@@ -222,6 +259,10 @@ def translate_file(rel, max_attempts=2):
 
         last_reason = bad
         print(f"    attempt {attempt}: bad ({bad})")
+        if attempt < max_attempts:
+            gap = random.uniform(FILE_GAP_MIN, FILE_GAP_MAX)
+            print(f"    [gap] sleeping {gap:.1f}s before retry...")
+            time.sleep(gap)
 
     return ("failed", last_reason, max_attempts)
 
@@ -313,9 +354,8 @@ def do_translate(args):
 
     report = []
     for idx, rel in enumerate(md_files):
-        # 文件之间随机休眠，避免速率撞墙
         if idx > 0:
-            gap = random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
+            gap = random.uniform(FILE_GAP_MIN, FILE_GAP_MAX)
             print(f"  [gap] sleeping {gap:.1f}s before next file...")
             time.sleep(gap)
 

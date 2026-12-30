@@ -16,11 +16,9 @@ permissions:
   contents: write
 
 jobs:
-  sync:
+  sync-translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    outputs:
-      indices: ${{ steps.plan.outputs.indices }}
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,145 +52,30 @@ jobs:
             fi
           done < .changed_md_files
 
-      - name: Plan batches
-        id: plan
-        run: |
-          if [ -f .changed_md_files ]; then
-            N=$(wc -l < .changed_md_files)
-          else
-            N=0
-          fi
-          if [ "$N" -eq 0 ]; then
-            INDICES="[]"
-          else
-            COUNT=$(( (N + 3) / 4 ))
-            INDICES=$(seq 0 $((COUNT - 1)) | jq -R . | jq -sc .)
-          fi
-          echo "indices=$INDICES" >> $GITHUB_OUTPUT
-          echo "Total files: $N, Batches: $INDICES"
-
-      - name: Pack sync state
-        run: tar -czf sync-state.tar.gz guide .changed_md_files .latest_build_source_commit
-
-      - name: Upload sync state
-        uses: actions/upload-artifact@v4
-        with:
-          name: sync-state
-          path: sync-state.tar.gz
-          retention-days: 1
-
-  translate:
-    needs: sync
-    if: needs.sync.outputs.indices != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        index: ${{ fromJSON(needs.sync.outputs.indices) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Download sync state
-        uses: actions/download-artifact@v4
-        with:
-          name: sync-state
-          path: .
-
-      - name: Extract sync state
-        run: tar -xzf sync-state.tar.gz
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Extract slice
-        id: slice
-        run: |
-          START=$(( ${{ matrix.index }} * 4 + 1 ))
-          END=$(( ${{ matrix.index }} * 4 + 4 ))
-          sed -n "${START},${END}p" .changed_md_files > slice-files.txt
-          cat slice-files.txt
-          echo "---"
-          FILES=$(tr '\n' ',' < slice-files.txt | sed 's/,$//')
-          echo "files=$FILES" >> $GITHUB_OUTPUT
-
-      - name: Translate slice
+      - name: Translate all
         env:
           API_URL: ${{ secrets.TRANSLATE_API_URL }}
           API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           MODEL_NAME: ${{ secrets.TRANSLATE_MODEL_NAME }}
         run: |
           python -u scripts/sync_translate.py --mode translate \
-            --force-files "${{ steps.slice.outputs.files }}" \
-            --report-file ".translate_report-${{ matrix.index }}.json"
-
-      - name: Pack translated slice
-        run: |
-          FILES=$(cat slice-files.txt)
-          tar --ignore-failed-read -czf translated-${{ matrix.index }}.tar.gz \
-            $FILES slice-files.txt .translate_report-${{ matrix.index }}.json
-
-      - name: Upload translated slice
-        uses: actions/upload-artifact@v4
-        with:
-          name: translated-${{ matrix.index }}
-          path: translated-${{ matrix.index }}.tar.gz
-          retention-days: 1
-
-  commit:
-    needs: [sync, translate]
-    if: |
-      always() &&
-      needs.sync.result == 'success' &&
-      (needs.translate.result == 'success' || needs.translate.result == 'skipped')
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Download sync state
-        uses: actions/download-artifact@v4
-        with:
-          name: sync-state
-          path: .
-
-      - name: Extract sync state
-        run: tar -xzf sync-state.tar.gz
-
-      - name: Download translated slices
-        if: needs.translate.result == 'success'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: translated-*
-          merge-multiple: true
-          path: /tmp/slices
-
-      - name: Apply translated slices
-        if: needs.translate.result == 'success'
-        run: |
-          for tar in /tmp/slices/*.tar.gz; do
-            tar -xzf "$tar" -C .
-          done
-          rm -f slice-files.txt
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+            --report-file translate-report.json
 
       - name: Link check
         id: linkcheck
         continue-on-error: true
-        run: # python scripts/linkcheck.py --root guide/src --report linkcheck-report.json --skip-files guide/creating.md
+        run: python scripts/linkcheck.py --root guide/src --report linkcheck-report.json --skip-files guide/creating.md
 
-      - name: Upload link check report
+      - name: Upload translate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translate-report
+          path: translate-report.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload linkcheck report
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -200,38 +83,6 @@ jobs:
           path: linkcheck-report.json
           retention-days: 7
           if-no-files-found: ignore
-
-      - name: Merge translate reports
-        if: needs.translate.result == 'success'
-        run: |
-          python - <<'EOF'
-          import glob, json, datetime
-          merged = {}
-          for path in sorted(glob.glob('.translate_report-*.json')):
-              with open(path, encoding='utf-8') as f:
-                  data = json.load(f)
-              for item in data.get('files', []):
-                  merged[item['file']] = item
-          report = {
-              'generated_at': datetime.datetime.now().isoformat(),
-              'total': len(merged),
-              'files': sorted(merged.values(), key=lambda x: x['file']),
-          }
-          with open('translate-report.json', 'w', encoding='utf-8') as f:
-              json.dump(report, f, ensure_ascii=False, indent=2)
-          print(f"Merged {len(merged)} file entries")
-          for item in report['files']:
-              if item['status'] != 'ok':
-                  print(f"  {item['status']}: {item['file']} ({item.get('reason', '')})")
-          EOF
-
-      - name: Upload translate report
-        if: needs.translate.result == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: translate-report
-          path: translate-report.json
-          retention-days: 7
 
       - name: Clear changed_md_files
         run: |
