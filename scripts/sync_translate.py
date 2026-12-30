@@ -3,14 +3,16 @@ import argparse
 import datetime
 import json
 import os
+import random
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
 
-# ---- API 配置从环境变量读取（workflow 从 Secrets 注入）----
 API_URL = os.environ.get("API_URL", "")
 API_KEY = os.environ.get("API_KEY", "")
 MODEL_NAME = os.environ.get("MODEL_NAME", "")
@@ -24,7 +26,7 @@ Rules:
 - Translate all English text: paragraphs, headings, lists, tables, link text, alt text.
 - Keep Markdown syntax: #, **, *, -, 1., >, |.
 - Keep code blocks (``` ... ```), inline code (`...`), URLs in [text](url) unchanged.
-- Keep HTML tags (<style>, <div>, <span>) and template syntax ({{ ... }}, {{# ... }}) unchanged, but translate visible English around/inside them (e.g. "Version: {{ mdbook-version }}" → "版本: {{ mdbook-version }}").
+- Keep HTML tags (<style>, <div>, <span>) and template syntax ({{ ... }}, {{# ... }}) unchanged, but translate visible English around/inside them.
 - Keep proper nouns: mdBook, Rust, Markdown, GitHub, MathJax, SUMMARY.md, index.hbs, init, trpl.
 - Output only the translated Markdown. No explanations, no notes, no preamble, no code fences around the whole output."""
 
@@ -53,6 +55,10 @@ META_MARKERS = [
 DATA_START = "<<<DATA>>>"
 DATA_END = "<<<END_DATA>>>"
 
+MAX_RETRIES_429 = 4
+RETRY_MIN_SLEEP = 5.0
+RETRY_MAX_SLEEP = 10.0
+
 
 def run(cmd, cwd=None, check=True):
     return subprocess.run(cmd, cwd=cwd, check=check, text=True, capture_output=True)
@@ -62,72 +68,104 @@ def has_english(text):
     return any(("a" <= c <= "z") or ("A" <= c <= "Z") for c in text)
 
 
-def call_model(system_prompt, user_content, max_tokens=8192):
+def _get_retry_delay(e):
+    """From 429 HTTPError, respect Retry-After if present, else random 5-10s."""
+    retry_after = None
+    try:
+        retry_after = e.headers.get("Retry-After") if e.headers else None
+    except AttributeError:
+        pass
+    if retry_after:
+        try:
+            val = float(retry_after)
+            if val > 0:
+                return min(val, 60.0)  # cap at 60s to avoid huge waits
+        except ValueError:
+            pass
+    return random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
+
+
+def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RETRIES_429):
     """
-    调用 OpenAI 兼容的 chat/completions API。
-    流式读取，实时打印到 stdout。
+    Call OpenAI-compatible chat/completions API with streaming.
+    Retries on 429 with Retry-After or random 5-10s backoff.
     """
     if not API_URL or not API_KEY or not MODEL_NAME:
         raise RuntimeError(
-            "Missing API configuration. Set API_URL, API_KEY, MODEL_NAME environment variables."
+            "Missing API configuration. Set API_URL, API_KEY, MODEL_NAME env vars."
         )
 
-    payload = {
-        "model": MODEL_NAME,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_content},
-        ],
-        "stream": True,
-        "max_tokens": max_tokens,
-        "temperature": 0.1,
-    }
-    req = urllib.request.Request(
-        API_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {API_KEY}",
-        },
-        method="POST",
-    )
+    for attempt in range(1, max_retries + 1):
+        payload = {
+            "model": MODEL_NAME,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            "stream": True,
+            "max_tokens": max_tokens,
+            "temperature": 0.1,
+        }
+        req = urllib.request.Request(
+            API_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {API_KEY}",
+            },
+            method="POST",
+        )
 
-    chunks = []
-    print("    ↓ streaming...", flush=True)
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        for raw_line in resp:
-            line = raw_line.decode("utf-8").strip()
-            if not line:
+        try:
+            print(f"    ↓ streaming... (attempt {attempt}/{max_retries})", flush=True)
+            chunks = []
+            with urllib.request.urlopen(req, timeout=600) as resp:
+                for raw_line in resp:
+                    line = raw_line.decode("utf-8").strip()
+                    if not line:
+                        continue
+                    if line.startswith("data: "):
+                        data_str = line[6:]
+                        if data_str == "[DONE]":
+                            break
+                        try:
+                            data = json.loads(data_str)
+                        except json.JSONDecodeError:
+                            continue
+                        choices = data.get("choices") or []
+                        if not choices:
+                            continue
+                        delta = choices[0].get("delta") or {}
+                        content = delta.get("content", "")
+                        if content:
+                            chunks.append(content)
+                            sys.stdout.write(content)
+                            sys.stdout.flush()
+                    elif line.startswith("{"):
+                        try:
+                            data = json.loads(line)
+                            err = data.get("error")
+                            if err:
+                                raise RuntimeError(f"API error: {err}")
+                        except json.JSONDecodeError:
+                            pass
+            sys.stdout.write("\n    ↑ done\n")
+            sys.stdout.flush()
+            return "".join(chunks)
+
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < max_retries:
+                delay = _get_retry_delay(e)
+                print(
+                    f"\n    [429] attempt {attempt}/{max_retries} hit rate limit, "
+                    f"sleeping {delay:.1f}s...",
+                    flush=True,
+                )
+                time.sleep(delay)
                 continue
-            if line.startswith("data: "):
-                data_str = line[6:]
-                if data_str == "[DONE]":
-                    break
-                try:
-                    data = json.loads(data_str)
-                except json.JSONDecodeError:
-                    continue
-                choices = data.get("choices") or []
-                if not choices:
-                    continue
-                delta = choices[0].get("delta") or {}
-                content = delta.get("content", "")
-                if content:
-                    chunks.append(content)
-                    sys.stdout.write(content)
-                    sys.stdout.flush()
-            elif line.startswith("{"):
-                # 非流式错误响应
-                try:
-                    data = json.loads(line)
-                    err = data.get("error")
-                    if err:
-                        raise RuntimeError(f"API error: {err}")
-                except json.JSONDecodeError:
-                    pass
-    sys.stdout.write("\n    ↑ done\n")
-    sys.stdout.flush()
-    return "".join(chunks)
+            raise
+
+    raise RuntimeError(f"429 retries exhausted after {max_retries} attempts")
 
 
 def looks_like_bad_translation(original, translated):
@@ -274,7 +312,13 @@ def do_translate(args):
         persist = True
 
     report = []
-    for rel in md_files:
+    for idx, rel in enumerate(md_files):
+        # 文件之间随机休眠，避免速率撞墙
+        if idx > 0:
+            gap = random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
+            print(f"  [gap] sleeping {gap:.1f}s before next file...")
+            time.sleep(gap)
+
         if not os.path.exists(rel):
             print(f"跳过（不存在）: {rel}")
             report.append({"file": rel, "status": "missing", "attempts": 0, "reason": "file not found"})
