@@ -1,8 +1,8 @@
-# General configuration
+# 通用配置
 
-You can configure the parameters for your book in the ***book.toml*** file.
+你可以在 ***book.toml*** 文件中配置你的书籍参数。
 
-Here is an example of what a ***book.toml*** file might look like:
+以下是一个 ***book.toml*** 文件可能的样子：
 
 ```toml
 [book]
@@ -28,28 +28,21 @@ additional-css = ["custom.css"]
 limit-results = 15
 ```
 
-## Supported configuration options
+## 支持的配置选项
 
-It is important to note that **any** relative path specified in the
-configuration will always be taken relative from the root of the book where the
-configuration file is located.
+需要注意的是，配置文件中指定的**任何**相对路径都将始终相对于配置文件所在的书籍根目录进行解析。
 
-### General metadata
+### 通用元数据
 
-This is general information about your book.
+这是关于你的书籍的一般信息。
 
-- **title:** The title of the book
-- **authors:** The author(s) of the book
-- **description:** A description for the book, which is added as meta
-  information in the html `<head>` of each page
-- **src:** By default, the source directory is found in the directory named
-  `src` directly under the root folder. But this is configurable with the `src`
-  key in the configuration file.
-- **language:** The main language of the book, which is used as a language attribute `<html lang="en">` for example.
-  This is also used to derive the direction of text (RTL, LTR) within the book.
-- **text-direction**: The direction of text in the book: Left-to-right (LTR) or Right-to-left (RTL). Possible values: `ltr`, `rtl`.
-  When not specified, the text direction is derived from the book's `language` attribute.
-- **logo:** Path to a logo to displayed at the top of the navigation bar, relative to `<book_root>/<src>/`.
+- **title:** 书籍标题
+- **authors:** 书籍的作者
+- **description:** 书籍描述，会作为元信息添加到每个页面的 HTML `<head>` 中
+- **src:** 默认情况下，源目录位于根目录下的名为 `src` 的目录中。但你可以通过配置文件中的 `src` 键进行配置。
+- **language:** 书籍的主要语言，例如用于 `<html lang="en">` 这样的语言属性。该值还用于推导书籍内的文本方向（RTL、LTR）。
+- **text-direction**: 书籍中的文本方向：从左到右（LTR）或从右到左（RTL）。可能值：`ltr`、`rtl`。如果未指定，则根据书籍的 `language` 属性推导文本方向。
+- **logo:** 在导航栏顶部显示的图片的路径，相对于 `<book_root>/<src>/`。
 
 **book.toml**
 
@@ -64,19 +57,16 @@ text-direction = "ltr"
 logo = "static/logo.svg"  # logo lives at `root/my-src/static/logo.svg`
 ```
 
-### Rust options
+### Rust 选项
 
-Options for the Rust language, relevant to running tests and playground
-integration.
+与运行测试和代码实验场集成相关的 Rust 语言选项。
 
 ```toml
 [rust]
 edition = "2015"   # the default edition for code blocks
 ```
 
-- **edition**: Rust edition to use by default for the code snippets. Default
-  is `"2015"`. Individual code blocks can be controlled with the `edition2015`,
-  `edition2018`, `edition2021` or `edition2024` annotations, such as:
+- **edition**: 代码片段默认使用的 Rust 版次。默认为 `"2015"`。可以通过 `edition2015`、`edition2018`、`edition2021` 或 `edition2024` 标注来控制单个代码块，例如：
 
   ~~~text
   ```rust,edition2015
@@ -85,9 +75,9 @@ edition = "2015"   # the default edition for code blocks
   ```
   ~~~
 
-### Build options
+### 构建选项
 
-This controls the build process of your book.
+用于控制你的书籍的构建过程。
 
 ```toml
 [build]
@@ -98,29 +88,14 @@ extra-watch-dirs = []             # directories to watch for triggering builds
 ignore = []                       # globs to ignore when building
 ```
 
-- **build-dir:** The directory to put the rendered book in. By default this is
-  `book/` in the book's root directory.
-  This can overridden with the `--dest-dir` CLI option.
-- **create-missing:** By default, any missing files specified in `SUMMARY.md`
-  will be created when the book is built (i.e. `create-missing = true`). If this
-  is `false` then the build process will instead exit with an error if any files
-  do not exist.
-- **use-default-preprocessors:** Disable the default preprocessors (of `links` &
-  `index`) by setting this option to `false`.
+- **build-dir:** 用于放置渲染后的书籍的目录。默认情况下，这是书籍根目录中的 `book/`。可以使用 `--dest-dir` 命令行选项覆盖。
+- **create-missing:** 默认情况下，`SUMMARY.md` 中指定的任何缺失文件都会在构建书籍时创建（即 `create-missing = true`）。如果设置为 `false`，则当有文件不存在时，构建过程会退出并报错。
+- **use-default-preprocessors:** 将该选项设置为 `false`，即可禁用默认预处理器（`links` 和 `index`）。
 
-  If you have the same, and/or other preprocessors declared via their table
-  of configuration, they will run instead.
+  如果你通过各自的配置表声明了相同和/或其他预处理器，则会改为运行这些预处理器。
 
-  - For clarity, with no preprocessor configuration, the default `links` and
-    `index` will run.
-  - Setting `use-default-preprocessors = false` will disable these
-    default preprocessors from running.
-  - Adding `[preprocessor.links]`, for example, will ensure, regardless of
-    `use-default-preprocessors` that `links` it will run.
-- **extra-watch-dirs**: A list of paths to directories that will be watched in
-  the `watch` and `serve` commands. Changes to files under these directories will
-  trigger rebuilds. Useful if your book depends on files outside its `src` directory.
-- **ignore**: A list of globs that will be ignored when copying files from the source
-  directory to the book's output directory. All globs will be interpreted after preppending
-  the source directory specified in the `[book]` config (`src/` by default).
-  `mdbook` will panic if a glob is invalid.
+  - 为了便于理解，在没有预处理器配置的情况下，默认会运行 `links` 和 `index`。
+  - 设置 `use-default-preprocessors = false` 会禁用这些默认预处理器的运行。
+  - 例如，添加 `[preprocessor.links]` 会确保，无论 `use-default-preprocessors` 如何设置，`links` 都会运行。
+- **extra-watch-dirs**: 一组路径，在 `watch` 和 `serve` 命令中会监视这些目录。这些目录下的文件发生变化时将触发重新构建。如果你的书籍依赖于其 `src` 目录之外的文件，这会很有用。
+- **ignore**: 一组通配符模式，在将文件从源目录复制到书籍输出目录时会被忽略。所有通配符模式都会在拼接上 `[book]` 配置中指定的源目录（默认 `src/`）之后，再被解释。如果某个通配符模式无效，`mdbook` 会引发致命错误。

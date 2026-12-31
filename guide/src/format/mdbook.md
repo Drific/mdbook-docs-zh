@@ -1,13 +1,13 @@
-# mdBook-specific features
+# mdBook 特有功能
 
-## Hiding code lines
+## 隐藏代码行
 
-There is a feature in mdBook that lets you hide code lines by prepending them with a specific prefix.
+mdBook 有一个功能，可以通过在代码行前添加特定前缀来隐藏这些行。
 
-For the Rust language, you can prefix lines with `# ` (`#` followed by a space) to hide them [like you would with Rustdoc][rustdoc-hide].
-This prefix can be escaped with `##` to prevent the hiding of a line that should begin with the literal string `# ` (see [Rustdoc's docs][rustdoc-hide] for more details).
+对于 Rust 语言，你可以在行前添加 `# `（`#` 后跟一个空格）来隐藏它们，[如 Rustdoc 中那样][隐藏代码行]。
+可以使用 `##` 对该前缀进行转义，以防止隐藏本应以字面字符串 `# ` 开头的行（更多细节请参见 [Rustdoc 文档][隐藏代码行]）。
 
-[rustdoc-hide]: https://doc.rust-lang.org/stable/rustdoc/write-documentation/documentation-tests.html#hiding-portions-of-the-example
+[隐藏代码行]: https://doc.rust-lang.org/stable/rustdoc/write-documentation/documentation-tests.html#hiding-portions-of-the-example
 
 ```bash
 # fn main() {
@@ -18,7 +18,7 @@ This prefix can be escaped with `##` to prevent the hiding of a line that should
 # }
 ```
 
-Will render as
+将会渲染为
 
 ```rust
 # fn main() {
@@ -29,17 +29,17 @@ Will render as
 # }
 ```
 
-When you tap or hover the mouse over the code block, there will be an eyeball icon (<i class="fa fa-eye"></i>) which will toggle the visibility of the hidden lines.
+当你点按或将鼠标悬停在代码块上时，会出现一个眼睛图标 (<i class="fa fa-eye"></i>)，用于切换隐藏行的可见性。
 
-By default, this only works for code examples that are annotated with `rust`.
-However, you can define custom prefixes for other languages by adding a new line-hiding prefix in your `book.toml` with the language name and prefix character(s):
+默认情况下，此功能仅适用于带有 `rust` 标注的代码示例。
+不过，你可以在 `book.toml` 中通过语言名称和前缀字符定义新的行隐藏前缀，为其他语言添加自定义前缀：
 
 ```toml
 [output.html.code.hidelines]
 python = "~"
 ```
 
-The prefix will hide any lines that begin with the given prefix. With the python prefix shown above, this:
+该前缀将隐藏以给定前缀开头的所有行。以上显示了 python 前缀，下面这段内容：
 
 ```bash
 ~hidden()
@@ -49,7 +49,7 @@ nothidden():
     nothidden()
 ```
 
-will render as
+将会渲染为
 
 ```python
 ~hidden()
@@ -59,7 +59,7 @@ nothidden():
     nothidden()
 ```
 
-This behavior can be overridden locally with a different prefix. This has the same effect as above:
+可以使用不同的前缀在本地覆盖此行为。这与上面的效果相同：
 
 ~~~markdown
 ```python,hidelines=!!!
@@ -71,18 +71,18 @@ nothidden():
 ```
 ~~~
 
-## Rust playground
+## Rust 在线游乐场
 
-Rust language code blocks will automatically get a play button (<i class="fas fa-play"></i>) which will execute the code and display the output just below the code block.
-This works by sending the code to the [Rust Playground].
+Rust 语言代码块会自动获得一个播放按钮 (<i class="fas fa-play"></i>)，用于执行代码并在代码块正下方显示输出结果。
+此功能通过将代码发送到 [Rust 在线游乐场] 实现。
 
 ```rust
 println!("Hello, World!");
 ```
 
-If there is no `main` function, then the code is automatically wrapped inside one.
+如果没有 `main` 函数，代码会自动被包裹在 `main` 函数中。
 
-If you wish to disable the play button for a code block, you can include the `noplayground` option on the code block like this:
+如果你希望禁用某个代码块的播放按钮，可以在代码块中包含 `noplayground` 选项，如下所示：
 
 ~~~markdown
 ```rust,noplayground
@@ -92,16 +92,16 @@ println!("Hello {}!", name);
 ```
 ~~~
 
-Or, if you wish to disable the play button for all code blocks in your book, you can write the config to the `book.toml` like this.
+或者，如果你希望禁用书中所有代码块的播放按钮，可以在 `book.toml` 中这样编写配置。
 
 ```toml
 [output.html.playground]
 runnable = false
 ```
 
-## Rust code block attributes
+## Rust 代码块属性
 
-Additional attributes can be included in Rust code blocks with comma, space, or tab-separated terms just after the language term. For example:
+在 Rust 代码块中，可以在语言名称之后添加用逗号、空格或制表符分隔的额外属性。例如：
 
 ~~~markdown
 ```rust,ignore
@@ -110,58 +110,52 @@ panic!("oops!");
 ```
 ~~~
 
-These are particularly important when using [`mdbook test`] to test Rust examples.
-These use the same attributes as [rustdoc attributes], with a few additions:
+使用 [测试 `mdbook test`] 测试 Rust 示例时，这些属性尤为重要。
+它们使用的属性与 [Rustdoc 属性] 相同，但有少量新增：
 
-* `editable` --- Enables the [editor].
-* `noplayground` --- Removes the play button, but will still be tested.
-* `mdbook-runnable` --- Forces the play button to be displayed.
-  This is intended to be combined with the `ignore` attribute for examples that should not be tested, but you want to allow the reader to run.
-* `ignore` --- Will not be tested and no play button is shown, but it is still highlighted as Rust syntax.
-* `should_panic` --- When executed, it should produce a panic.
-* `no_run` --- The code is compiled when tested, but it is not run.
-  The play button is also not shown.
-* `compile_fail` --- The code should fail to compile.
-* `edition2015`, `edition2018`, `edition2021`, `edition2024` --- Forces the use of a specific Rust edition.
-  See [`rust.edition`] to set this globally.
+* `editable` —— 启用 [编辑器]。
+* `noplayground` —— 移除播放按钮，但仍会测试。
+* `mdbook-runnable` —— 强制显示播放按钮。
+  此属性意在用于与 `ignore` 属性组合：对于不应测试但希望读者可以运行的示例。
+* `ignore` —— 不会测试，也不显示播放按钮，但仍会按 Rust 语法高亮。
+* `should_panic` —— 执行时应当产生 panic。
+* `no_run` —— 测试时编译代码但不运行。
+  也不显示播放按钮。
+* `compile_fail` —— 代码应编译失败。
+* `edition2015`、`edition2018`、`edition2021`、`edition2024` —— 强制使用特定 Rust 版本。
+  参见 [全局 `rust.edition`] 以进行全局设置。
 
-[`mdbook test`]: ../cli/test.md
-[rustdoc attributes]: https://doc.rust-lang.org/rustdoc/documentation-tests.html#attributes
-[editor]: theme/editor.md
-[`rust.edition`]: configuration/general.md#rust-options
+[测试 `mdbook test`]: ../cli/test.md
+[Rustdoc 属性]: https://doc.rust-lang.org/rustdoc/documentation-tests.html#attributes
+[编辑器]: theme/editor.md
+[全局 `rust.edition`]: configuration/general.md#rust-options
 
-## Including files
+## 包含文件
 
-With the following syntax, you can include files into your book:
+使用以下语法，你可以将文件包含到你的书中：
 
 ```hbs
 \{{#include file.rs}}
 ```
 
-The path to the file has to be relative from the current source file.
+文件路径必须相对于当前源文件。
 
-If the file name contains spaces, wrap the path in double quotes:
+如果文件名包含空格，请用双引号包裹路径：
 
 ```hbs
 \{{#include "file with spaces.rs"}}
 ```
 
-Range and anchor syntax works the same after the closing quote:
+范围和锚点语法同样放在闭合引号之后：
 
 ```hbs
 \{{#include "file with spaces.rs":2:10}}
 \{{#include "file with spaces.rs":my_anchor}}
 ```
 
-Inside quotes only `\"` and `\\` are treated as escape sequences; any
-other backslash is kept as a literal path character (useful for
-Windows-style paths). An unclosed quote is an error. Quoted paths work
-for `rustdoc_include` as well.
+引号内仅将 `\"` 和 `\\` 视为转义序列；任何其他反斜杠都会作为字面路径字符保留（这对 Windows 风格路径很有用）。未闭合的引号会导致错误。带引号的路径也适用于 `rustdoc_include`。
 
-mdBook will interpret included files as Markdown. Since the include command
-is usually used for inserting code snippets and examples, you will often
-wrap the command with ```` ``` ```` to display the file contents without
-interpreting them.
+mdBook 会将包含的文件解释为 Markdown。由于 include 命令通常用于插入代码片段和示例，你通常会用 ```` ``` ```` 包裹该命令，以便在不解释内容的情况下显示文件内容。
 
 ````hbs
 ```
@@ -169,9 +163,8 @@ interpreting them.
 ```
 ````
 
-## Including portions of a file
-Often you only need a specific part of the file, e.g. relevant lines for an
-example. We support four different modes of partial includes:
+## 包含文件的一部分
+通常你只需要文件的特定部分，例如与示例相关的行。我们支持四种不同的部分包含模式：
 
 ```hbs
 \{{#include file.rs:2}}
@@ -180,20 +173,11 @@ example. We support four different modes of partial includes:
 \{{#include file.rs:2:10}}
 ```
 
-The first command only includes the second line from file `file.rs`. The second
-command includes all lines up to line 10, i.e. the lines from 11 till the end of
-the file are omitted. The third command includes all lines from line 2, i.e. the
-first line is omitted. The last command includes the excerpt of `file.rs`
-consisting of lines 2 to 10.
+第一个命令只包含 `file.rs` 文件中的第二行。第二个命令包含第 10 行之前的所有行，也就是说从第 11 行直到文件末尾的行会被省略。第三个命令包含从第 2 行开始的所有行，也就是说第一行会被省略。最后一个命令包含由第 2 行到第 10 行组成的 `file.rs` 摘录。
 
-To avoid breaking your book when modifying included files, you can also
-include a specific section using anchors instead of line numbers.
-An anchor is a pair of matching lines. The line beginning an anchor must
-match the regex `ANCHOR:\s*[\w_-]+` and similarly the ending line must match
-the regex `ANCHOR_END:\s*[\w_-]+`. This allows you to put anchors in
-any kind of commented line.
+为避免在修改包含的文件时破坏你的书，你还可以使用锚点而不是行号来包含特定部分。锚点是成对的匹配行。开始锚点的行必须匹配正则表达式 `ANCHOR:\s*[\w_-]+`，同样结束行必须匹配正则表达式 `ANCHOR_END:\s*[\w_-]+`。这允许你在任何类型的注释行中放置锚点。
 
-Consider the following file to include:
+考虑要包含的以下文件：
 ```rs
 /* ANCHOR: all */
 
@@ -210,7 +194,7 @@ impl System for MySystem { ... }
 /* ANCHOR_END: all */
 ```
 
-Then in the book, all you have to do is:
+在书中，你只需要：
 ````hbs
 Here is a component:
 ```rust,no_run,noplayground
@@ -228,19 +212,15 @@ This is the full file.
 ```
 ````
 
-Lines containing anchor patterns inside the included anchor are ignored.
+包含在锚点内的行中若包含锚点模式，则这些行会被忽略。
 
-## Including a file but initially hiding all except specified lines
+## 包含文件但最初隐藏除指定行以外的所有内容
 
-The `rustdoc_include` helper is for including code from external Rust files that contain complete
-examples, but only initially showing particular lines specified with line numbers or anchors in the
-same way as with `include`.
+`rustdoc_include` 辅助命令用于包含来自外部 Rust 文件的代码，这些文件包含完整示例，但最初只显示用行号或锚点指定的特定行，方式与 `include` 相同。
 
-The lines not in the line number range or between the anchors will still be included, but they will
-be prefaced with `#`. This way, a reader can expand the snippet to see the complete example, and
-Rustdoc will use the complete example when you run `mdbook test`.
+不在行号范围内或不在锚点之间的行仍会被包含，但它们前面会加上 `#`。这样，读者可以展开片段以查看完整示例，而当你运行 `mdbook test` 时，Rustdoc 会使用完整示例。
 
-For example, consider a file named `file.rs` that contains this Rust program:
+例如，考虑一个名为 `file.rs` 的文件，其中包含此 Rust 程序：
 
 ```rust
 fn main() {
@@ -253,7 +233,7 @@ fn add_one(num: i32) -> i32 {
 }
 ```
 
-We can include a snippet that initially shows only line 2 by using this syntax:
+你可以使用以下语法包含一个最初只显示第 2 行的片段：
 
 ````hbs
 To call the `add_one` function, we pass it an `i32` and bind the returned value to `x`:
@@ -263,8 +243,7 @@ To call the `add_one` function, we pass it an `i32` and bind the returned value 
 ```
 ````
 
-This would have the same effect as if we had manually inserted the code and hidden all but line 2
-using `#`:
+这与我们手动插入代码并使用 `#` 隐藏除第 2 行以外所有内容的效果相同：
 
 ````hbs
 To call the `add_one` function, we pass it an `i32` and bind the returned value to `x`:
@@ -281,7 +260,7 @@ To call the `add_one` function, we pass it an `i32` and bind the returned value 
 ```
 ````
 
-That is, it looks like this (click the "expand" icon to see the rest of the file):
+也就是说，它看起来如下（点击“展开”图标即可查看文件其余部分）：
 
 ```rust
 # fn main() {
@@ -294,26 +273,24 @@ That is, it looks like this (click the "expand" icon to see the rest of the file
 # }
 ```
 
-## Inserting runnable Rust files
+## 插入可运行的 Rust 文件
 
-With the following syntax, you can insert runnable Rust files into your book:
+使用以下语法，你可以将可运行的 Rust 文件插入书中：
 
 ```hbs
 \{{#playground file.rs}}
 ```
 
-The path to the Rust file has to be relative from the current source file.
+Rust 文件路径必须相对于当前源文件。
 
-When play is clicked, the code snippet will be sent to the [Rust Playground] to be
-compiled and run. The result is sent back and displayed directly underneath the
-code.
+当点击播放时，代码片段会被发送到 [Rust 在线游乐场] 进行编译和运行。结果会被返回并直接显示在代码下方。
 
-Here is what a rendered code snippet looks like:
+渲染后的代码片段如下所示：
 
 {{#playground example.rs}}
 
-Any additional values passed after the filename will be included as attributes of the code block.
-For example `\{{#playground example.rs editable}}` will create the code block like the following:
+在文件名后传递的任何额外值都会作为代码块属性包含在内。
+例如，`\{{#playground example.rs editable}}` 会创建如下代码块：
 
 ~~~markdown
 ```rust,editable
@@ -321,26 +298,25 @@ For example `\{{#playground example.rs editable}}` will create the code block li
 ```
 ~~~
 
-And the `editable` attribute will enable the [editor] as described at [Rust code block attributes](#rust-code-block-attributes).
+而 `editable` 属性会启用 [编辑器]，如 [Rust 代码块属性](#rust-code-block-attributes) 中所述。
 
-[Rust Playground]: https://play.rust-lang.org/
+[Rust 在线游乐场]: https://play.rust-lang.org/
 
-## Controlling page \<title\>
+## 控制页面 \<title\>
 
-A chapter can set a \<title\> that is different from its entry in the table of
-contents (sidebar) by including a `\{{#title ...}}` near the top of the page.
+一个章节可以通过在页面顶部附近包含 `\{{#title ...}}` 来设置不同于其在目录（侧边栏）中条目的 \<title\>。
 
 ```hbs
 \{{#title My Title}}
 ```
 
-## HTML classes provided by mdBook
+## mdBook 提供的 HTML 类
 
-<img class="right" src="images/rust-logo-blk.svg" alt="The Rust logo">
+<img class="right" src="images/rust-logo-blk.svg" alt="Rust 标志">
 
-### `class="left"` and `"right"`
+### `class="left"` 和 `"right"`
 
-These classes are provided by default, for inline HTML to float images.
+这些类默认提供，用于通过内联 HTML 使图片浮动。
 
 ```html
 <img class="right" src="images/rust-logo-blk.svg" alt="The Rust logo">
@@ -348,27 +324,24 @@ These classes are provided by default, for inline HTML to float images.
 
 ### `class="hidden"`
 
-HTML tags with class `hidden` will not be shown.
+带有 `hidden` 类的 HTML 标签不会显示。
 
 ```html
 <div class="hidden">This will not be seen.</div>
 ```
 
-<div class="hidden">This will not be seen.</div>
+<div class="hidden">这不会被看到。</div>
 
-## Font-Awesome icons
+## Font Awesome 图标
 
-mdBook includes a copy of version 6 of [Font Awesome Free's](https://fontawesome.com)
-MIT-licensed SVG files. It emulates the `<i>` syntax, but converts the results
-to inline SVG. Only the regular, solid, and brands icons are included; paid
-features like the light icons are not.
+mdBook 包含 [Font Awesome 免费版](https://fontawesome.com) 第 6 版 MIT 许可证的 SVG 文件副本。它模拟 `<i>` 语法，但将结果转换为内联 SVG。仅包含常规、实体和品牌图标；浅色图标等付费功能未包含。
 
-For example, given this HTML syntax:
+例如，给定以下 HTML 语法：
 
 ```hbs
 The result looks like this: <i class="fa-solid fa-print"></i>
 ```
 
-The result looks like this: <i class="fa-solid fa-print"></i>
+结果如下所示：<i class="fa-solid fa-print"></i>
 
-See the [free icon set](https://fontawesome.com/v6/search) for the available icons.
+可在[免费图标集](https://fontawesome.com/v6/search)中查看可用图标。

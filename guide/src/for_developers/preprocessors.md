@@ -1,40 +1,31 @@
-# Preprocessors
+# 预处理程序
 
-A *preprocessor* is simply a bit of code which gets run immediately after the
-book is loaded and before it gets rendered, allowing you to update and mutate
-the book. Possible use cases are:
+*预处理程序* 只是一段在书籍加载之后、渲染之前立即运行的代码，允许你更新和修改这本书。可能的使用场景包括：
 
-- Creating custom helpers like `\{{#include /path/to/file.md}}`
-- Substituting in latex-style expressions (`$$ \frac{1}{3} $$`) with their
-  mathjax equivalents
+- 创建自定义辅助语法，如 `\{{#include /path/to/file.md}}`
+- 用 MathJax 等效表达式替换 LaTeX 风格表达式（`$$ \frac{1}{3} $$`）
 
-See [Configuring Preprocessors](../format/configuration/preprocessors.md) for more information about using preprocessors.
+如需了解如何使用预处理程序，请参见[配置预处理程序](../format/configuration/preprocessors.md)。
 
-## Hooking into MDBook
+## 接入 MDBook
 
-MDBook uses a fairly simple mechanism for discovering third party plugins.
-A new table is added to `book.toml` (e.g. `[preprocessor.foo]` for the `foo`
-preprocessor) and then `mdbook` will try to invoke the `mdbook-foo` program as
-part of the build process.
+MDBook 使用一个相当简单的机制来发现第三方插件。
+系统会在 `book.toml` 中添加一个新表（例如，为 `foo` 预处理程序添加 `[preprocessor.foo]`），然后 `mdbook` 会尝试在构建过程中调用 `mdbook-foo` 程序。
 
-Once the preprocessor has been defined and the build process starts, mdBook executes the command defined in the `preprocessor.foo.command` key twice.
-The first time it runs the preprocessor to determine if it supports the given renderer.
-mdBook passes two arguments to the process: the first argument is the string `supports` and the second argument is the renderer name.
-The preprocessor should exit with a status code 0 if it supports the given renderer, or return a non-zero exit code if it does not.
+一旦定义了预处理程序并开始构建过程，mdBook 会执行 `preprocessor.foo.command` 键中定义的命令两次。
+第一次运行预处理程序，以确定它是否支持给定的渲染器。
+mdBook 向该进程传递两个参数：第一个参数是字符串 `supports`，第二个参数是渲染器名称。
+如果预处理程序支持给定的渲染器，则应以状态码 0 退出；如果不支持，则应返回非零退出码。
 
-If the preprocessor supports the renderer, then mdbook runs it a second time, passing JSON data into stdin.
-The JSON consists of an array of `[context, book]` where `context` is the serialized object [`PreprocessorContext`] and `book` is a [`Book`] object containing the content of the book.
+如果预处理程序支持该渲染器，mdbook 会第二次运行它，并将 JSON 数据传入 stdin。
+JSON 是一个数组 `[context, book]`，其中 `context` 是序列化后的 [`PreprocessorContext`] 对象，`book` 是包含书籍内容的 [`Book`] 对象。
 
-The preprocessor should return the JSON format of the [`Book`] object to stdout, with any modifications it wishes to perform.
+预处理程序应将 [`Book`] 对象的 JSON 格式输出到 stdout，并附带它希望执行的任何修改。
 
-The easiest way to get started is by creating your own implementation of the
-`Preprocessor` trait (e.g. in `lib.rs`) and then creating a shell binary which
-translates inputs to the correct `Preprocessor` method. For convenience, there
-is [an example no-op preprocessor] in the `examples/` directory which can easily
-be adapted for other preprocessors.
+最简单的入门方式是自己实现 `Preprocessor` trait（例如在 `lib.rs` 中实现），然后创建一个 shell 二进制文件，将输入转换为正确的 `Preprocessor` 方法。为方便起见，`examples/` 目录中有[一个空操作预处理程序示例]，它可以很容易地改编为其他预处理程序。
 
 <details>
-<summary>Example no-op preprocessor</summary>
+<summary>示例空操作预处理程序</summary>
 
 ```rust
 // nop-preprocessors.rs
@@ -43,39 +34,29 @@ be adapted for other preprocessors.
 ```
 </details>
 
-## Hints for implementing a preprocessor
+## 实现预处理程序的提示
 
-By pulling in `mdbook-preprocessor` as a library, preprocessors can have access to the
-existing infrastructure for dealing with books.
+通过将 `mdbook-preprocessor` 作为库引入，预处理程序可以访问现有的处理书籍的基础设施。
 
-For example, a custom preprocessor could use the
-[`parse_input()`] function to deserialize the JSON written to
-`stdin`. Then each chapter of the `Book` can be mutated in-place via
-[`Book::for_each_mut()`], and then written to `stdout` with the `serde_json`
-crate.
+例如，自定义预处理程序可以使用 [`parse_input()`] 函数来反序列化写入 `stdin` 的 JSON。然后可以通过 [`Book::for_each_mut()`] 就地修改 `Book` 的每个章节，并使用 `serde_json` crate 将其写入 `stdout`。
 
-Chapters can be accessed either directly (by recursively iterating over
-chapters) or via the `Book::for_each_mut()` convenience method.
+章节可以直接访问（递归遍历各个章节），也可以通过 `Book::for_each_mut()` 便捷方法访问。
 
-The `chapter.content` is just a string which happens to be markdown. While it's
-entirely possible to use regular expressions or do a manual find & replace,
-you'll probably want to process the input into something more computer-friendly.
-The [`mdbook-markdown`] crate exposes the [`pulldown-cmark`][pc] crate used by mdBook to parse Markdown. The [`pulldown-cmark-to-cmark`][pctc] crate can be used to translate events back into markdown text.
+`chapter.content` 只是一个恰好是 Markdown 的字符串。虽然完全可以使用正则表达式或手动查找和替换，但你可能更希望将输入处理成更适合计算机处理的形式。[`mdbook-markdown`] crate 公开了 mdBook 用于解析 Markdown 的 [`pulldown-cmark`][pc] crate。[`pulldown-cmark-to-cmark`][pctc] crate 可用于将事件转换回 Markdown 文本。
 
-The following code block shows how to remove all emphasis from markdown,
-without accidentally breaking the document.
+下面的代码块展示了如何从 Markdown 中移除所有强调标记，同时不会意外破坏文档。
 
 ```rust
 {{#rustdoc_include ../../../examples/remove-emphasis/mdbook-remove-emphasis/src/main.rs:remove_emphasis}}
 ```
 
-Take a look at the [full example source][emphasis-example] for more details.
+如需了解更多细节，请查看[完整示例源码][emphasis-example]。
 
-## Implementing a preprocessor with a different language
+## 使用其他语言实现预处理程序
 
-The fact that mdBook utilizes stdin and stdout to communicate with the preprocessors makes it easy to implement them in a language other than Rust.
-The following code shows how to implement a simple preprocessor in Python, which will modify the content of the first chapter.
-The example below follows the configuration shown above with `preprocessor.foo.command` actually pointing to a Python script.
+由于 mdBook 利用 stdin 和 stdout 与预处理程序通信，因此使用 Rust 以外的语言实现预处理程序也很简单。
+下面的代码展示了如何用 Python 实现一个简单的预处理程序，它会修改第一章的内容。
+下面的示例遵循上文所示的配置，其中 `preprocessor.foo.command` 实际指向一个 Python 脚本。
 
 ```python
 import json
@@ -96,9 +77,9 @@ if __name__ == '__main__':
     print(json.dumps(book))
 ```
 
-## Logging
+## 日志记录
 
-You can plug your preprocessor output to the MdBook's logger, as shown by the [log-preprocessor example]:
+你可以像[日志预处理程序示例]所示的那样，将预处理程序输出接入 MDBook 的日志记录器：
 
 ```rust,ignore
 fn run(&self, _ctx: &PreprocessorContext, book: Book) -> Result<Book> {
@@ -112,10 +93,10 @@ fn run(&self, _ctx: &PreprocessorContext, book: Book) -> Result<Book> {
 [emphasis-example]: https://github.com/rust-lang/mdBook/tree/main/examples/remove-emphasis/
 [pc]: https://crates.io/crates/pulldown-cmark
 [pctc]: https://crates.io/crates/pulldown-cmark-to-cmark
-[an example no-op preprocessor]: https://github.com/rust-lang/mdBook/blob/main/examples/nop-preprocessor.rs
+[一个空操作预处理程序示例]: https://github.com/rust-lang/mdBook/blob/main/examples/nop-preprocessor.rs
 [`parse_input()`]: https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/fn.parse_input.html
 [`Book::for_each_mut()`]: https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html#method.for_each_mut
 [`PreprocessorContext`]: https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/struct.PreprocessorContext.html
 [`Book`]: https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html
 [`mdbook-markdown`]: https://docs.rs/mdbook-markdown/latest/mdbook_markdown/
-[log-preprocessor example]: https://github.com/rust-lang/mdBook/tree/main/examples/log-preprocessor/
+[日志预处理程序示例]: https://github.com/rust-lang/mdBook/tree/main/examples/log-preprocessor/
