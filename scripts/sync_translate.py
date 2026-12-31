@@ -7,8 +7,8 @@ import random
 import subprocess
 import sys
 import time
-import urllib.error
-import urllib.request
+
+from openai import OpenAI, APIStatusError, APIConnectionError, APITimeoutError, RateLimitError, BadRequestError
 
 MD_EXTS = {".md"}
 SYMLINK_MODE = "120000"
@@ -55,12 +55,26 @@ META_MARKERS = [
 DATA_START = "<<<DATA>>>"
 DATA_END = "<<<END_DATA>>>"
 
-MAX_RETRIES_429 = 5
+MAX_RETRIES = 5
 RETRY_MIN_SLEEP = 15.0
 RETRY_MAX_SLEEP = 30.0
 RETRY_AFTER_CAP = 120.0
 FILE_GAP_MIN = 15.0
 FILE_GAP_MAX = 25.0
+
+
+def _normalize_base_url(url):
+    """Accept either base_url or a full /chat/completions path. Return base_url."""
+    u = url.rstrip("/")
+    if u.endswith("/chat/completions"):
+        u = u[: -len("/chat/completions")]
+    return u
+
+
+def _make_client():
+    if not API_URL or not API_KEY or not MODEL_NAME:
+        raise RuntimeError("Missing API config: API_URL / API_KEY / MODEL_NAME")
+    return OpenAI(api_key=API_KEY, base_url=_normalize_base_url(API_URL))
 
 
 def run(cmd, cwd=None, check=True):
@@ -71,93 +85,57 @@ def has_english(text):
     return any(("a" <= c <= "z") or ("A" <= c <= "Z") for c in text)
 
 
-def _get_retry_delay(e):
-    retry_after = None
-    try:
-        retry_after = e.headers.get("Retry-After") if e.headers else None
-    except AttributeError:
-        pass
-    if retry_after:
+def _sleep_delay(e=None):
+    """Retry-After if present, else random 15-30s."""
+    if e is not None:
         try:
-            val = float(retry_after)
-            if val > 0:
-                capped = min(val, RETRY_AFTER_CAP)
-                print(f"    [429] Retry-After header: {val}s (using {capped:.1f}s)")
-                return capped
-        except ValueError:
+            hdrs = getattr(e, "response", None)
+            if hdrs is not None:
+                ra = hdrs.headers.get("Retry-After")
+                if ra:
+                    val = float(ra)
+                    if val > 0:
+                        capped = min(val, RETRY_AFTER_CAP)
+                        print(f"    [retry] Retry-After: {val}s -> {capped:.1f}s")
+                        return capped
+        except Exception:
             pass
     return random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
 
 
-def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RETRIES_429):
-    if not API_URL or not API_KEY or not MODEL_NAME:
-        raise RuntimeError(
-            "Missing API configuration. Set API_URL, API_KEY, MODEL_NAME env vars."
-        )
-
+def call_model(client, system_prompt, user_content, max_retries=MAX_RETRIES):
     last_exc = None
     for attempt in range(1, max_retries + 1):
-        payload = {
-            "model": MODEL_NAME,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_content},
-            ],
-            "stream": True,
-            "max_tokens": max_tokens,
-            "temperature": 0.1,
-        }
-        req = urllib.request.Request(
-            API_URL,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {API_KEY}",
-            },
-            method="POST",
-        )
-
         try:
             print(f"    ↓ streaming... (attempt {attempt}/{max_retries})", flush=True)
             chunks = []
             finish_reason = None
             usage = None
-            with urllib.request.urlopen(req, timeout=600) as resp:
-                for raw_line in resp:
-                    line = raw_line.decode("utf-8").strip()
-                    if not line:
-                        continue
-                    if line.startswith("data: "):
-                        data_str = line[6:]
-                        if data_str == "[DONE]":
-                            break
-                        try:
-                            data = json.loads(data_str)
-                        except json.JSONDecodeError:
-                            continue
-                        choices = data.get("choices") or []
-                        if not choices:
-                            if data.get("error"):
-                                print(f"\n    [stream error] {data['error']}", flush=True)
-                            continue
-                        ch = choices[0]
-                        if ch.get("finish_reason"):
-                            finish_reason = ch["finish_reason"]
-                        delta = ch.get("delta") or {}
-                        content = delta.get("content", "")
-                        if content:
-                            chunks.append(content)
-                            sys.stdout.write(content)
-                            sys.stdout.flush()
-                        if data.get("usage"):
-                            usage = data["usage"]
-                    elif line.startswith("{"):
-                        try:
-                            data = json.loads(line)
-                            if data.get("error"):
-                                raise RuntimeError(f"API error: {data['error']}")
-                        except json.JSONDecodeError:
-                            pass
+
+            stream = client.chat.completions.create(
+                model=MODEL_NAME,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_content},
+                ],
+                stream=True,
+                stream_options={"include_usage": True},
+            )
+
+            for chunk in stream:
+                if getattr(chunk, "usage", None):
+                    usage = chunk.usage
+                if not chunk.choices:
+                    continue
+                ch = chunk.choices[0]
+                if ch.finish_reason:
+                    finish_reason = ch.finish_reason
+                delta = getattr(ch, "delta", None)
+                content = getattr(delta, "content", None) if delta else None
+                if content:
+                    chunks.append(content)
+                    sys.stdout.write(content)
+                    sys.stdout.flush()
 
             print(
                 f"\n    ↑ done (finish={finish_reason}, usage={usage})",
@@ -171,31 +149,52 @@ def call_model(system_prompt, user_content, max_tokens=8192, max_retries=MAX_RET
                 )
             return result
 
-        except urllib.error.HTTPError as e:
+        except BadRequestError as e:
+            # 400：请求格式错，重试无意义
+            body = ""
+            try:
+                body = e.response.text
+            except Exception:
+                body = str(e)
+            print(f"\n    [400] body: {body[:800]}", flush=True)
+            raise RuntimeError(f"400 Bad Request: {body[:300]}")
+
+        except RateLimitError as e:
             last_exc = e
-            if e.code == 429 and attempt < max_retries:
-                delay = _get_retry_delay(e)
-                print(
-                    f"\n    [429] attempt {attempt}/{max_retries}, "
-                    f"sleeping {delay:.1f}s...",
-                    flush=True,
-                )
+            body = ""
+            try:
+                body = e.response.text
+            except Exception:
+                pass
+            print(f"\n    [429] body: {body[:500]}", flush=True)
+            if attempt < max_retries:
+                delay = _sleep_delay(e)
+                print(f"    sleeping {delay:.1f}s...", flush=True)
                 time.sleep(delay)
                 continue
-            if e.code == 429:
-                # 最后一次尝试的 429，不睡眠直接抛出
-                raise RuntimeError(f"429 retries exhausted after {max_retries} attempts")
             raise
-        except urllib.error.URLError as e:
-            # 网络层错误，短暂重试
+
+        except APIStatusError as e:
             last_exc = e
+            body = ""
+            try:
+                body = e.response.text
+            except Exception:
+                body = str(e)
+            print(f"\n    [HTTP {e.status_code}] body: {body[:800]}", flush=True)
+            if (e.status_code >= 500 or e.status_code == 429) and attempt < max_retries:
+                delay = _sleep_delay(e)
+                print(f"    sleeping {delay:.1f}s...", flush=True)
+                time.sleep(delay)
+                continue
+            raise
+
+        except (APIConnectionError, APITimeoutError) as e:
+            last_exc = e
+            print(f"\n    [conn] {e}", flush=True)
             if attempt < max_retries:
-                delay = random.uniform(RETRY_MIN_SLEEP, RETRY_MAX_SLEEP)
-                print(
-                    f"\n    [URLError] {e}, attempt {attempt}/{max_retries}, "
-                    f"sleeping {delay:.1f}s...",
-                    flush=True,
-                )
+                delay = _sleep_delay()
+                print(f"    sleeping {delay:.1f}s...", flush=True)
                 time.sleep(delay)
                 continue
             raise
@@ -231,7 +230,7 @@ def strip_markers(text):
     return text
 
 
-def translate_file(rel, max_attempts=2):
+def translate_file(client, rel, max_attempts=2):
     with open(rel, encoding="utf-8") as f:
         content = f.read()
     if not content.strip() or not has_english(content):
@@ -243,7 +242,7 @@ def translate_file(rel, max_attempts=2):
     last_reason = None
     for attempt in range(1, max_attempts + 1):
         try:
-            raw = call_model(SYSTEM_PROMPT, wrapped)
+            raw = call_model(client, SYSTEM_PROMPT, wrapped)
         except Exception as e:
             last_reason = f"exception: {e}"
             print(f"    attempt {attempt}: exception {e}")
@@ -330,6 +329,8 @@ def do_sync(repo_root, changes, changed_files_path):
 
 
 def do_translate(args):
+    client = _make_client()
+
     changed_file = args.changed_files
     if args.force_files:
         md_files = [line.strip() for line in args.force_files.split(",") if line.strip()]
@@ -365,7 +366,7 @@ def do_translate(args):
             continue
         print(f"翻译: {rel}")
         try:
-            status, reason, attempts = translate_file(rel)
+            status, reason, attempts = translate_file(client, rel)
             print(f"  → {status} (attempts={attempts}{', ' + reason if reason else ''})")
             report.append({
                 "file": rel,
