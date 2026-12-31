@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install openai SDK
+        run: pip install openai
+
       - name: Sync guide from upstream
         run: python scripts/sync_translate.py --mode sync
 
