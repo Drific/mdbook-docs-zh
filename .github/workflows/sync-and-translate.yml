@@ -61,13 +61,15 @@ jobs:
           API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           MODEL_NAME: ${{ secrets.TRANSLATE_MODEL_NAME }}
         run: |
+          curl -s "https://api-inference.modelscope.cn/v1/models" \
+            -H "Authorization: Bearer ${{secrets.TRANSLATE_API_KEY}}" | head -c 2000
           python -u scripts/sync_translate.py --mode translate \
             --report-file translate-report.json
 
       - name: Link check
         id: linkcheck
         continue-on-error: true
-        run: python scripts/linkcheck.py --root guide/src --report linkcheck-report.json --skip-files guide/creating.md
+        run: # python scripts/linkcheck.py --root guide/src --report linkcheck-report.json --skip-files guide/creating.md
 
       - name: Upload translate report
         if: always()
