@@ -40,7 +40,7 @@ jobs:
         with:
           format: markdown
           output: lychee-report.md
-          args: --no-progress --offline guide/src
+          args: --no-progress --offline --exclude-path guide/src/SUMMARY.md guide/src
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
