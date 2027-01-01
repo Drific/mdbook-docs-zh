@@ -7,7 +7,8 @@ on:
       - 'guide/src/**'
       - 'guide/book.toml'
       - '.latest_build_source_commit'
-      - 'scripts/linkcheck.py'
+      - 'scripts/check_refs.py'
+      - '.dr_ignore'
       - '.github/workflows/build-guide.yml'
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -32,17 +33,36 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Link check
-        run: # python scripts/linkcheck.py --root guide/src --report linkcheck-report.json --skip-files guide/creating.md
+      - name: Link check (URLs via lychee)
+        id: lychee
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --offline --format markdown --output-path lychee-report.md guide/src
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload link check report
+      - name: Check dangling refs + merge report
+        run: |
+          python scripts/check_refs.py \
+            --root guide/src \
+            --lychee-report lychee-report.md \
+            --output linkcheck-report.md
+
+      - name: Upload linkcheck report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: linkcheck-report
-          path: linkcheck-report.json
+          path: linkcheck-report.md
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Fail if URL link check failed
+        if: steps.lychee.outcome == 'failure'
+        run: |
+          echo "URL link check failed. See 'linkcheck-report' artifact for details."
+          exit 1
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -80,9 +100,16 @@ jobs:
         working-directory: /tmp/mdbook-build
         run: cargo run --no-default-features -F search -- build guide
 
-      - name: Upload built site
-        uses: actions/upload-artifact@v4
-        with:
-          name: site
-          path: /tmp/mdbook-build/guide/book
-          retention-days: 7
+      - name: Commit built site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf guide/book
+          cp -r /tmp/mdbook-build/guide/book guide/book
+          git add guide/book
+          if git diff --cached --quiet; then
+            echo "No changes in guide/book"
+          else
+            git commit -m "chore: rebuild guide site"
+            git push
+          fi
