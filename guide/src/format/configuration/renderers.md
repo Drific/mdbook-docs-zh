@@ -207,9 +207,9 @@ level = 0         # the depth to start folding
 
 ### `[output.html.playground]`
 
-`[output.html.playground]` 表提供用于控制 Rust 示例代码块及其与 [Rust 游乐场] 集成的选项。
+`[output.html.playground]` 表提供用于控制 Rust 示例代码块及其与 [Rust playground] 集成的选项。
 
-[Rust 游乐场]: https://play.rust-lang.org/
+[Rust playground]: https://play.rust-lang.org/
 
 ```toml
 [output.html.playground]
