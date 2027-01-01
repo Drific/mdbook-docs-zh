@@ -38,10 +38,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-e249dc82.js";
+            window.path_to_searchindex_js = "searchindex-deb4cddf.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-eb7029a3.js"></script>
+        <script src="toc-19fd5237.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="引言"><a class="header" href="#引言">引言</a></h1>
+                        <h1 id="简介"><a class="header" href="#简介">简介</a></h1>
 <style>
     .mdbook-version {
         position: absolute;
@@ -195,103 +195,97 @@
     }
 </style>
 <div class="mdbook-version">
-版本: 0.5.4
+版本：0.5.4
 </div>
 
-<p><strong>mdBook</strong> 是一个命令行工具，用于使用 Markdown 创建书籍。
-它非常适合用于创建产品或 API 文档、教程、课程材料或任何需要清晰、易于导航和自定义呈现的内容。</p>
+<p><strong>mdBook</strong> 是一个用于使用 Markdown 创建书籍的命令行工具。
+它非常适合制作产品或 API 文档、教程、课程材料，或任何需要简洁、易于导航且可自定义的呈现形式的内容。</p>
 <ul>
-<li>轻量级 <a href="#markdown">Markdown</a> 语法帮助您更多地关注内容</li>
+<li>轻量级的 <a href="#markdown">Markdown</a> 语法可帮助你更专注于内容</li>
 <li>集成 <a href="#search">搜索</a> 支持</li>
-<li>多种编程语言的 <a href="#语法高亮">代码块高亮</a> 颜色</li>
+<li>为多种语言的代码块提供彩色 <a href="#语法高亮">语法高亮</a></li>
 <li><a href="#主题">主题</a> 文件允许自定义输出格式</li>
-<li><a href="#配置预处理器">预处理器</a> 可以为自定义语法和内容修改提供扩展</li>
-<li><a href="#configuring-renderers">后端</a> 可以将输出渲染为多种格式</li>
-<li>使用 <a href="https://www.rust-lang.org/">Rust</a> 编写，速度快、安全、简单</li>
-<li>自动测试 <a href="#测试命令">Rust 代码示例</a></li>
+<li><a href="#配置预处理器">预处理器</a> 可提供用于自定义语法和修改内容的扩展</li>
+<li><a href="#配置渲染器">后端</a> 可将输出渲染为多种格式</li>
+<li>使用 <a href="https://www.rust-lang.org/">Rust</a> 编写，兼具速度、安全性和简洁性</li>
+<li>对 <a href="#test-命令">Rust 代码示例</a> 进行自动化测试</li>
 </ul>
-<p>本指南是 mdBook 所创建内容的一个示例。
-mdBook 用于 Rust 编程语言项目，而 <a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> 书籍是另一个很好的 mdBook 实例。</p>
+<p>本指南就是 mdBook 生成效果的一个示例。
+mdBook 由 Rust 编程语言项目使用，而 <a href="https://doc.rust-lang.org/book/">《Rust 程序设计语言》</a> 这本书也是 mdBook 实际应用的又一个优秀示例。</p>
 <h2 id="贡献"><a class="header" href="#贡献">贡献</a></h2>
-<p>mdBook 是免费且开源的。您可以从 <a href="https://github.com/rust-lang/mdBook">GitHub</a> 查找源代码，并在 <a href="https://github.com/rust-lang/mdBook/issues">GitHub 问题跟踪器</a> 上提交问题和功能请求。mdBook 依靠社区来修复 bug 和添加功能：如果您希望做出贡献，请阅读 <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> 指南并考虑提交一个 <a href="https://github.com/rust-lang/mdBook/pulls">拉取请求</a>。</p>
+<p>mdBook 免费且开源。你可以在
+<a href="https://github.com/rust-lang/mdBook">GitHub</a> 上找到源代码，并且可以在
+<a href="https://github.com/rust-lang/mdBook/issues">GitHub 问题追踪器</a> 上发布问题和功能请求。mdBook 依靠社区来修复错误和
+添加功能：如果你希望贡献代码，请阅读
+<a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">贡献指南</a> 并考虑提交
+<a href="https://github.com/rust-lang/mdBook/pulls">拉取请求</a>。</p>
 <h2 id="许可证"><a class="header" href="#许可证">许可证</a></h2>
-<p>mdBook 源代码和文档根据 <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License v2.0</a> 发布。</p>
+<p>mdBook 源代码和文档采用
+<a href="https://www.mozilla.org/MPL/2.0/">Mozilla 公共许可证 v2.0</a> 发布。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="安装"><a class="header" href="#安装">安装</a></h1>
-<p>安装 mdBook CLI 工具有多种方法。请选择最适合您需求的方法之一。
-如果您是为自动部署安装 mdBook，请参阅 <a href="#在持续集成中运行-mdbook">持续集成</a> 章节以获取更多安装示例。</p>
-<h2 id="预编译的二进制文件"><a class="header" href="#预编译的二进制文件">预编译的二进制文件</a></h2>
-<p>在 <a href="https://github.com/rust-lang/mdBook/releases">GitHub Releases 页面</a> 上可以下载可执行二进制文件。
-下载适合您平台（Windows、macOS 或 Linux）的二进制文件并解压。
-解压后的文件包含一个 <code>mdbook</code> 可执行文件，您可以使用它来构建书籍。</p>
-<p>为了方便运行，将二进制文件的路径添加到您的 <code>PATH</code> 中。</p>
-<h2 id="使用-rust-从源代码构建"><a class="header" href="#使用-rust-从源代码构建">使用 Rust 从源代码构建</a></h2>
-<p>要从源代码构建 <code>mdbook</code> 可执行文件，您首先需要安装 Rust 和 Cargo。
-请参阅 <a href="https://www.rust-lang.org/tools/install">Rust 安装页面</a> 上的说明。
-当前 mdBook 至少需要 Rust 版本 1.91。</p>
-<p>安装 Rust 后，可以使用以下命令来构建并安装 mdBook：</p>
+<p>安装 mdBook CLI 工具的方式有多种。
+选择下方最适合你的方式。
+如果你正在为自动部署安装 mdBook，请查看 <a href="#在持续集成中运行-mdbook">持续集成</a> 章节以获取更多安装示例。</p>
+<h2 id="预编译二进制文件"><a class="header" href="#预编译二进制文件">预编译二进制文件</a></h2>
+<p>可执行的二进制文件可在 <a href="https://github.com/rust-lang/mdBook/releases">GitHub 发布版本页面</a> 下载。
+下载适合你平台（Windows、macOS 或 Linux）的二进制文件并解压归档文件。
+归档文件包含一个 <code>mdbook</code> 可执行文件，你可以运行它来构建你的书籍。</p>
+<p>为了方便运行，请将二进制文件的路径添加到 <code>PATH</code>。</p>
+<h2 id="使用-rust-从源码构建"><a class="header" href="#使用-rust-从源码构建">使用 Rust 从源码构建</a></h2>
+<p>要从源码构建 <code>mdbook</code> 可执行文件，你首先需要安装 Rust 和 Cargo。
+请按照 <a href="https://www.rust-lang.org/tools/install">Rust 安装页面</a> 上的说明操作。
+mdBook 目前需要至少 Rust 1.91 版本。</p>
+<p>安装 Rust 后，可以使用以下命令构建并安装 mdBook：</p>
 <pre><code class="language-sh">cargo install mdbook
 </code></pre>
-<p>这会自动从 <a href="https://crates.io/">crates.io</a> 下载 mdBook，构建它，并安装到 Cargo 的全局二进制目录中（默认为 <code>~/.cargo/bin/</code>）。</p>
-<p>您可以在需要时重新运行 <code>cargo install mdbook</code> 命令来更新到新版本。
-该命令会检查是否有新版本可用，并在发现新版本时重新安装 mdBook。</p>
+<p>这会自动从 <a href="https://crates.io/">crates.io</a> 下载 mdBook、构建它，并将其安装到 Cargo 的全局二进制目录（默认 <code>~/.cargo/bin/</code>）。</p>
+<p>想更新到新版本时，随时可以再次运行 <code>cargo install mdbook</code>。
+该命令会检查是否有新版本，并在发现新版本时重新安装 mdBook。</p>
 <p>要卸载，运行命令 <code>cargo uninstall mdbook</code>。</p>
-<h3 id="安装最新的主版本"><a class="header" href="#安装最新的主版本">安装最新的主版本</a></h3>
-<p>在 crates.io 上发布的版本会稍滞后于在 GitHub 上托管的版本。
-如果您需要最新版本，可以自行构建 mdBook 的 git 版本。
-Cargo 使这 <em><strong>非常简单</strong></em>！</p>
+<h3 id="安装最新的-main-版本"><a class="header" href="#安装最新的-main-版本">安装最新的 main 版本</a></h3>
+<p>发布到 crates.io 的版本会略微落后于托管在 GitHub 上的版本。
+如果你需要最新版本，可以自行构建 mdBook 的 git 版本。
+Cargo 让这变得 <em><strong>超级简单</strong></em>！</p>
 <pre><code class="language-sh">cargo install --git https://github.com/rust-lang/mdBook.git mdbook
 </code></pre>
-<p>同样，请确保将 Cargo 二进制目录添加到您的 <code>PATH</code> 中。</p>
-<h2 id="修改和贡献"><a class="header" href="#修改和贡献">修改和贡献</a></h2>
-<p>如果您有兴趣对 mdBook 本身进行修改，请参阅 <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">贡献指南</a> 以获取更多信息。</p>
+<p>同样，请确保将 Cargo 的 bin 目录添加到你的 <code>PATH</code>。</p>
+<h2 id="修改与贡献"><a class="header" href="#修改与贡献">修改与贡献</a></h2>
+<p>如果你有兴趣修改 mdBook 本身，请查看 <a href="https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md">贡献指南</a> 获取更多信息。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="阅读书籍"><a class="header" href="#阅读书籍">阅读书籍</a></h1>
-<p>本章介绍如何与 mdBook 生成的书籍进行交互。
-假设您正在阅读 HTML 格式的书籍。
-其他输出格式（如 PDF）的选项和格式会有所不同。</p>
-<p>一本书由 <em>章节</em> 组成。
-每个章节都是一个单独的页面。
-章节可以嵌套为子章节的层级结构。
-通常，每个章节都会用一系列的 <em>标题</em> 来细分章节内容。</p>
+<p>本章介绍如何与由 mdBook 生成的书籍进行交互。<br>这里假设你正在阅读 HTML 书籍。<br>对于 PDF 等其他输出格式，选项和格式会有所不同。</p>
+<p>一本书被组织为多个<em>章节</em>。<br>每个章节都是一个单独的页面。<br>章节可以嵌套为子章节层级。<br>通常，每个章节会被组织成一系列<em>标题</em>，以细分章节内容。</p>
 <h2 id="导航"><a class="header" href="#导航">导航</a></h2>
-<p>通过几种方法可以在书籍的章节之间进行导航。</p>
-<p>左侧的 <strong>侧边栏</strong> 提供了所有章节的列表。
-点击任何章节标题即可加载该页面。</p>
-<p>如果窗口太窄，特别是在移动设备上，侧边栏可能不会自动显示。
-在这种情况下，可以点击页面左上角的菜单图标（三条横线）以打开和关闭侧边栏。</p>
-<p>页面底部的 <strong>箭头按钮</strong> 可以用于导航到前一章节或下一章节。</p>
-<p>键盘上的 <strong>左箭头键</strong> 和 <strong>右箭头键</strong> 可以用于导航到前一章节或下一章节。</p>
+<p>有几种方法可以浏览书籍中的章节。</p>
+<p>左侧的<strong>侧边栏</strong>提供所有章节列表。<br>点击任意章节标题都会加载该页面。</p>
+<p>如果窗口太窄，侧边栏可能不会自动显示，尤其是在移动设备上。<br>在这种情况下，可以按下页面左上角的菜单图标（三条水平横线）来打开和关闭侧边栏。</p>
+<p>页面底部的<strong>箭头按钮</strong>可用于导航到上一章或下一章。</p>
+<p>键盘上的<strong>左右方向键</strong>可用于导航到上一章或下一章。</p>
 <h2 id="顶部菜单栏"><a class="header" href="#顶部菜单栏">顶部菜单栏</a></h2>
-<p>页面顶部的菜单栏提供了一些与书籍进行交互的图标。
-显示的图标取决于书籍生成时的设置。</p>
+<p>页面顶部的菜单栏提供了一些用于与书籍交互的图标。<br>显示的图标取决于生成书籍时的设置。</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>图标</th><th>描述</th></tr>
+<tr><th>图标</th><th>说明</th></tr>
 </thead>
 <tbody>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></span></td><td>打开和关闭章节列表的侧边栏。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M480.5 10.3L259.1 158c-29.1 19.4-47.6 50.9-50.6 85.3 62.3 12.8 111.4 61.9 124.3 124.3 34.5-3 65.9-21.5 85.3-50.6L565.7 95.5c6.7-10.1 10.3-21.9 10.3-34.1 0-33.9-27.5-61.4-61.4-61.4-12.1 0-24 3.6-34.1 10.3zM288 400c0-61.9-50.1-112-112-112S64 338.1 64 400c0 3.9 .2 7.8 .6 11.6 1.8 17.5-10.2 36.4-27.8 36.4L32 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0c61.9 0 112-50.1 112-112z"/></svg></span></td><td>打开一个拾色器以选择不同的主题颜色。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span></td><td>打开一个搜索栏以在书籍内搜索。</td></tr>
-<tr><td><i class=""></i></td><td>指示网页浏览器打印整本书。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></span></td><td>打开一个链接到托管书籍源代码的网站。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg></span></td><td>打开一个页面以直接编辑您当前阅读的页面的源代码。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></span></td><td>打开和关闭章节列表侧边栏。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M480.5 10.3L259.1 158c-29.1 19.4-47.6 50.9-50.6 85.3 62.3 12.8 111.4 61.9 124.3 124.3 34.5-3 65.9-21.5 85.3-50.6L565.7 95.5c6.7-10.1 10.3-21.9 10.3-34.1 0-33.9-27.5-61.4-61.4-61.4-12.1 0-24 3.6-34.1 10.3zM288 400c0-61.9-50.1-112-112-112S64 338.1 64 400c0 3.9 .2 7.8 .6 11.6 1.8 17.5-10.2 36.4-27.8 36.4L32 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0c61.9 0 112-50.1 112-112z"/></svg></span></td><td>打开选择器以选择其他颜色主题。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span></td><td>打开搜索栏以在书籍中搜索。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span></td><td>指示 Web 浏览器打印整本书。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></span></td><td>打开一个链接，指向托管本书源代码的网站。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg></span></td><td>打开一个页面，以直接编辑你当前正在阅读页面的源代码。</td></tr>
 </tbody>
 </table>
 </div>
 <p>点击菜单栏会将页面滚动到顶部。</p>
 <h2 id="搜索"><a class="header" href="#搜索">搜索</a></h2>
-<p>每本书都有内置的搜索系统。
-点击菜单栏中的搜索图标 <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span> 或按下 <kbd>/</kbd> 或 <kbd>S</kbd> 键会打开一个输入框以输入搜索词。
-输入一些词后，将实时显示匹配的章节和部分。</p>
-<p>点击任何结果会跳转到该部分。
-上箭头键和下箭头键可用于导航结果，按下 <kbd>Enter</kbd> 键会打开高亮的部分。</p>
-<p>加载搜索结果后，匹配的搜索词会在文本中高亮显示。
-点击高亮的词或按下 <kbd>Escape</kbd> 键会取消高亮。</p>
+<p>每本书都有内置的搜索系统。<br>按下菜单栏中的搜索图标 <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>，或按下键盘上的 <kbd>/</kbd> 或 <kbd>S</kbd> 键，会打开一个用于输入搜索词的输入框。<br>输入一些搜索词会实时显示匹配的章节和小节。</p>
+<p>点击任一结果都会跳转到对应小节。<br>可以使用上下箭头键在结果中导航，按回车键会打开高亮显示的小节。</p>
+<p>加载搜索结果后，匹配的搜索词会在文本中高亮显示。<br>点击高亮词语或按下 <kbd>Escape</kbd> 键会取消高亮。</p>
 <h2 id="代码块"><a class="header" href="#代码块">代码块</a></h2>
-<p>mdBook 书籍常用于编程项目，因此支持代码块的高亮显示。
-代码块可以包含多个用于与其进行交互的图标：</p>
+<p>mdBook 生成的书籍常用于编程项目，因此支持对代码块和示例进行高亮。<br>代码块可能包含几个不同的图标，用于与代码块交互：</p>
 <style>
 .light .table-wrapper .clip-button, .rust .table-wrapper .clip-button {
     --copy-button-filter: initial;
@@ -309,13 +303,13 @@ Cargo 使这 <em><strong>非常简单</strong></em>！</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>图标</th><th>描述</th></tr>
+<tr><th>图标</th><th>说明</th></tr>
 </thead>
 <tbody>
-<tr><td><i class="clip-button"></i></td><td>将代码块复制到您的本地剪贴板，以便粘贴到其他应用程序中。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></svg></span></td><td>对于 Rust 示例代码，这将执行示例代码并显示编译器输出（参见 <a href="#rust-playground">playground</a>）。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 80C222.8 80 169.2 109.6 128.1 147.7 89.6 183.5 63 226 49.4 256 63 286 89.6 328.5 128.1 364.3 169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256 513 226 486.4 183.5 447.9 147.7 406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1 3.3 7.9 3.3 16.7 0 24.6-14.9 35.7-46.2 87.7-93 131.1-47.1 43.7-111.8 80.6-192.6 80.6S142.5 443.2 95.4 399.4c-46.8-43.5-78.1-95.4-93-131.1-3.3-7.9-3.3-16.7 0-24.6 14.9-35.7 46.2-87.7 93-131.1zM288 336c44.2 0 80-35.8 80-80 0-29.6-16.1-55.5-40-69.3-1.4 59.7-49.6 107.9-109.3 109.3 13.8 23.9 39.7 40 69.3 40zm-79.6-88.4c2.5 .3 5 .4 7.6 .4 35.3 0 64-28.7 64-64 0-2.6-.2-5.1-.4-7.6-37.4 3.9-67.2 33.7-71.1 71.1zm45.6-115c10.8-3 22.2-4.5 33.9-4.5 8.8 0 17.5 .9 25.8 2.6 .3 .1 .5 .1 .8 .2 57.9 12.2 101.4 63.7 101.4 125.2 0 70.7-57.3 128-128 128-61.6 0-113-43.5-125.2-101.4-1.8-8.6-2.8-17.5-2.8-26.6 0-11 1.4-21.8 4-32 .2-.7 .3-1.3 .5-1.9 11.9-43.4 46.1-77.6 89.5-89.5z"/></svg></span></td><td>对于 Rust 示例代码，这将切换“隐藏”行的可见性。有时，较大的示例会隐藏不特别相关的行（参见 <a href="#hiding-code-lines">hiding code lines</a>）。</td></tr>
-<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z"/></svg></span></td><td>对于 <a href="#编辑器">editable code examples</a>，这将撤销所做的任何更改。</td></tr>
+<tr><td><i class="clip-button"></i></td><td>将代码块复制到你的本地剪贴板，以便粘贴到另一个应用程序中。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></svg></span></td><td>对于 Rust 代码示例，这会执行示例代码，并在示例下方显示编译器输出（参见 <a href="#rust-playground">试验场</a>）。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 80C222.8 80 169.2 109.6 128.1 147.7 89.6 183.5 63 226 49.4 256 63 286 89.6 328.5 128.1 364.3 169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256 513 226 486.4 183.5 447.9 147.7 406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1 3.3 7.9 3.3 16.7 0 24.6-14.9 35.7-46.2 87.7-93 131.1-47.1 43.7-111.8 80.6-192.6 80.6S142.5 443.2 95.4 399.4c-46.8-43.5-78.1-95.4-93-131.1-3.3-7.9-3.3-16.7 0-24.6 14.9-35.7 46.2-87.7 93-131.1zM288 336c44.2 0 80-35.8 80-80 0-29.6-16.1-55.5-40-69.3-1.4 59.7-49.6 107.9-109.3 109.3 13.8 23.9 39.7 40 69.3 40zm-79.6-88.4c2.5 .3 5 .4 7.6 .4 35.3 0 64-28.7 64-64 0-2.6-.2-5.1-.4-7.6-37.4 3.9-67.2 33.7-71.1 71.1zm45.6-115c10.8-3 22.2-4.5 33.9-4.5 8.8 0 17.5 .9 25.8 2.6 .3 .1 .5 .1 .8 .2 57.9 12.2 101.4 63.7 101.4 125.2 0 70.7-57.3 128-128 128-61.6 0-113-43.5-125.2-101.4-1.8-8.6-2.8-17.5-2.8-26.6 0-11 1.4-21.8 4-32 .2-.7 .3-1.3 .5-1.9 11.9-43.4 46.1-77.6 89.5-89.5z"/></svg></span></td><td>对于 Rust 代码示例，这会切换“隐藏”行的可见性。有时，较长的示例会隐藏与正在演示的内容特别不相关的行（参见 <a href="#hiding-code-lines">隐藏代码行</a>）。</td></tr>
+<tr><td><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z"/></svg></span></td><td>对于<a href="#编辑器">可编辑代码示例</a>，这会撤销你做出的任何更改。</td></tr>
 </tbody>
 </table>
 </div>
@@ -325,95 +319,95 @@ Cargo 使这 <em><strong>非常简单</strong></em>！</p>
 </span>println!("Hello, World!");
 <span class="boring">}</span></code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="创建一本书"><a class="header" href="#创建一本书">创建一本书</a></h1>
-<p>安装 <code>mdbook</code> 命令行工具后，您可以使用它来创建和渲染一本书。</p>
-<h2 id="初始化一本书"><a class="header" href="#初始化一本书">初始化一本书</a></h2>
-<p>使用 <code>mdbook init</code> 命令将为您创建一个新目录，其中包含一个空白的书，让您开始编写内容。
-给出您希望创建的目录名称：</p>
+<h1 id="创建书籍"><a class="header" href="#创建书籍">创建书籍</a></h1>
+<p>安装 <code>mdbook</code> 命令行工具后，你就可以使用它来创建和渲染书籍。</p>
+<h2 id="初始化书籍"><a class="header" href="#初始化书籍">初始化书籍</a></h2>
+<p><code>mdbook init</code> 命令会创建一个新目录，其中包含一本空书，供你开始使用。
+提供你想要创建的目录名称：</p>
 <pre><code class="language-sh">mdbook init my-first-book
 </code></pre>
-<p>在生成书籍之前，它会询问您一些问题。
-回答完问题后，您可以切换到新创建的书籍目录：</p>
+<p>在生成书籍之前，它会询问几个问题。
+回答问题后，你可以将当前目录切换到新书籍目录：</p>
 <pre><code class="language-sh">cd my-first-book
 </code></pre>
-<p>有许多方法可以渲染一本书，但最简单的方法之一是使用 <code>serve</code> 命令，该命令将构建您的书籍并启动本地Web服务器：</p>
+<p>渲染书籍有多种方式，但最简单的方法之一是使用 <code>serve</code> 命令，它会构建你的书籍并启动一个本地 Web 服务器：</p>
 <pre><code class="language-sh">mdbook serve --open
 </code></pre>
-<p>使用 <code>--open</code> 选项将打开默认的网络浏览器来查看您的新书。
-在您编辑书籍内容时，服务器可以继续运行，<code>mdbook</code> 将自动重建输出，并且会自动刷新您的网络浏览器。</p>
-<p>更多关于其他 <code>mdbook</code> 命令和命令行选项的信息，请参阅 <a href="#命令行工具">CLI 指南</a>。</p>
-<h2 id="书籍结构"><a class="header" href="#书籍结构">书籍结构</a></h2>
-<p>一本书是由定义其设置和布局的几个文件组成的。</p>
+<p><code>--open</code> 选项会打开你的默认网页浏览器来查看你的新书籍。
+即使你在编辑书籍内容时，也可以让服务器保持运行，<code>mdbook</code> 会自动重新构建输出<em>并</em>自动刷新你的网页浏览器。</p>
+<p>如需了解更多关于其他 <code>mdbook</code> 命令和命令行选项的信息，请查看 <a href="#命令行工具">命令行指南</a>。</p>
+<h2 id="书籍的结构"><a class="header" href="#书籍的结构">书籍的结构</a></h2>
+<p>书籍由若干文件构建，这些文件定义书籍的设置和布局。</p>
 <h3 id="booktoml"><a class="header" href="#booktoml"><code>book.toml</code></a></h3>
-<p>在您书籍的根目录下，有一个 <code>book.toml</code> 文件，其中包含用于描述如何构建您书籍的设置。
-这是使用 <a href="https://toml.io/">TOML 标记语言</a> 编写的。
-默认设置通常足够让您开始使用。
-当您对探索 mdBook 提供的更多功能和选项感兴趣时，请参阅 <a href="#配置">配置章节</a> 以获取更多详细信息。</p>
-<p>一个非常基础的 <code>book.toml</code> 文件可以非常简单：</p>
+<p>在书籍的根目录中，有一个 <code>book.toml</code> 文件，其中包含用于描述如何构建你的书籍的设置。
+它使用 <a href="https://toml.io/">TOML 标记语言</a> 编写。
+默认设置通常足以让你开始使用。
+如果你有兴趣探索 mdBook 提供的更多功能和选项，请查看 <a href="#配置">配置章节</a> 以了解更多详情。</p>
+<p>一个非常基本的 <code>book.toml</code> 可以简单如下：</p>
 <pre><code class="language-toml">[book]
-title = "我的第一本书"
+title = "My First Book"
 </code></pre>
 <h3 id="summarymd"><a class="header" href="#summarymd"><code>SUMMARY.md</code></a></h3>
-<p>书籍的下一个主要部分是位于 <code>src/SUMMARY.md</code> 的目录文件。
+<p>书籍的下一个主要部分是位于 <code>src/SUMMARY.md</code> 的摘要文件。
 该文件包含书籍中所有章节的列表。
-在可以查看一个章节之前，必须将其添加到此列表中。</p>
-<p>这里是一个具有几个章节的基本目录文件：</p>
-<pre><code class="language-md"># 目录
+在某个章节可以查看之前，必须将其添加到此列表中。</p>
+<p>下面是一个包含几个章节的基本摘要文件：</p>
+<pre><code class="language-md"># Summary
 
 [Introduction](README.md)
 
-- [我的第一个章节](my-first-chapter.md)
-- [嵌套示例](nested/README.md)
-    - [子章节](nested/sub-chapter.md)
+- [My First Chapter](my-first-chapter.md)
+- [Nested example](nested/README.md)
+    - [Sub-chapter](nested/sub-chapter.md)
 </code></pre>
-<p>尝试在您的编辑器中打开 <code>src/SUMMARY.md</code> 并添加几个章节。
-如果章节文件不存在，<code>mdbook</code> 将为您自动创建它们。</p>
-<p>有关目录文件的其他格式选项，请参阅 <a href="#summarymd-1">目录章节</a>。</p>
+<p>尝试在你的编辑器中打开 <code>src/SUMMARY.md</code>，并添加一些章节。
+如果任何章节文件不存在，<code>mdbook</code> 会为你自动创建它们。</p>
+<p>有关摘要文件其他格式选项的更多详情，请查看 <a href="#summarymd-1">摘要章节</a>。</p>
 <h3 id="源文件"><a class="header" href="#源文件">源文件</a></h3>
-<p>书籍的内容都包含在 <code>src</code> 目录中。
-每个章节是一个单独的 Markdown 文件。
-通常，每个章节以一级标题开头，标题为章节的名称。</p>
-<pre><code class="language-md"># 我的第一个章节
+<p>你的书籍的所有内容都包含在 <code>src</code> 目录中。
+每个章节都是一个单独的 Markdown 文件。
+通常，每个章节都以包含章节标题的一级标题开头。</p>
+<pre><code class="language-md"># My First Chapter
 
-在这里填写您的内容。
+Fill out your content here.
 </code></pre>
-<p>文件的确切布局由您决定。
-文件的组织将对应生成的 HTML 文件，因此请记住文件布局是每个章节 URL 的一部分。</p>
-<p>在 <code>mdbook serve</code> 命令运行时，您可以打开任何章节文件并开始编辑它们。
-每次保存文件时，<code>mdbook</code> 将重建书籍并刷新您的网络浏览器。</p>
-<p>有关章节内容格式的更多信息，请参阅 <a href="#markdown">Markdown 章节</a>。</p>
-<p><code>src</code> 目录中的所有其他文件将包含在输出中。
-因此，如果您有图片或其他静态文件，只需将它们包含在 <code>src</code> 目录的某个位置即可。</p>
+<p>文件的确切布局由你决定。
+文件的组织方式将与生成的 HTML 文件相对应，因此请记住，文件布局是每个章节 URL 的一部分。</p>
+<p>在 <code>mdbook serve</code> 命令运行时，你可以打开任意章节文件并开始编辑。
+每次你保存文件时，<code>mdbook</code> 都会重新构建书籍并刷新你的网页浏览器。</p>
+<p>请查看 <a href="#markdown">Markdown 章节</a> 以了解有关格式化章节内容的更多信息。</p>
+<p><code>src</code> 目录中的所有其他文件都将包含在输出中。
+因此，如果你有图片或其他静态文件，只需将它们放在 <code>src</code> 目录中的某个位置即可。</p>
 <h2 id="发布书籍"><a class="header" href="#发布书籍">发布书籍</a></h2>
-<p>一旦您编写完书籍，您可能希望将其托管在某个地方供他人查看。
+<p>写完书籍后，你可能希望将它托管在某个地方供他人查看。
 第一步是构建书籍的输出。
-这可以通过在 <code>book.toml</code> 文件所在目录中运行 <code>mdbook build</code> 命令来完成：</p>
+可以在包含 <code>book.toml</code> 文件的同一目录中使用 <code>mdbook build</code> 命令来完成：</p>
 <pre><code class="language-sh">mdbook build
 </code></pre>
-<p>这将生成一个名为 <code>book</code> 的目录，其中包含书籍的 HTML 内容。
-然后，您可以将此目录放置在任何网络服务器上进行托管。</p>
-<p>有关发布和部署的更多信息，请参阅 <a href="#在持续集成中运行-mdbook">持续集成章节</a> 以获取更多详细信息。</p>
+<p>这将生成一个名为 <code>book</code> 的目录，其中包含你的书籍的 HTML 内容。
+然后，你可以将此目录放在任何 Web 服务器上进行托管。</p>
+<p>有关发布和部署的更多信息，请查看 <a href="#在持续集成中运行-mdbook">持续集成章节</a> 以获取更多详情。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="命令行工具"><a class="header" href="#命令行工具">命令行工具</a></h1>
 <p><code>mdbook</code> 命令行工具用于创建和构建书籍。
-在安装了 <a href="#安装">mdbook</a> 后，您可以在终端中运行 <code>mdbook help</code> 命令来查看可用的命令。</p>
-<p>以下部分提供了有关不同命令的详细信息。</p>
+在你<a href="#安装">安装</a> <code>mdbook</code> 之后，可以在终端中运行 <code>mdbook help</code> 命令以查看可用命令。</p>
+<p>以下章节提供关于不同可用命令的详细信息。</p>
 <ul>
-<li><a href="#init-命令"><code>mdbook init &lt;目录&gt;</code></a> — 创建一个带有最少样板文件的新书籍。</li>
-<li><a href="#构建命令"><code>mdbook build</code></a> — 渲染书籍。</li>
-<li><a href="#watch-命令"><code>mdbook watch</code></a> — 源文件发生变化时重新构建书籍。</li>
-<li><a href="#serve-命令"><code>mdbook serve</code></a> — 运行一个 Web 服务器来查看书籍，并在发生变化时重新构建。</li>
-<li><a href="#测试命令"><code>mdbook test</code></a> — 测试 Rust 代码示例。</li>
+<li><a href="#init-命令"><code>mdbook init &lt;directory&gt;</code></a> — 创建一本包含最少样板内容的新书，以便开始使用。</li>
+<li><a href="#build-命令"><code>mdbook build</code></a> — 渲染书籍。</li>
+<li><a href="#watch-命令"><code>mdbook watch</code></a> — 每当源文件发生更改时重新构建书籍。</li>
+<li><a href="#serve-命令"><code>mdbook serve</code></a> — 运行 Web 服务器以查看书籍，并在发生更改时重新构建。</li>
+<li><a href="#test-命令"><code>mdbook test</code></a> — 测试 Rust 代码示例。</li>
 <li><a href="#clean-命令"><code>mdbook clean</code></a> — 删除渲染输出。</li>
 <li><a href="#completions-命令"><code>mdbook completions</code></a> — 支持 Shell 自动补全。</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="init-命令"><a class="header" href="#init-命令"><code>init</code> 命令</a></h1>
-<p>对于每个新书来说，有一些最基本的样板文件是相同的。为此，mdBook 包含了一个 <code>init</code> 命令。</p>
+<h1 id="init-命令"><a class="header" href="#init-命令">init 命令</a></h1>
+<p>有一些对于每本新书都相同的最小样板内容。mdBook 正是为此提供了 <code>init</code> 命令。</p>
 <p><code>init</code> 命令的使用方式如下：</p>
 <pre><code class="language-bash">mdbook init
 </code></pre>
-<p>首次使用 <code>init</code> 命令时，会为您创建一些文件：</p>
+<p>首次使用 <code>init</code> 命令时，会为你设置一些文件：</p>
 <pre><code class="language-bash">book-test/
 ├── book
 └── src
@@ -422,239 +416,250 @@ title = "我的第一本书"
 </code></pre>
 <ul>
 <li>
-<p><code>src</code> 目录是您编写书籍的地方，包含所有 Markdown 文件、配置文件等。</p>
+<p><code>src</code> 目录是你以 Markdown 编写本书的地方。它包含所有源文件、配置文件等。</p>
 </li>
 <li>
-<p><code>book</code> 目录是书籍的渲染输出目录，所有输出文件都准备好了，可以上传到服务器供读者查看。</p>
+<p><code>book</code> 目录是本书渲染输出的位置。所有输出都已准备好，可以上传到服务器供你的读者查看。</p>
 </li>
 <li>
-<p><code>SUMMARY.md</code> 是书籍的纲要，更详细的介绍见 <a href="#summarymd-1">另一个章节</a>。</p>
+<p><code>SUMMARY.md</code> 是本书的框架，并在 <a href="#summarymd-1">另一章</a> 中有更详细的讨论。</p>
 </li>
 </ul>
-<h4 id="小贴士从-summarymd-生成章节"><a class="header" href="#小贴士从-summarymd-生成章节">小贴士：从 SUMMARY.md 生成章节</a></h4>
-<p>当 <code>SUMMARY.md</code> 文件已经存在时，<code>init</code> 命令会先解析该文件，并根据 <code>SUMMARY.md</code> 中的路径生成缺失的文件。这允许您先构思整个书籍结构，然后让 mdBook 为您生成文件。</p>
+<h4 id="提示从-summarymd-生成章节"><a class="header" href="#提示从-summarymd-生成章节">提示：从 SUMMARY.md 生成章节</a></h4>
+<p>当 <code>SUMMARY.md</code> 文件已经存在时，<code>init</code> 命令会先解析它，并根据 <code>SUMMARY.md</code> 中使用路径生成缺失文件。这样你可以思考并创建整本书结构，然后让 mdBook 为你生成文件。</p>
 <h4 id="指定目录"><a class="header" href="#指定目录">指定目录</a></h4>
-<p><code>init</code> 命令可以接受一个目录作为参数，用作书籍的根目录而不是当前工作目录。</p>
+<p><code>init</code> 命令可以接受一个目录作为参数，用作本书根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook init path/to/book
 </code></pre>
 <h4 id="--theme"><a class="header" href="#--theme"><code>--theme</code></a></h4>
-<p>使用 <code>--theme</code> 标志时，默认主题将被复制到源目录中的 <code>theme</code> 目录下，您可以在此目录下进行修改。</p>
-<p>主题是选择性覆盖的，这意味着如果您不想覆盖某个特定文件，只需删除它，然后使用默认文件。</p>
+<p>当你使用 <code>--theme</code> 标志时，默认主题会复制到源目录中名为 <code>theme</code> 的目录，以便你可以修改它。</p>
+<p>主题会被选择性覆盖，这意味着如果你不想覆盖某个特定文件，只需删除它，就会使用默认文件。</p>
 <h4 id="--title"><a class="header" href="#--title"><code>--title</code></a></h4>
-<p>为书籍指定一个标题。如果没有提供，将会弹出一个交互式提示来询问标题。</p>
-<pre><code class="language-bash">mdbook init --title="我的精彩书籍"
+<p>为本书指定标题。如果未提供，交互式提示会询问标题。</p>
+<pre><code class="language-bash">mdbook init --title="my amazing book"
 </code></pre>
 <h4 id="--ignore"><a class="header" href="#--ignore"><code>--ignore</code></a></h4>
-<p>创建一个 <code>.gitignore</code> 文件，配置为忽略在 <a href="#构建命令">构建</a> 书籍时创建的 <code>book</code> 目录。如果不提供，将会弹出一个交互式提示来询问是否创建。</p>
+<p>创建一个已配置为在<a href="#build-命令">构建</a>本书时忽略生成的 <code>book</code> 目录的 <code>.gitignore</code> 文件。如果未提供，交互式提示会询问是否应创建该文件。</p>
 <pre><code class="language-bash">mdbook init --ignore=none
 </code></pre>
 <pre><code class="language-bash">mdbook init --ignore=git
 </code></pre>
 <h4 id="--force"><a class="header" href="#--force"><code>--force</code></a></h4>
-<p>跳过创建 <code>.gitignore</code> 和询问书籍标题的提示。</p>
+<p>跳过创建 <code>.gitignore</code> 和设置本书标题的提示。</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="构建命令"><a class="header" href="#构建命令">构建命令</a></h1>
-<p>构建命令用于渲染您的书籍：</p>
+<h1 id="build-命令"><a class="header" href="#build-命令">build 命令</a></h1>
+<p>build 命令用于渲染你的书籍：</p>
 <pre><code class="language-bash">mdbook build
 </code></pre>
-<p>它将尝试解析您的 <code>SUMMARY.md</code> 文件以了解书籍的结构并获取相应的文件。请注意，这也会创建 <code>SUMMARY.md</code> 中提到但尚未存在的文件。</p>
-<p>渲染输出将保持与源文件相同的目录结构，以便于管理。因此，大型书籍在渲染后仍然保持结构化。</p>
+<p>它将尝试解析你的 <code>SUMMARY.md</code> 文件以理解你的书籍结构并获取相应文件。请注意，这也会创建 <code>SUMMARY.md</code> 中提及但尚不存在的文件。</p>
+<p>为方便起见，渲染输出将保留与源文件相同的目录结构。因此，大型书籍在渲染后仍能保持结构清晰。</p>
 <h4 id="指定目录-1"><a class="header" href="#指定目录-1">指定目录</a></h4>
-<p><code>build</code> 命令可以接受一个目录作为参数，用作书籍的根目录而不是当前工作目录。</p>
+<p><code>build</code> 命令可以将目录作为参数，用于作为书籍根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook build path/to/book
 </code></pre>
 <h4 id="--open"><a class="header" href="#--open"><code>--open</code></a></h4>
-<p>使用 <code>--open</code> (<code>-o</code>) 标志时，mdbook 在构建完成后将在默认的网络浏览器中打开渲染的书籍。</p>
+<p>当你使用 <code>--open</code> (<code>-o</code>) 参数时，mdbook 将在构建完成后在默认 Web 浏览器中打开渲染后的书籍。</p>
 <h4 id="--dest-dir"><a class="header" href="#--dest-dir"><code>--dest-dir</code></a></h4>
-<p>使用 <code>--dest-dir</code> (<code>-d</code>) 选项可以更改书籍的输出目录。相对路径相对于当前目录解释。如果未指定，默认值为 <code>book.toml</code> 中 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你更改书籍的输出目录。相对路径将相对于当前目录进行解析。如果未指定，它将默认使用 <code>book.toml</code> 中 <code>build.build-dir</code> 键的值，或者使用 <code>./book</code>。</p>
 <hr>
-<p><em><strong>注意：</strong></em> <em>构建命令会将源目录中的所有文件（不包括扩展名为 <code>.md</code> 的文件）复制到构建目录中。</em></p>
+<p><em><strong>注意：</strong></em> <em>build 命令会将源目录中的所有文件（不包括扩展名为 <code>.md</code> 的文件）复制到构建目录中。</em></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="watch-命令"><a class="header" href="#watch-命令">watch 命令</a></h1>
-<p><code>watch</code> 命令在你希望每更改一个文件就重新渲染你的书时非常有用。你可以重复执行 <code>mdbook build</code> 来响应每次文件更改。但使用 <code>mdbook watch</code> 一次即可监视文件并在你修改文件时自动触发构建；这包括重新创建 <code>SUMMARY.md</code> 中仍然提及的已删除文件！</p>
+<p>当你希望书籍在每次文件更改时都进行渲染时，<code>watch</code> 命令非常有用。每次文件更改后，你都可以反复运行 <code>mdbook build</code>。但只需使用一次 <code>mdbook watch</code>，它便会监视你的文件，并在每次修改文件时自动触发构建；这也包括重新创建 <code>SUMMARY.md</code> 中仍被提及的已删除文件！</p>
 <h4 id="指定目录-2"><a class="header" href="#指定目录-2">指定目录</a></h4>
-<p><code>watch</code> 命令可以接受一个目录作为参数，用作书的根目录而不是当前工作目录。</p>
+<p><code>watch</code> 命令可以接受一个目录作为参数，以用作书籍的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook watch path/to/book
 </code></pre>
 <h4 id="--open-1"><a class="header" href="#--open-1"><code>--open</code></a></h4>
-<p>当你使用 <code>--open</code> (<code>-o</code>) 选项时，mdbook 会用默认的网页浏览器打开渲染后的书。</p>
+<p>使用 <code>--open</code> (<code>-o</code>) 选项时，mdbook 会在默认 Web 浏览器中打开已渲染的书籍。</p>
 <h4 id="--dest-dir-1"><a class="header" href="#--dest-dir-1"><code>--dest-dir</code></a></h4>
-<p>使用 <code>--dest-dir</code> (<code>-d</code>) 选项可以更改书的输出目录。相对路径相对于当前目录解释。如果没有指定，默认值为 <code>book.toml</code> 文件中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你更改书籍的输出目录。相对路径会相对于当前目录进行解释。如果未指定，则默认使用 <code>book.toml</code> 中 <code>build.build-dir</code> 键的值，或 <code>./book</code>。</p>
 <h4 id="--watcher"><a class="header" href="#--watcher"><code>--watcher</code></a></h4>
-<p>用于确定文件何时发生变化的不同后端。</p>
+<p>有不同的后端用于确定文件何时发生更改。</p>
 <ul>
-<li><code>poll</code>（默认）— 通过每秒扫描文件系统来检查文件修改。</li>
-<li><code>native</code> — 使用操作系统的原生设施在文件发生变化时接收通知。这可能具有较低的常量开销，但可能不如基于 <code>poll</code> 的监视器可靠。更多信息请参阅这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
+<li><code>poll</code>（默认值）— 通过每秒扫描文件系统来检查文件修改。</li>
+<li><code>native</code> — 使用操作系统的原生设施，在文件更改时接收通知。
+这可能会带来较少的持续开销，但可能不如基于 <code>poll</code> 的监视器可靠。有关更多信息，请参阅这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
 </ul>
 <h4 id="指定排除模式"><a class="header" href="#指定排除模式">指定排除模式</a></h4>
-<p><code>watch</code> 命令不会自动触发为 <code>book</code> 根目录中的 <code>.gitignore</code> 文件中列出的文件的构建。<code>.gitignore</code> 文件可以包含描述在 <a href="https://git-scm.com/docs/gitignore">gitignore 文档</a> 中的文件模式。这可以用于忽略一些编辑器创建的临时文件。</p>
-<p><em>注意：只使用 book 根目录中的 <code>.gitignore</code> 文件。不会使用全局的 <code>$HOME/.gitignore</code> 或父目录中的 <code>.gitignore</code> 文件。</em></p>
+<p><code>watch</code> 命令不会为书籍根目录下 <code>.gitignore</code> 文件中列出的文件自动触发构建。<code>.gitignore</code> 文件可以包含 <a href="https://git-scm.com/docs/gitignore">gitignore 文档</a>中描述的文件模式。这有助于忽略某些编辑器创建的临时文件。</p>
+<p><em>注意：仅使用书籍根目录中的 <code>.gitignore</code>。不会使用全局 <code>$HOME/.gitignore</code> 或父目录中的 <code>.gitignore</code> 文件。</em></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="serve-命令"><a class="header" href="#serve-命令">serve 命令</a></h1>
-<p><code>serve</code> 命令用于通过 HTTP 在 <code>localhost:3000</code> 预览书籍，默认情况下：</p>
+<p>serve 命令用于通过 HTTP 预览图书，默认地址为 <code>localhost:3000</code>：</p>
 <pre><code class="language-bash">mdbook serve
 </code></pre>
-<p><code>serve</code> 命令会监视书籍的 <code>src</code> 目录中的更改，每次更改时重建书籍并刷新客户端；这包括重新创建在 <code>SUMMARY.md</code> 中仍被提及的已删除文件！ 使用 websocket 连接触发客户端刷新。</p>
-<p><em><strong>注意：</strong></em> <code>serve</code> 命令用于测试书籍的 HTML 输出，而不是作为网站的完整 HTTP 服务器。</p>
+<p><code>serve</code> 命令会监视图书的 <code>src</code> 目录中的更改，并在每次更改时重新构建图书并刷新客户端；这包括重新创建仍在 <code>SUMMARY.md</code> 中提到的已删除文件！使用 websocket 连接触发客户端刷新。</p>
+<p><em><strong>注意：</strong></em> <em><code>serve</code> 命令用于测试图书的 HTML 输出，并非作为网站的完整 HTTP 服务器使用。</em></p>
 <h4 id="指定目录-3"><a class="header" href="#指定目录-3">指定目录</a></h4>
-<p><code>serve</code> 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录：</p>
+<p><code>serve</code> 命令可以将目录作为参数，以将其用作图书的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook serve path/to/book
 </code></pre>
 <h3 id="服务器选项"><a class="header" href="#服务器选项">服务器选项</a></h3>
-<p><code>serve</code> 命令的默认主机名为 <code>localhost</code>，端口默认为 <code>3000</code>。这两个选项都可以在命令行中指定：</p>
-<pre><code class="language-bash">mdbook serve path/to/book -p 8000 -n 127.0.0.1
+<p><code>serve</code> 的主机名默认值为 <code>localhost</code>，端口默认值为 <code>3000</code>。这两个选项均可在命令行中指定：</p>
+<pre><code class="language-bash">mdbook serve path/to/book -p 8000 -n 127.0.0.1 
 </code></pre>
 <h4 id="--open-2"><a class="header" href="#--open-2"><code>--open</code></a></h4>
-<p>使用 <code>--open</code> (<code>-o</code>) 标志时，mdbook 将在启动服务器后使用默认的网络浏览器打开书籍。</p>
+<p>使用 <code>--open</code> (<code>-o</code>) 标志时，mdbook 会在启动服务器后在默认 Web 浏览器中打开图书。</p>
 <h4 id="--dest-dir-2"><a class="header" href="#--dest-dir-2"><code>--dest-dir</code></a></h4>
-<p>使用 <code>--dest-dir</code> (<code>-d</code>) 选项可以更改书籍的输出目录。相对路径相对于当前目录进行解释。如果没有指定，默认为 <code>book.toml</code> 文件中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你更改图书的输出目录。相对路径会相对于当前目录进行解析。如果未指定，则默认为 <code>book.toml</code> 中 <code>build.build-dir</code> 键的值，或者默认为 <code>./book</code>。</p>
 <h4 id="--watcher-1"><a class="header" href="#--watcher-1"><code>--watcher</code></a></h4>
-<p>用于确定文件何时发生变化的不同后端。</p>
+<p>有不同的后端用于确定文件何时发生更改。</p>
 <ul>
-<li><code>poll</code>（默认）— 通过每秒扫描文件系统来检查文件修改。</li>
-<li><code>native</code> — 使用操作系统的原生设施在文件发生变化时接收通知。这可能具有较低的常量开销，但可能不如基于 <code>poll</code> 的监视器可靠。更多信息请参阅这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
+<li><code>poll</code>（默认值）— 通过每秒扫描文件系统来检查文件修改。</li>
+<li><code>native</code> — 使用操作系统的原生设施，在文件更改时接收通知。
+这可能会带来较少的持续开销，但可能不如基于 <code>poll</code> 的监视器可靠。有关更多信息，请参阅这些问题：<a href="https://github.com/rust-lang/mdBook/issues/383">#383</a> <a href="https://github.com/rust-lang/mdBook/issues/1441">#1441</a> <a href="https://github.com/rust-lang/mdBook/issues/1707">#1707</a> <a href="https://github.com/rust-lang/mdBook/issues/2035">#2035</a> <a href="https://github.com/rust-lang/mdBook/issues/2102">#2102</a></li>
 </ul>
 <h4 id="指定排除模式-1"><a class="header" href="#指定排除模式-1">指定排除模式</a></h4>
-<p><code>serve</code> 命令不会自动触发构建在书籍根目录的 <code>.gitignore</code> 文件中列出的文件。<code>.gitignore</code> 文件可以包含文件模式，描述参见 <a href="https://git-scm.com/docs/gitignore">gitignore 文档</a>。这可以用于忽略某些编辑器创建的临时文件。</p>
-<p><em><strong>注意：</strong></em> 只使用书籍根目录中的 <code>.gitignore</code> 文件。不使用全局 <code>$HOME/.gitignore</code> 或父目录中的 <code>.gitignore</code> 文件。</p>
+<p><code>serve</code> 命令不会为图书根目录中的 <code>.gitignore</code> 文件列出的文件自动触发构建。<code>.gitignore</code> 文件可能包含 <a href="https://git-scm.com/docs/gitignore">gitignore 文档</a>中描述的文件模式。这对于忽略某些编辑器创建的临时文件可能很有用。</p>
+<p><em><strong>注意：</strong></em> <em>仅使用图书根目录中的 <code>.gitignore</code>。不会使用全局 <code>$HOME/.gitignore</code> 或父目录中的 <code>.gitignore</code> 文件。</em></p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="测试命令"><a class="header" href="#测试命令">测试命令</a></h1>
-<p>在编写书籍时，有时需要自动化一些测试。例如，《The Rust 编程书》中包含了许多可能会过时的代码示例，因此能够自动测试这些代码示例非常重要。</p>
-<p>mdBook 支持一个 <code>test</code> 命令，它会运行书中的所有测试。目前仅支持 Rust 测试。</p>
-<h4 id="禁用代码块测试"><a class="header" href="#禁用代码块测试">禁用代码块测试</a></h4>
-<p>rustdoc 不会对包含 <code>ignore</code> 属性的代码块进行测试：</p>
+<h1 id="test-命令"><a class="header" href="#test-命令">test 命令</a></h1>
+<p>在编写书籍时，你有时需要自动化某些测试。例如，
+<a href="https://doc.rust-lang.org/stable/book/">Rust 程序设计书</a> 使用了许多代码示例，这些示例可能会过时。因此，能够自动测试这些代码示例对他们来说非常重要。</p>
+<p>mdBook 支持 <code>test</code> 命令，该命令会在书籍中运行所有可用的测试。
+目前，仅支持 Rust 测试。</p>
+<h4 id="在代码块中禁用测试"><a class="header" href="#在代码块中禁用测试">在代码块中禁用测试</a></h4>
+<p>rustdoc 不会测试包含 <code>ignore</code> 属性的代码块：</p>
 <pre><code>```rust,ignore
 fn main() {}
 ```
 </code></pre>
-<p>rustdoc 也不会对指定语言不是 Rust 的代码块进行测试：</p>
+<p>rustdoc 也不会测试指定除 Rust 之外其他语言的代码块：</p>
 <pre><code>```markdown
 **Foo**: _bar_
 ```
 </code></pre>
-<p>rustdoc 会对未指定语言的代码块进行测试：</p>
+<p>rustdoc <em>确实</em>会测试未指定语言的代码块：</p>
 <pre><code>```
-这将导致一个错误！
+This is going to cause an error!
 ```
 </code></pre>
 <h4 id="指定目录-4"><a class="header" href="#指定目录-4">指定目录</a></h4>
-<p><code>test</code> 命令可以接受一个目录作为参数，作为书的根目录而不是当前工作目录。</p>
+<p><code>test</code> 命令可以接受一个目录作为参数，用来替代当前工作目录，作为书籍的根目录。</p>
 <pre><code class="language-bash">mdbook test path/to/book
 </code></pre>
 <h4 id="--library-path"><a class="header" href="#--library-path"><code>--library-path</code></a></h4>
-<p><code>--library-path</code> (<code>-L</code>) 选项允许您将目录添加到 <code>rustdoc</code> 在构建和测试示例时使用的库搜索路径中。可以通过多个选项（<code>-L foo -L bar</code>）或逗号分隔列表（<code>-L foo,bar</code>）指定多个目录。路径应指向 Cargo <a href="https://doc.rust-lang.org/cargo/guide/build-cache.html">构建缓存</a> <code>deps</code> 目录，该目录包含您的项目的构建输出。例如，如果您的 Rust 项目的书籍位于名为 <code>my-book</code> 的目录中，则以下命令在运行 <code>test</code> 时会包含该包的依赖项：</p>
+<p><code>--library-path</code> (<code>-L</code>) 选项允许你将目录添加到 <code>rustdoc</code> 在构建和测试示例时使用的库搜索路径。
+可以通过多个选项（<code>-L foo -L bar</code>）或以逗号分隔的列表（<code>-L foo,bar</code>）指定多个目录。
+路径应指向 Cargo 的<a href="https://doc.rust-lang.org/cargo/guide/build-cache.html">构建缓存</a> <code>deps</code> 目录，该目录包含项目的构建输出。例如，如果你的 Rust 项目的书籍位于名为 <code>my-book</code> 的目录中，以下命令会在运行 <code>test</code> 时包含 crate 的依赖项：</p>
 <pre><code class="language-shell">mdbook test my-book -L target/debug/deps/
 </code></pre>
-<p>有关更多信息，请参阅 <code>rustdoc</code> 命令行 <a href="https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies">文档</a>。</p>
+<p>有关更多信息，请参阅 <code>rustdoc</code> 命令行的<a href="https://doc.rust-lang.org/rustdoc/command-line-arguments.html#-l--library-path-where-to-look-for-dependencies">文档</a>。</p>
 <h4 id="--chapter"><a class="header" href="#--chapter"><code>--chapter</code></a></h4>
-<p><code>--chapter</code> (<code>-c</code>) 选项允许您使用章节名或相对路径测试书中的特定章节。</p>
+<p><code>--chapter</code> (<code>-c</code>) 选项允许你使用章节名称或相对路径来测试书籍的特定章节。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="clean-命令"><a class="header" href="#clean-命令">clean 命令</a></h1>
-<p>clean 命令用于删除生成的书籍及其任何其他构建产物。</p>
+<p>clean 命令用于删除生成的书籍以及任何其他构建产物。</p>
 <pre><code class="language-bash">mdbook clean
 </code></pre>
 <h4 id="指定目录-5"><a class="header" href="#指定目录-5">指定目录</a></h4>
-<p><code>clean</code> 命令可以接受一个目录作为参数，用作书籍的根目录，而不是当前工作目录。</p>
+<p><code>clean</code> 命令可以接受一个目录作为参数，将其用作书籍的根目录，而不是当前工作目录。</p>
 <pre><code class="language-bash">mdbook clean path/to/book
 </code></pre>
 <h4 id="--dest-dir-3"><a class="header" href="#--dest-dir-3"><code>--dest-dir</code></a></h4>
-<p><code>--dest-dir</code> (<code>-d</code>) 选项允许你覆盖书籍的输出目录，该目录将被此命令删除。相对路径相对于当前目录解释。如果未指定，默认值为 <code>book.toml</code> 文件中的 <code>build.build-dir</code> 键的值，或者为 <code>./book</code>。</p>
+<p><code>--dest-dir</code>（<code>-d</code>）选项允许你覆盖书籍的输出目录，该目录将会被此命令删除。相对路径相对于当前目录进行解释。如果未指定，则默认使用 <code>book.toml</code> 中 <code>build.build-dir</code> 键的值，或默认使用 <code>./book</code>。</p>
 <pre><code class="language-bash">mdbook clean --dest-dir=path/to/book
 </code></pre>
 <p><code>path/to/book</code> 可以是绝对路径或相对路径。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="completions-命令"><a class="header" href="#completions-命令">completions 命令</a></h1>
-<p>completions 命令用于为一些常见的 shell 生成自动补全脚本。
-这意味着当你在 shell 中输入 <code>mdbook</code> 并按下自动补全键（通常是 Tab 键）时，它会显示有效的选项或完成部分输入。</p>
-<p>首先需要为你的 shell 安装自动补全脚本：</p>
+<p><code>completions</code> 命令用于为一些常见的 shell 生成自动补全。<br>这意味着当你在 shell 中输入 <code>mdbook</code> 时，可以按下 shell 的自动补全键（通常是 Tab 键），然后它可能会显示有效的选项，或补全已输入的部分内容。</p>
+<p>首先需要为你的 shell 安装这些自动补全：</p>
 <pre><code class="language-bash"># bash
 mdbook completions bash &gt; ~/.local/share/bash-completion/completions/mdbook
 # oh-my-zsh
 mdbook completions zsh &gt; ~/.oh-my-zsh/completions/_mdbook
 autoload -U compinit &amp;&amp; compinit
 </code></pre>
-<p>该命令会为给定的 shell 打印一个补全脚本。
-运行 <code>mdbook completions --help</code> 查看支持的 shell 列表。</p>
-<p>将补全脚本放置的位置取决于你使用的 shell 和操作系统。
-请查阅你的 shell 文档以获取更多关于放置脚本位置的信息。</p>
+<p>该命令会为指定的 shell 打印一个自动补全脚本。<br>运行 <code>mdbook completions --help</code> 可以查看支持的 shell 列表。</p>
+<p>自动补全脚本应放置的位置取决于你使用的 shell 以及你的操作系统。<br>请查阅 shell 的文档，以获取有关脚本放置位置的更多信息。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="格式"><a class="header" href="#格式">格式</a></h1>
-<p>在此部分您将学习如何：</p>
+<p>在本节中，你将学习如何：</p>
 <ul>
-<li>正确地构建您的书</li>
-<li>格式化您的 <code>SUMMARY.md</code> 文件</li>
-<li>使用 <code>book.toml</code> 配置您的书</li>
-<li>自定义您的主题</li>
+<li>正确组织你的书籍结构</li>
+<li>格式化 <code>SUMMARY.md</code> 文件</li>
+<li>使用 <code>book.toml</code> 配置你的书籍</li>
+<li>自定义主题</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="summarymd-1"><a class="header" href="#summarymd-1">SUMMARY.md</a></h1>
-<p>摘要文件由 mdBook 使用，以确定要包含哪些章节、章节的顺序、层次结构以及源文件的位置。没有这个文件，就无法生成书籍。</p>
-<p>此 Markdown 文件必须命名为 <code>SUMMARY.md</code>。其格式非常严格，必须遵循以下结构，以便于解析。任何未在下面指定的元素（无论是格式还是文本），可能会被忽略，或者在尝试构建书籍时可能会导致错误。</p>
+<p>摘要文件用于让 mdBook 知道应包含哪些章节、它们应按什么顺序出现、层级结构如何，以及源文件位于何处。没有此文件，就不会生成书籍。</p>
+<p>此 Markdown 文件必须命名为 <code>SUMMARY.md</code>。它的格式非常严格，并且必须遵循以下列出的结构，以便易于解析。以下未指定的任何元素，无论是格式还是文本，很可能最多被忽略，或者在尝试构建书籍时可能导致错误。</p>
 <h3 id="结构"><a class="header" href="#结构">结构</a></h3>
 <ol>
 <li>
-<p><em><strong>标题</strong></em> - 尽管是可选的，但通常会在文件开头加上一个标题，通常为 <code class="language-markdown"># Summary</code>。不过，解析器会忽略这个标题，因此可以省略。</p>
+<p><em><strong>标题</strong></em> - 虽然可选，但常见做法是以标题开头，通常使用 <code class="language-markdown"># Summary</code>。不过解析器会忽略这一点，因此可以省略。</p>
 <pre><code class="language-markdown"># Summary
 </code></pre>
 </li>
 <li>
-<p><em><strong>前缀章节</strong></em> - 在主要编号章节之前，可以添加前缀章节，这些章节不会编号。这在编写序言、介绍等部分时非常有用。不过，前缀章节有一些约束：前缀章节不能嵌套，所有前缀章节都应位于根级别；一旦添加了编号章节，就不能再添加前缀章节。</p>
-<pre><code class="language-markdown">[一个前缀章节](relative/path/to/markdown.md)
+<p><em><strong>前缀章节</strong></em> - 在主要的编号章节之前，可以添加不会被编号的前缀章节。这对于前言、引言等很有用。不过，存在一些约束：前缀章节不能嵌套；它们都应位于根层级。一旦添加了编号章节，就不能再添加前缀章节。</p>
+<pre><code class="language-markdown">[A Prefix Chapter](relative/path/to/markdown.md)
 
-- [第一章](relative/path/to/markdown2.md)
+- [First Chapter](relative/path/to/markdown2.md)
 </code></pre>
 </li>
 <li>
 <p><em><strong>部分标题</strong></em> -
-一级标题可以作为后续编号章节的标题。这可以用于逻辑上分离书籍的不同部分。部分标题是可选的，编号章节可以分为任意多的部分。部分标题必须是 h1 标题（一个 <code>#</code>），其他级别的标题会被忽略。</p>
-<pre><code class="language-markdown"># 我的部分标题
+一级标题可用作随后编号章节的标题。这可用于在逻辑上分隔书的不同部分。
+标题渲染为不可点击文本。
+标题是可选的，编号章节可以按需要拆分为任意数量的部分。
+部分标题必须是 h1 标题（一个 <code>#</code>），其他标题层级会被忽略。</p>
+<pre><code class="language-markdown"># My Part Title
 
-- [第一章](relative/path/to/markdown.md)
+- [First Chapter](relative/path/to/markdown.md)
 </code></pre>
 </li>
 <li>
-<p><em><strong>编号章节</strong></em> - 编号章节是书籍的主要内容，并且可以嵌套，形成层次结构（章节、子章节等）。</p>
-<pre><code class="language-markdown"># 部分标题
+<p><em><strong>编号章节</strong></em> - 编号章节概述书的主要内容，并且可以嵌套，从而形成良好的层级结构
+（章节、子章节等）。</p>
+<pre><code class="language-markdown"># Title of Part
 
-- [第一章](relative/path/to/markdown.md)
-- [第二章](relative/path/to/markdown2.md)
-   - [子章节](relative/path/to/markdown3.md)
+- [First Chapter](relative/path/to/markdown.md)
+- [Second Chapter](relative/path/to/markdown2.md)
+   - [Sub Chapter](relative/path/to/markdown3.md)
 
-# 另一部分标题
+# Title of Another Part
 
-- [另一章](relative/path/to/markdown4.md)
+- [Another Chapter](relative/path/to/markdown4.md)
 </code></pre>
 <p>编号章节可以用 <code>-</code> 或 <code>*</code> 表示（不要混用分隔符）。</p>
 </li>
 <li>
-<p><em><strong>后缀章节</strong></em> - 和前缀章节类似，后缀章节是未编号的，但它们出现在编号章节之后。</p>
-<pre><code class="language-markdown">- [最后一章](relative/path/to/markdown.md)
+<p><em><strong>后缀章节</strong></em> - 与前缀章节类似，后缀章节不编号，但位于编号章节之后。</p>
+<pre><code class="language-markdown">- [Last Chapter](relative/path/to/markdown.md)
 
-[后缀章节标题](relative/path/to/markdown2.md)
+[Title of Suffix Chapter](relative/path/to/markdown2.md)
 </code></pre>
 </li>
 <li>
-<p><em><strong>草稿章节</strong></em> - 草稿章节是没有文件和内容的章节。草稿章节的目的是标示尚未编写的内容。或者，在书籍结构尚未确定时，避免创建文件。草稿章节在 HTML 渲染器中会显示为禁用的链接，在目录中显示为不可点击的链接。草稿章节的编写方式与普通章节相同，但不需要写文件路径。</p>
-<pre><code class="language-markdown">- [草稿章节]()
+<p><em><strong>草稿章节</strong></em> - 草稿章节是没有文件因而没有内容的章节。
+草稿章节的目的是标示将来仍要编写的章节。
+或者，当仍在规划书的结构、频繁调整书的结构时，可用于避免创建文件。
+在 HTML 渲染器中，草稿章节会在目录中渲染为禁用链接，正如你在左侧目录中看到的下一章。
+草稿章节的书写方式与普通章节相同，但不写文件路径。</p>
+<pre><code class="language-markdown">- [Draft Chapter]()
 </code></pre>
 </li>
 <li>
-<p><em><strong>分隔符</strong></em> - 分隔符可以在任何其他元素之前、之间或之后添加。它们会在生成的目录中生成一条 HTML 格式的线。分隔符是一行仅包含至少三个连字符的线：<code>---</code>。</p>
-<pre><code class="language-markdown"># 我的部分标题
+<p><em><strong>分隔符</strong></em> - 分隔符可以添加在任何其他元素之前、之间或之后。它们会在生成的目录中形成一条由 HTML 渲染出的行。分隔符是一行仅包含连字符且至少有三个连字符的行：<code>---</code>。</p>
+<pre><code class="language-markdown"># My Part Title
 
-[一个前缀章节](relative/path/to/markdown.md)
+[A Prefix Chapter](relative/path/to/markdown.md)
 
 ---
 
-- [第一章](relative/path/to/markdown2.md)
+- [First Chapter](relative/path/to/markdown2.md)
 </code></pre>
 </li>
 </ol>
 <h3 id="示例"><a class="header" href="#示例">示例</a></h3>
-<p>以下是此指南的 <code>SUMMARY.md</code> 文件的 Markdown 源代码，右侧显示了生成的目录。</p>
-<pre><code class="language-markdown"># 概览
+<p>下面是本指南 <code>SUMMARY.md</code> 的 Markdown 源文件，以及渲染到左侧的目录。</p>
+<pre><code class="language-markdown"># 摘要
 
-[Introduction](README.md)
+[简介](README.md)
 
 # 用户指南
 
@@ -676,8 +681,8 @@ autoload -U compinit &amp;&amp; compinit
     - [SUMMARY.md](format/summary.md)
         - [草稿章节]()
     - [配置](format/configuration/README.md)
-        - [通用](format/configuration/general.md)
-        - [预处理器](format/configuration/preprocessors.md)
+        - [常规](format/configuration/general.md)
+        - [预处理程序](format/configuration/preprocessors.md)
         - [渲染器](format/configuration/renderers.md)
         - [环境变量](format/configuration/environment-variables.md)
     - [主题](format/theme/README.md)
@@ -686,12 +691,12 @@ autoload -U compinit &amp;&amp; compinit
         - [编辑器](format/theme/editor.md)
         - [自定义字体](format/theme/fonts.md)
     - [MathJax 支持](format/mathjax.md)
-    - [mdBook 特定功能](format/mdbook.md)
+    - [mdBook 特有功能](format/mdbook.md)
     - [Markdown](format/markdown.md)
 - [持续集成](continuous-integration.md)
-- [开发者文档](for_developers/README.md)
-    - [预处理器](for_developers/preprocessors.md)
-    - [替代后端](for_developers/backends.md)
+- [开发者指南](for_developers/README.md)
+    - [预处理程序](for_developers/preprocessors.md)
+    - [备选后端](for_developers/backends.md)
 
 -----------
 
@@ -699,21 +704,21 @@ autoload -U compinit &amp;&amp; compinit
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="配置"><a class="header" href="#配置">配置</a></h1>
-<p>本节详细介绍了在 <em><strong>book.toml</strong></em> 中可用的配置选项：</p>
+<p>本节详细说明 <em><strong>book.toml</strong></em> 中可用的配置选项：</p>
 <ul>
-<li><strong>[通用]</strong> 配置，包括 <code>book</code>、<code>rust</code>、<code>build</code> 等部分</li>
-<li><strong>[预处理器]</strong> 配置，默认和自定义书籍预处理器</li>
-<li><strong>[渲染器]</strong> 配置，包括 HTML、Markdown 和自定义渲染器</li>
-<li><strong>[环境变量]</strong> 配置，用于通过环境变量覆盖配置选项</li>
+<li><strong><a href="#通用配置">常规</a></strong> 配置，包括 <code>book</code>、<code>rust</code>、<code>build</code> 部分</li>
+<li><strong><a href="#配置预处理器">预处理器</a></strong> 配置，用于默认和自定义书籍预处理器</li>
+<li><strong><a href="#配置渲染器">渲染器</a></strong> 配置，用于 HTML、Markdown 和自定义渲染器</li>
+<li><strong><a href="#环境变量">环境变量</a></strong> 配置，用于在环境中覆盖配置选项</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="通用配置"><a class="header" href="#通用配置">通用配置</a></h1>
-<p>您可以在 <em><strong>book.toml</strong></em> 文件中配置您的书的参数。</p>
-<p>以下是一个 <em><strong>book.toml</strong></em> 文件的示例：</p>
+<p>你可以在 <em><strong>book.toml</strong></em> 文件中配置你的书籍参数。</p>
+<p>以下是一个 <em><strong>book.toml</strong></em> 文件可能的样子：</p>
 <pre><code class="language-toml">[book]
-title = "示例书籍"
+title = "Example book"
 authors = ["John Doe"]
-description = "示例书籍涵盖了示例内容。"
+description = "The example book covers examples."
 
 [rust]
 edition = "2018"
@@ -733,120 +738,121 @@ additional-css = ["custom.css"]
 limit-results = 15
 </code></pre>
 <h2 id="支持的配置选项"><a class="header" href="#支持的配置选项">支持的配置选项</a></h2>
-<p>需要注意的是，配置文件中指定的任何相对路径始终相对于配置文件所在的书籍根目录。</p>
+<p>需要注意的是，配置文件中指定的<strong>任何</strong>相对路径都将始终相对于配置文件所在的书籍根目录进行解析。</p>
 <h3 id="通用元数据"><a class="header" href="#通用元数据">通用元数据</a></h3>
-<p>这些是关于您书籍的一般信息。</p>
+<p>这是关于你的书籍的一般信息。</p>
 <ul>
-<li><strong>title:</strong> 书籍的标题</li>
+<li><strong>title:</strong> 书籍标题</li>
 <li><strong>authors:</strong> 书籍的作者</li>
-<li><strong>description:</strong> 书籍的描述，该描述将作为元信息添加到每个页面的 html <code>&lt;head&gt;</code> 中</li>
-<li><strong>src:</strong> 默认情况下，源目录位于根文件夹下的 <code>src</code> 目录中。但可以通过配置文件中的 <code>src</code> 键进行配置。</li>
-<li><strong>language:</strong> 书籍的主要语言，用于作为 <code>&lt;html lang="en"&gt;</code> 语言属性。这还用于确定书籍中的文本方向（RTL，LTR）。</li>
-<li><strong>text-direction:</strong> 书籍中的文本方向：左对齐（LTR）或右对齐（RTL）。可能值：<code>ltr</code>，<code>rtl</code>。未指定时，文本方向将根据书籍的 <code>language</code> 属性确定。</li>
-<li><strong>logo:</strong> 导航栏顶部显示的徽标的路径，相对于 <code>&lt;book_root&gt;/&lt;src&gt;/</code>。</li>
+<li><strong>description:</strong> 书籍描述，会作为元信息添加到每个页面的 HTML <code>&lt;head&gt;</code> 中</li>
+<li><strong>src:</strong> 默认情况下，源目录位于根目录下的名为 <code>src</code> 的目录中。但你可以通过配置文件中的 <code>src</code> 键进行配置。</li>
+<li><strong>language:</strong> 书籍的主要语言，例如用于 <code>&lt;html lang="en"&gt;</code> 这样的语言属性。该值还用于推导书籍内的文本方向（RTL、LTR）。</li>
+<li><strong>text-direction</strong>: 书籍中的文本方向：从左到右（LTR）或从右到左（RTL）。可能值：<code>ltr</code>、<code>rtl</code>。如果未指定，则根据书籍的 <code>language</code> 属性推导文本方向。</li>
+<li><strong>logo:</strong> 在导航栏顶部显示的图片的路径，相对于 <code>&lt;book_root&gt;/&lt;src&gt;/</code>。</li>
 </ul>
 <p><strong>book.toml</strong></p>
 <pre><code class="language-toml">[book]
-title = "示例书籍"
+title = "Example book"
 authors = ["John Doe", "Jane Doe"]
-description = "示例书籍涵盖了示例内容。"
-src = "my-src"  # 源文件位于 `root/my-src` 目录中
+description = "The example book covers examples."
+src = "my-src"  # the source files will be found in `root/my-src` instead of `root/src`
 language = "en"
 text-direction = "ltr"
-logo = "static/logo.svg"  # 徽标位于 `root/my-src/static/logo.svg`
+logo = "static/logo.svg"  # logo lives at `root/my-src/static/logo.svg`
 </code></pre>
 <h3 id="rust-选项"><a class="header" href="#rust-选项">Rust 选项</a></h3>
-<p>与运行测试和代码片段集成相关的 Rust 语言选项。</p>
+<p>与运行测试和代码实验场集成相关的 Rust 语言选项。</p>
 <pre><code class="language-toml">[rust]
-edition = "2015"   # 代码片段的默认版本
+edition = "2015"   # the default edition for code blocks
 </code></pre>
 <ul>
 <li>
-<p><strong>edition</strong>: 代码片段的默认 Rust 版本。默认值为 <code>"2015"</code>。可以通过 <code>edition2015</code>，<code>edition2018</code>，<code>edition2021</code> 或 <code>edition2024</code> 注解来控制个别代码块，例如：</p>
+<p><strong>edition</strong>: 代码片段默认使用的 Rust 版次。默认为 <code>"2015"</code>。可以通过 <code>edition2015</code>、<code>edition2018</code>、<code>edition2021</code> 或 <code>edition2024</code> 标注来控制单个代码块，例如：</p>
 <pre><code class="language-text">```rust,edition2015
-// 仅在 2015 版本中工作。
+// This only works in 2015.
 let try = true;
 ```
 </code></pre>
 </li>
 </ul>
 <h3 id="构建选项"><a class="header" href="#构建选项">构建选项</a></h3>
-<p>这控制书籍的构建过程。</p>
+<p>用于控制你的书籍的构建过程。</p>
 <pre><code class="language-toml">[build]
-build-dir = "book"                # 输出文件所在的目录
-create-missing = true             # 是否创建缺失的页面
-use-default-preprocessors = true  # 使用默认预处理器
-extra-watch-dirs = []             # 监视触发构建的目录
-ignore = []                       # 构建时忽略的模式
+build-dir = "book"                # the directory where the output is placed
+create-missing = true             # whether or not to create missing pages
+use-default-preprocessors = true  # use the default preprocessors
+extra-watch-dirs = []             # directories to watch for triggering builds
+ignore = []                       # globs to ignore when building
 </code></pre>
 <ul>
 <li>
-<p><strong>build-dir:</strong> 构建完成后放置渲染书籍的目录。默认情况下，这是书籍根目录中的 <code>book/</code> 目录。
-可以通过 <code>--dest-dir</code> 命令行选项覆盖此设置。</p>
+<p><strong>build-dir:</strong> 用于放置渲染后的书籍的目录。默认情况下，这是书籍根目录中的 <code>book/</code>。可以使用 <code>--dest-dir</code> 命令行选项覆盖。</p>
 </li>
 <li>
-<p><strong>create-missing:</strong> 默认情况下，如果在 <code>SUMMARY.md</code> 中指定的任何缺失文件在构建书籍时将被创建（即 <code>create-missing = true</code>）。如果设置为 <code>false</code>，则构建过程将在任何文件不存在时退出。</p>
+<p><strong>create-missing:</strong> 默认情况下，<code>SUMMARY.md</code> 中指定的任何缺失文件都会在构建书籍时创建（即 <code>create-missing = true</code>）。如果设置为 <code>false</code>，则当有文件不存在时，构建过程会退出并报错。</p>
 </li>
 <li>
-<p><strong>use-default-preprocessors:</strong> 通过将此选项设置为 <code>false</code> 禁用默认预处理器（如 <code>links</code> 和 <code>index</code>）。</p>
-<p>如果您在配置表中声明了相同的预处理器，它们将运行。</p>
+<p><strong>use-default-preprocessors:</strong> 将该选项设置为 <code>false</code>，即可禁用默认预处理器（<code>links</code> 和 <code>index</code>）。</p>
+<p>如果你通过各自的配置表声明了相同和/或其他预处理器，则会改为运行这些预处理器。</p>
 <ul>
-<li>为了清晰起见，没有预处理器配置时，将运行默认的 <code>links</code> 和 <code>index</code>。</li>
-<li>设置 <code>use-default-preprocessors = false</code> 将禁用默认预处理器的运行。</li>
-<li>添加 <code>[preprocessor.links]</code> 等，将确保无论 <code>use-default-preprocessors</code> 如何，<code>links</code> 都将运行。</li>
+<li>为了便于理解，在没有预处理器配置的情况下，默认会运行 <code>links</code> 和 <code>index</code>。</li>
+<li>设置 <code>use-default-preprocessors = false</code> 会禁用这些默认预处理器的运行。</li>
+<li>例如，添加 <code>[preprocessor.links]</code> 会确保，无论 <code>use-default-preprocessors</code> 如何设置，<code>links</code> 都会运行。</li>
 </ul>
 </li>
 <li>
-<p><strong>extra-watch-dirs</strong>: 在 <code>watch</code> 和 <code>serve</code> 命令中监视的路径列表。这些目录下的文件更改将触发重新构建。如果书籍依赖于 <code>src</code> 目录之外的文件，则很有用。</p>
+<p><strong>extra-watch-dirs</strong>: 一组路径，在 <code>watch</code> 和 <code>serve</code> 命令中会监视这些目录。这些目录下的文件发生变化时将触发重新构建。如果你的书籍依赖于其 <code>src</code> 目录之外的文件，这会很有用。</p>
 </li>
 <li>
-<p><strong>ignore</strong>: 在从源目录复制文件到书籍输出目录时忽略的模式列表。所有模式都将根据 <code>[book]</code> 配置中的源目录（默认为 <code>src/</code>）进行前缀处理。<code>mdbook</code> 将在模式无效时引发错误。</p>
+<p><strong>ignore</strong>: 一组通配符模式，在将文件从源目录复制到书籍输出目录时会被忽略。所有通配符模式都会在拼接上 <code>[book]</code> 配置中指定的源目录（默认 <code>src/</code>）之后，再被解释。如果某个通配符模式无效，<code>mdbook</code> 会引发致命错误。</p>
 </li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="配置预处理器"><a class="header" href="#配置预处理器">配置预处理器</a></h1>
-<p>预处理器是可以在渲染器处理之前修改原始 Markdown 源代码的扩展。</p>
-<p>以下内置预处理器默认启用：</p>
+<p>预处理器是扩展，可在原始 Markdown 源代码发送到渲染器之前对其进行修改。</p>
+<p>以下预处理器为内置预处理器，并默认包含：</p>
 <ul>
-<li><code>links</code>: 在章节中扩展 <code>{{ #playground }}</code>、<code>{{ #include }}</code> 和 <code>{{ #rustdoc_include }}</code> 模板助手，以包含文件的内容。
-详见<a href="#including-files">包含文件</a>。</li>
-<li><code>index</code>: 将所有名为 <code>README.md</code> 的章节文件转换为 <code>index.md</code>。也就是说，所有 <code>README.md</code> 文件会被渲染为书中的索引文件 <code>index.html</code>。</li>
+<li><code>links</code>：展开章节中的 <code>{{ #playground }}</code>、<code>{{ #include }}</code> 和 <code>{{ #rustdoc_include }}</code> handlebars 辅助程序，以包含文件内容。
+有关更多，请参阅 <a href="#including-files">包含文件</a>。</li>
+<li><code>index</code>：将所有名为 <code>README.md</code> 的章节文件转换为 <code>index.md</code>。也就是说，在已渲染的书中，所有 <code>README.md</code> 都会渲染为索引文件 <code>index.html</code>。</li>
 </ul>
-<p>内置预处理器可以通过 <code>build.use-default-preprocessors</code> 配置选项禁用。</p>
-<p>社区开发了多个预处理器。
-查看<a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> wiki 页面了解可用的预处理器列表。</p>
-<p>有关如何创建新预处理器的信息，请参阅<a href="#前置处理器">开发人员预处理器</a>章节。</p>
+<p>可以使用 <a href="#build-options"><code>build.use-default-preprocessors</code></a> 配置选项禁用内置预处理器。</p>
+<p>社区已经开发了多个预处理器。
+有关可用预处理器的列表，请参阅 <a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> wiki 页面。</p>
+<p>有关如何创建新预处理器的信息，请参阅 <a href="#预处理程序">面向开发者的预处理器</a> 章节。</p>
 <h2 id="自定义预处理器配置"><a class="header" href="#自定义预处理器配置">自定义预处理器配置</a></h2>
-<p>可以通过在 <code>book.toml</code> 中包含 <code>preprocessor</code> 表来添加预处理器，表中包含预处理器的名称。
-例如，如果你有一个名为 <code>mdbook-example</code> 的预处理器，可以这样包含它：</p>
+<p>可以通过在 <code>book.toml</code> 中添加带有预处理器名称的 <code>preprocessor</code> 表来添加预处理器。
+例如，如果你有一个名为 <code>mdbook-example</code> 的预处理器，则可以这样包含它：</p>
 <pre><code class="language-toml">[preprocessor.example]
 </code></pre>
-<p>有了这个表，mdBook 将执行 <code>mdbook-example</code> 预处理器。</p>
-<p>此表可以包含特定于预处理器的键值对。
-例如，假设我们的示例预处理器需要一些额外的配置选项：</p>
+<p>有了此表，mdBook 将执行 <code>mdbook-example</code> 预处理器。</p>
+<p>此表可以包含该预处理器特有的其他键值对。
+例如，如果我们的示例预处理器需要一些额外的配置选项：</p>
 <pre><code class="language-toml">[preprocessor.example]
 some-extra-feature = true
 </code></pre>
-<h2 id="锁定预处理器依赖于渲染器"><a class="header" href="#锁定预处理器依赖于渲染器">锁定预处理器依赖于渲染器</a></h2>
-<p>可以通过绑定预处理器和渲染器来明确指定预处理器应在哪个渲染器运行。</p>
+<h2 id="将预处理器依赖项锁定到渲染器"><a class="header" href="#将预处理器依赖项锁定到渲染器">将预处理器依赖项锁定到渲染器</a></h2>
+<p>你可以通过将两者绑定在一起，显式指定预处理器应为哪个渲染器运行。</p>
 <pre><code class="language-toml">[preprocessor.example]
-renderers = ["html"]  # 示例预处理器仅与 HTML 渲染器一起运行
+renderers = ["html"]  # example preprocessor only runs with the HTML renderer
 </code></pre>
-<h2 id="提供自己的命令"><a class="header" href="#提供自己的命令">提供自己的命令</a></h2>
-<p>默认情况下，当你在 <code>book.toml</code> 文件中添加 <code>[preprocessor.foo]</code> 表时，mdBook 将尝试调用 <code>mdbook-foo</code> 可执行文件。如果你希望使用不同的程序名称或传递命令行参数，可以通过添加 <code>command</code> 字段来覆盖此行为。</p>
+<h2 id="提供你自己的命令"><a class="header" href="#提供你自己的命令">提供你自己的命令</a></h2>
+<p>默认情况下，当你在 <code>book.toml</code> 文件中添加 <code>[preprocessor.foo]</code> 表时，
+<code>mdbook</code> 会尝试调用 <code>mdbook-foo</code> 可执行文件。如果你想使用不同的程序名称或传入命令行参数，
+可以通过添加 <code>command</code> 字段来覆盖此行为。</p>
 <pre><code class="language-toml">[preprocessor.random]
 command = "python random.py"
 </code></pre>
 <h3 id="可选预处理器"><a class="header" href="#可选预处理器">可选预处理器</a></h3>
-<p>如果启用未安装的预处理器，默认行为是抛出错误。
+<p>如果你启用了未安装的预处理器，默认行为是抛出错误。
 可以通过将预处理器标记为可选来更改此行为：</p>
 <pre><code class="language-toml">[preprocessor.example]
 optional = true
 </code></pre>
-<p>这将把错误降级为警告。</p>
+<p>这会将错误降级为警告。</p>
 <h2 id="要求特定顺序"><a class="header" href="#要求特定顺序">要求特定顺序</a></h2>
-<p>预处理器的运行顺序可以通过 <code>before</code> 和 <code>after</code> 字段来控制。
-例如，如果你想让你的 <code>linenos</code> 预处理器处理 <code>{{#include}}</code> 可能包含的行，然后希望它在内置的 <code>links</code> 预处理器之后运行，可以使用 <code>before</code> 或 <code>after</code> 字段进行指定：</p>
+<p>预处理器的运行顺序可以通过 <code>before</code> 和 <code>after</code> 字段控制。
+例如，假设你希望你的 <code>linenos</code> 预处理器处理可能已被 <code>{{#include}}</code> 包含的行；那么你希望它在内置 <code>links</code> 预处理器之后运行，你可以使用 <code>before</code> 或 <code>after</code> 字段来要求这一点：</p>
 <pre><code class="language-toml">[preprocessor.linenos]
 after = [ "links" ]
 </code></pre>
@@ -854,44 +860,44 @@ after = [ "links" ]
 <pre><code class="language-toml">[preprocessor.links]
 before = [ "linenos" ]
 </code></pre>
-<p>也可以在同一个配置文件中同时指定以上两者，但这是多余的。
-具有相同优先级指定的预处理器按名称排序。
-任何无限循环都会被检测并引发错误。</p>
-<h2 id="只在链接错误时警告"><a class="header" href="#只在链接错误时警告">只在链接错误时警告</a></h2>
-<p>默认情况下，如果 <code>links</code> 预处理器无法解析包含的文件（例如目标文件丢失或包含层次过深），构建将失败。
-这可能发生在如 <code>{{#include}}</code>、<code>{{#rustdoc_include}}</code> 或 <code>{{#playground}}</code> 的包含中，但不会发生在普通的 Markdown 链接中。</p>
-<p>要只记录这些错误并继续构建而忽略未解析的链接，请设置：</p>
+<p>在同一配置文件中同时指定以上两者也是可行的，尽管是冗余的。</p>
+<p>通过 <code>before</code> 和 <code>after</code> 指定了相同优先级的预处理器将按名称排序。
+任何无限循环都会被检测到并产生错误。</p>
+<h2 id="仅对链接错误发出警告"><a class="header" href="#仅对链接错误发出警告">仅对链接错误发出警告</a></h2>
+<p>默认情况下，如果 <code>links</code> 预处理器无法解析被包含的文件，构建就会失败，例如目标文件缺失或包含嵌套过深（例如递归包含）。
+这可能发生在 <code>{{#include}}</code>、<code>{{#rustdoc_include}}</code> 或 <code>{{#playground}}</code> 这样的包含中，但不会发生在普通的 Markdown 链接中。</p>
+<p>要仅记录这些错误并继续构建，同时保留未解析的链接，请设置：</p>
 <pre><code class="language-toml">[preprocessor.links]
 warn-on-link-error = true
 </code></pre>
-<p>详情请参阅<a href="#including-files">包含文件</a>。</p>
+<p>有关更多详细信息，请参阅 <a href="#including-files">包含文件</a>。</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="configuring-renderers"><a class="header" href="#configuring-renderers">Configuring Renderers</a></h1>
-<p>Renderers (also called “backends”) are responsible for creating the output of the book.</p>
-<p>The following backends are built-in:</p>
+<h1 id="配置渲染器"><a class="header" href="#配置渲染器">配置渲染器</a></h1>
+<p>渲染器（也称为“后端”）负责生成书籍的输出内容。</p>
+<p>以下后端是内置的：</p>
 <ul>
-<li><a href="#html-renderer-options"><code>html</code></a> — This renders the book to HTML.
-This is enabled by default if no other <code>[output]</code> tables are defined in <code>book.toml</code>.</li>
-<li><a href="#markdown-renderer"><code>markdown</code></a> — This outputs the book as markdown after running the preprocessors.
-This is useful for debugging preprocessors.</li>
+<li><a href="#html-renderer-options"><code>html</code></a> — 此渲染器将书籍渲染为 HTML。
+如果 <code>book.toml</code> 中未定义其他 <code>[output]</code> 表，则默认启用此渲染器。</li>
+<li><a href="#markdown-renderer"><code>markdown</code></a> — 此渲染器在运行预处理程序后，将书籍输出为 markdown。
+此功能有助于调试预处理程序。</li>
 </ul>
-<p>The community has developed several backends.
-See the <a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins#backends">Third Party Plugins</a> wiki page for a list of available backends.</p>
-<p>For information on how to create a new backend, see the <a href="#替代后端">Backends for Developers</a> chapter.</p>
-<h2 id="output-tables"><a class="header" href="#output-tables">Output tables</a></h2>
-<p>Backends can be added by including a <code>output</code> table in <code>book.toml</code> with the name of the backend.
-For example, if you have a backend called <code>mdbook-wordcount</code>, then you can include it with:</p>
+<p>社区已经开发了几种后端。
+参见<a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins#backends">第三方插件</a> wiki 页面以获取可用后端列表。</p>
+<p>有关如何创建新后端的信息，请参见<a href="#替代后端">面向开发者的后端</a>章节。</p>
+<h2 id="输出表"><a class="header" href="#输出表">输出表</a></h2>
+<p>可以通过在 <code>book.toml</code> 中包含一个带有后端名称的 <code>output</code> 表来添加后端。
+例如，如果你有一个名为 <code>mdbook-wordcount</code> 的后端，则可以这样包含它：</p>
 <pre><code class="language-toml">[output.wordcount]
 </code></pre>
-<p>With this table, mdBook will execute the <code>mdbook-wordcount</code> backend.</p>
-<p>This table can include additional key-value pairs that are specific to the backend.
-For example, if our example backend needed some extra configuration options:</p>
+<p>有了此表，mdBook 将执行 <code>mdbook-wordcount</code> 后端。</p>
+<p>此表可以包含特定于该后端的额外键值对。
+例如，如果我们的示例后端需要一些额外的配置选项：</p>
 <pre><code class="language-toml">[output.wordcount]
 ignores = ["Example Chapter"]
 </code></pre>
-<p>If you define any <code>[output]</code> tables, then the <code>html</code> backend is not enabled by default.
-If you want to keep the <code>html</code> backend running, then just include it in the <code>book.toml</code> file.
-For example:</p>
+<p>如果定义任何 <code>[output]</code> 表，则不会默认启用 <code>html</code> 后端。
+如果想要继续运行 <code>html</code> 后端，则只需将其包含在 <code>book.toml</code> 文件中。
+例如：</p>
 <pre><code class="language-toml">[book]
 title = "My Awesome Book"
 
@@ -899,28 +905,28 @@ title = "My Awesome Book"
 
 [output.html]
 </code></pre>
-<p>If more than one <code>output</code> table is included, this changes the behavior for the layout of the output directory.
-If there is only one backend, then it places its output directly in the <code>book</code> directory (see <a href="#build-options"><code>build.build-dir</code></a> to override this location).
-If there is more than one backend, then each backend is placed in a separate directory underneath <code>book</code>.
-For example, the above would have directories <code>book/html</code> and <code>book/wordcount</code>.</p>
-<h3 id="custom-backend-commands"><a class="header" href="#custom-backend-commands">Custom backend commands</a></h3>
-<p>By default when you add an <code>[output.foo]</code> table to your <code>book.toml</code> file,
-<code>mdbook</code> will try to invoke the <code>mdbook-foo</code> executable.
-If you want to use a different program name or pass in command-line arguments,
-this behaviour can be overridden by adding a <code>command</code> field.</p>
+<p>如果包含多个 <code>output</code> 表，这将改变输出目录布局的行为。
+如果只有一个后端，则它会直接将输出放在 <code>book</code> 目录中（参见 <a href="#build-options"><code>build.build-dir</code></a> 以覆盖此位置）。
+如果有多个后端，则每个后端会被放在 <code>book</code> 下面的单独目录中。
+例如，上面的示例会具有 <code>book/html</code> 和 <code>book/wordcount</code> 目录。</p>
+<h3 id="自定义后端命令"><a class="header" href="#自定义后端命令">自定义后端命令</a></h3>
+<p>默认情况下，当你在 <code>book.toml</code> 文件中添加 <code>[output.foo]</code> 表时，
+<code>mdbook</code> 会尝试调用 <code>mdbook-foo</code> 可执行文件。
+如果你想使用不同的程序名称或传入命令行参数，
+可以通过添加 <code>command</code> 字段来覆盖此行为。</p>
 <pre><code class="language-toml">[output.random]
 command = "python random.py"
 </code></pre>
-<h3 id="optional-backends"><a class="header" href="#optional-backends">Optional backends</a></h3>
-<p>If you enable a backend that isn’t installed, the default behavior is to throw an error.
-This behavior can be changed by marking the backend as optional:</p>
+<h3 id="可选后端"><a class="header" href="#可选后端">可选后端</a></h3>
+<p>如果启用了尚未安装的后端，默认行为是抛出错误。
+可以通过将后端标记为可选来更改此行为：</p>
 <pre><code class="language-toml">[output.wordcount]
 optional = true
 </code></pre>
-<p>This demotes the error to a warning.</p>
-<h2 id="html-renderer-options"><a class="header" href="#html-renderer-options">HTML renderer options</a></h2>
-<p>The HTML renderer has a variety of options detailed below.
-They should be specified in the <code>[output.html]</code> table of the <code>book.toml</code> file.</p>
+<p>这会将错误降级为警告。</p>
+<h2 id="html-渲染器选项"><a class="header" href="#html-渲染器选项">HTML 渲染器选项</a></h2>
+<p>HTML 渲染器具有许多选项，详见下文。
+它们应在 <code>book.toml</code> 文件的 <code>[output.html]</code> 表中指定。</p>
 <pre><code class="language-toml"># Example book.toml file with all output options.
 [book]
 title = "Example book"
@@ -948,102 +954,90 @@ input-404 = "not-found.md"
 sidebar-header-nav = true
 zoomable-images = true
 </code></pre>
-<p>The following configuration options are available:</p>
+<p>以下配置选项可用：</p>
 <ul>
-<li><strong>theme:</strong> mdBook comes with a default theme and all the resource files needed
-for it. But if this option is set, mdBook will selectively overwrite the theme
-files with the ones found in the specified folder.</li>
-<li><strong>default-theme:</strong> The built-in theme to select by default in the
-‘Change Theme’ dropdown. Accepted values are <code>light</code>, <code>rust</code>, <code>coal</code>, <code>navy</code>,
-and <code>ayu</code>. Defaults to <code>light</code>.</li>
-<li><strong>preferred-dark-theme:</strong> The built-in theme to use when the browser requests
-the dark version of the site via the
+<li><strong>theme:</strong> mdBook 自带默认主题及所需的所有资源文件。
+但如果设置了此选项，mdBook 会使用指定文件夹中找到的文件有选择地覆盖主题文件。</li>
+<li><strong>default-theme:</strong> 在“更改主题”下拉菜单中默认选择的内置主题。
+接受值为 <code>light</code>、<code>rust</code>、<code>coal</code>、<code>navy</code> 和 <code>ayu</code>。默认为 <code>light</code>。</li>
+<li><strong>preferred-dark-theme:</strong> 当浏览器通过
 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"><code>prefers-color-scheme</code></a>
-CSS media query. Accepted values are <code>light</code>, <code>rust</code>, <code>coal</code>, <code>navy</code>, and
-<code>ayu</code>. Defaults to <code>navy</code>.</li>
-<li><strong>smart-punctuation:</strong> Converts quotes to curly quotes, <code>...</code> to <code>…</code>, <code>--</code> to en-dash, and <code>---</code> to em-dash.
-See <a href="#smart-punctuation">Smart Punctuation</a>.
-Defaults to <code>true</code>.</li>
-<li><strong>definition-lists:</strong> Enables <a href="#definition-lists">definition lists</a>. Defaults to <code>true</code>.</li>
-<li><strong>admonitions:</strong> Enables <a href="#admonitions">admonitions</a>. Defaults to <code>true</code>.</li>
-<li><strong>mathjax-support:</strong> Adds support for <a href="#mathjax-支持">MathJax</a>. Defaults to
-<code>false</code>.</li>
-<li><strong>additional-css:</strong> If you need to slightly change the appearance of your book
-without overwriting the whole style, you can specify a set of stylesheets that
-will be loaded after the default ones where you can surgically change the
-style.</li>
-<li><strong>additional-js:</strong> If you need to add some behaviour to your book without
-removing the current behaviour, you can specify a set of JavaScript files that
-will be loaded alongside the default one.</li>
-<li><strong>preload-js:</strong> If you need to load some JavaScript files before mdBook’s front-end scripts,
-you can specify a set of JavaScript files. This can be used to register extra
-highlight.js languages or ACE modes.</li>
-<li><strong>no-section-label:</strong> mdBook by defaults adds numeric section labels in the table of
-contents column. For example, “1.”, “2.1”. Set this option to true to disable
-those labels. Defaults to <code>false</code>.</li>
-<li><strong>git-repository-url:</strong>  A url to the git repository for the book. If provided
-an icon link will be output in the menu bar of the book.</li>
-<li><strong>git-repository-icon:</strong> The Font Awesome icon class to use for the git repository link. Defaults to <code>fab-github</code> which looks like <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></span>. If you are not using GitHub, another option to consider is <code>fas-code-fork</code> which looks like <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3l0 22.7c0 26.5 21.5 48 48 48l128 0c26.5 0 48-21.5 48-48l0-22.7c-28.3-12.3-48-40.5-48-73.3 0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3l0 22.7c0 61.9-50.1 112-112 112l-32 0 0 70.7c28.3 12.3 48 40.5 48 73.3 0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3l0-70.7-32 0C98.1 288 48 237.9 48 176l0-22.7C19.7 141 0 112.8 0 80 0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span>. The start of the string should be <code>fa-</code> for regular icons, <code>fas-</code> for solid icons, or <code>fab-</code> for brand icons. See the <a href="https://fontawesome.com/v6/search">free icon set</a> for the available icons.</li>
-<li><strong>edit-url-template:</strong> Edit url template, when provided shows a
-“Suggest an edit” button (which looks like <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg></span>) for directly jumping to editing the currently
-viewed page. For e.g. GitHub projects set this to
-<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/edit/&lt;branch&gt;/{path}</code> or for
-Bitbucket projects set it to
-<code>https://bitbucket.org/&lt;owner&gt;/&lt;repo&gt;/src/&lt;branch&gt;/{path}?mode=edit</code>
-where {path} will be replaced with the full path of the file in the
-repository.</li>
-<li><strong>input-404:</strong> The name of the markdown file used for missing files.
-The corresponding output file will be the same, with the extension replaced with <code>html</code>.
-Defaults to <code>404.md</code>.</li>
-<li><strong>site-url:</strong> The url where the book will be hosted. This is required to ensure
-navigation links and script/css imports in the 404 file work correctly, even when accessing
-urls in subdirectories. Defaults to <code>/</code>. If <code>site-url</code> is set,
-make sure to use document relative links for your assets, meaning they should not start with <code>/</code>.</li>
-<li><strong>canonical-site-url:</strong> Set the canonical URL for the book, which is used by
-search engines to determine the primary URL for the content. Use this when
-your site is deployed at multiple URLs. For example, when you have site
-deployments for a range of versions, you can point all of them to the URL for
-the latest version. Without this, your content may be penalized for
-duplication, and visitors may be directed to an outdated version of the book.</li>
-<li><strong>cname:</strong> The DNS subdomain or apex domain at which your book will be hosted.
-This string will be written to a file named CNAME in the root of your site, as
-required by GitHub Pages (see <a href="https://docs.github.com/en/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site"><em>Managing a custom domain for your GitHub Pages
-site</em></a>).</li>
-<li><strong>hash-files:</strong> Include a cryptographic “fingerprint” of the files’ contents in static asset filenames,
-so that if the contents of the file are changed, the name of the file will also change.
-For example, <code>css/chrome.css</code> may become <code>css/chrome-9b8f428e.css</code>.
-Chapter HTML files are not renamed.
-Static CSS and JS files can reference each other using <code>{{ resource "filename" }}</code> directives.
-Defaults to <code>true</code>.</li>
-<li><strong>sidebar-header-nav:</strong> If <code>true</code>, the sidebar will contain navigation for headers on the current page. Default is <code>true</code>.</li>
-<li><strong>zoomable-images:</strong> If <code>true</code>, when clicking on images, it will open a modal with an expanded view of the image. Default is <code>true</code>.</li>
+CSS 媒体查询请求网站的深色版本时使用的内置主题。接受值为 <code>light</code>、<code>rust</code>、<code>coal</code>、<code>navy</code> 和
+<code>ayu</code>。默认为 <code>navy</code>。</li>
+<li><strong>smart-punctuation:</strong> 将引号转换为弯引号，<code>...</code> 转换为 <code>…</code>，<code>--</code> 转换为短破折号，<code>---</code> 转换为长破折号。
+参见<a href="#smart-punctuation">智能标点</a>。
+默认为 <code>true</code>。</li>
+<li><strong>definition-lists:</strong> 启用<a href="#definition-lists">定义列表</a>。默认为 <code>true</code>。</li>
+<li><strong>admonitions:</strong> 启用<a href="#admonitions">提示块</a>。默认为 <code>true</code>。</li>
+<li><strong>mathjax-support:</strong> 添加对 <a href="#mathjax-支持">MathJax</a> 的支持。默认为
+<code>false</code>。</li>
+<li><strong>additional-css:</strong> 如果你需要在不覆盖整个样式的情况下略微更改书籍外观，
+可以指定一组将在默认样式表之后加载的样式表，以便精确地更改样式。</li>
+<li><strong>additional-js:</strong> 如果你需要在不删除当前行为的情况下为书籍添加一些行为，
+可以指定一组将与默认 JavaScript 文件一起加载的 JavaScript 文件。</li>
+<li><strong>preload-js:</strong> 如果你需要在 mdBook 的前端脚本之前加载一些 JavaScript 文件，
+可以指定一组 JavaScript 文件。这可用于注册额外的
+highlight.js 语言或 ACE 模式。</li>
+<li><strong>no-section-label:</strong> mdBook 默认会在目录列中添加数字章节标签。
+例如，“1.”、“2.1”。将此选项设置为 true 会禁用
+这些标签。默认为 <code>false</code>。</li>
+<li><strong>git-repository-url:</strong> 书籍的 Git 仓库 URL。如果提供，
+则会在书籍菜单栏中输出图标链接。</li>
+<li><strong>git-repository-icon:</strong> Git 仓库链接使用的 Font Awesome 图标类。默认为 <code>fab-github</code>，显示为 <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></span>。如果你未使用 GitHub，另一个可考虑的选项是 <code>fas-code-fork</code>，显示为 <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3l0 22.7c0 26.5 21.5 48 48 48l128 0c26.5 0 48-21.5 48-48l0-22.7c-28.3-12.3-48-40.5-48-73.3 0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3l0 22.7c0 61.9-50.1 112-112 112l-32 0 0 70.7c28.3 12.3 48 40.5 48 73.3 0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3l0-70.7-32 0C98.1 288 48 237.9 48 176l0-22.7C19.7 141 0 112.8 0 80 0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span>。字符串开头应为 <code>fa-</code> 表示常规图标，<code>fas-</code> 表示实体图标，或 <code>fab-</code> 表示品牌图标。可用图标请参见<a href="https://fontawesome.com/v6/search">免费图标集</a>。</li>
+<li><strong>edit-url-template:</strong> 编辑 URL 模板。提供后会显示一个
+“建议编辑”按钮（显示为 <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg></span>），用于直接跳转到当前查看
+页面的编辑。例如，对于 GitHub 项目，将其设置为
+<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/edit/&lt;branch&gt;/{path}</code>；对于
+Bitbucket 项目，将其设置为
+<code>https://bitbucket.org/&lt;owner&gt;/&lt;repo&gt;/src/&lt;branch&gt;/{path}?mode=edit</code>，
+其中 <code>{path}</code> 会被替换为仓库中文件的完整路径。</li>
+<li><strong>input-404:</strong> 用于缺失文件的 markdown 文件名。
+对应的输出文件名称相同，但扩展名会替换为 <code>html</code>。
+默认为 <code>404.md</code>。</li>
+<li><strong>site-url:</strong> 书籍将要托管的 URL。为确保 404 文件中的导航链接以及脚本/CSS 导入能正确工作，需要设置此选项，即使访问子目录中的 URL 也是如此。默认为 <code>/</code>。如果设置了 <code>site-url</code>，
+请确保对资源使用文档相对链接，也就是说它们不应以 <code>/</code> 开头。</li>
+<li><strong>canonical-site-url:</strong> 为书籍设置规范 URL，搜索引擎使用它来确定内容的主要 URL。
+当你的站点部署在多个 URL 上时，请使用此选项。例如，当你有一系列版本的站点部署时，
+可以将它们全部指向最新版本的 URL。若缺少此选项，你的内容可能因重复而被惩罚，
+并且访客可能会被引导到旧版本的书籍。</li>
+<li><strong>cname:</strong> 书籍将要托管的 DNS 子域名或顶级域名。
+此字符串会写入站点根目录中名为 CNAME 的文件，正如 GitHub Pages 所要求
+（参见<a href="https://docs.github.com/en/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site"><em>为你的 GitHub Pages 站点管理自定义域名</em></a>）。</li>
+<li><strong>hash-files:</strong> 在静态资源文件名中包含文件内容的加密“指纹”，
+以便在文件内容更改时，文件名也会随之更改。
+例如，<code>css/chrome.css</code> 可能变为 <code>css/chrome-9b8f428e.css</code>。
+章节 HTML 文件不会被重命名。
+静态 CSS 和 JS 文件可以使用 <code>{{ resource "filename" }}</code> 指令相互引用。
+默认为 <code>true</code>。</li>
+<li><strong>sidebar-header-nav:</strong> 如果为 <code>true</code>，侧边栏将包含当前页面标题的导航。默认值为 <code>true</code>。</li>
+<li><strong>zoomable-images:</strong> 如果为 <code>true</code>，点击图像时会打开一个显示放大图像的模态框。默认值为 <code>true</code>。</li>
 </ul>
 <h3 id="outputhtmlprint"><a class="header" href="#outputhtmlprint"><code>[output.html.print]</code></a></h3>
-<p>The <code>[output.html.print]</code> table provides options for controlling the printable output.
-By default, mdBook will include an icon on the top right of the book (which looks like <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span>) that will print the book as a single page.</p>
+<p><code>[output.html.print]</code> 表提供用于控制可打印输出的选项。
+默认情况下，mdBook 会在书籍右上角包含一个图标（显示为 <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span>），该图标会将书籍作为单个页面打印。</p>
 <pre><code class="language-toml">[output.html.print]
 enable = true    # include support for printable output
 page-break = true # insert page-break after each chapter
 </code></pre>
 <ul>
-<li><strong>enable:</strong> Enable print support. When <code>false</code>, all print support will not be
-rendered. Defaults to <code>true</code>.</li>
-<li><strong>page-break:</strong> Insert page breaks between chapters. Defaults to <code>true</code>.</li>
+<li><strong>enable:</strong> 启用打印支持。当为 <code>false</code> 时，将不会渲染任何打印支持。
+默认为 <code>true</code>。</li>
+<li><strong>page-break:</strong> 在章节之间插入分页符。默认为 <code>true</code>。</li>
 </ul>
 <h3 id="outputhtmlfold"><a class="header" href="#outputhtmlfold"><code>[output.html.fold]</code></a></h3>
-<p>The <code>[output.html.fold]</code> table provides options for controlling folding of the chapter listing in the navigation sidebar.</p>
+<p><code>[output.html.fold]</code> 表提供用于控制导航侧边栏中章节列表折叠的选项。</p>
 <pre><code class="language-toml">[output.html.fold]
 enable = false    # whether or not to enable section folding
 level = 0         # the depth to start folding
 </code></pre>
 <ul>
-<li><strong>enable:</strong> Enable section-folding. When off, all folds are open.
-Defaults to <code>false</code>.</li>
-<li><strong>level:</strong> The higher the more folded regions are open. When level is 0, all
-folds are closed. Defaults to <code>0</code>.</li>
+<li><strong>enable:</strong> 启用章节折叠。关闭时，所有折叠都是打开的。
+默认为 <code>false</code>。</li>
+<li><strong>level:</strong> 值越高，展开的折叠区域越多。当 level 为 0 时，所有
+折叠均关闭。默认为 <code>0</code>。</li>
 </ul>
 <h3 id="outputhtmlplayground"><a class="header" href="#outputhtmlplayground"><code>[output.html.playground]</code></a></h3>
-<p>The <code>[output.html.playground]</code> table provides options for controlling Rust sample code blocks, and their integration with the <a href="https://play.rust-lang.org/">Rust Playground</a>.</p>
+<p><code>[output.html.playground]</code> 表提供用于控制 Rust 示例代码块及其与 <a href="https://play.rust-lang.org/">Rust playground</a> 集成的选项。</p>
 <pre><code class="language-toml">[output.html.playground]
 editable = false         # allows editing the source code
 copyable = true          # include the copy button for copying code snippets
@@ -1052,27 +1046,27 @@ line-numbers = false     # displays line numbers for editable code
 runnable = true          # displays a run button for rust code
 </code></pre>
 <ul>
-<li><strong>editable:</strong> Allow editing the source code. Defaults to <code>false</code>.</li>
-<li><strong>copyable:</strong> Display the copy button on code snippets. Defaults to <code>true</code>.</li>
-<li><strong>copy-js:</strong> Copy JavaScript files for the editor to the output directory.
-Defaults to <code>true</code>.</li>
-<li><strong>line-numbers:</strong> Display line numbers on editable sections of code. Requires both <code>editable</code> and <code>copy-js</code> to be <code>true</code>. Defaults to <code>false</code>.</li>
-<li><strong>runnable:</strong> Displays a run button for rust code snippets. Changing this to <code>false</code> will disable the run in playground feature globally. Defaults to <code>true</code>.</li>
+<li><strong>editable:</strong> 允许编辑源代码。默认为 <code>false</code>。</li>
+<li><strong>copyable:</strong> 在代码片段上显示复制按钮。默认为 <code>true</code>。</li>
+<li><strong>copy-js:</strong> 将用于编辑器的 JavaScript 文件复制到输出目录。
+默认为 <code>true</code>。</li>
+<li><strong>line-numbers:</strong> 在可编辑代码部分显示行号。需要同时启用 <code>editable</code> 和 <code>copy-js</code> 为 <code>true</code>。默认为 <code>false</code>。</li>
+<li><strong>runnable:</strong> 为 rust 代码片段显示运行按钮。将其更改为 <code>false</code> 会全局禁用“在 playground 中运行”功能。默认为 <code>true</code>。</li>
 </ul>
 <h3 id="outputhtmlcode"><a class="header" href="#outputhtmlcode"><code>[output.html.code]</code></a></h3>
-<p>The <code>[output.html.code]</code> table provides options for controlling code blocks.</p>
+<p><code>[output.html.code]</code> 表提供用于控制代码块的选项。</p>
 <pre><code class="language-toml">[output.html.code]
 # A prefix string per language (one or more chars).
 # Any line starting with whitespace+prefix is hidden.
 hidelines = { python = "~" }
 </code></pre>
 <ul>
-<li><strong>hidelines:</strong> A table that defines how <a href="#hiding-code-lines">hidden code lines</a> work for each language.
-The key is the language and the value is a string that will cause code lines starting with that prefix to be hidden.</li>
+<li><strong>hidelines:</strong> 一个表，定义每种语言的<a href="#hiding-code-lines">隐藏代码行</a>如何工作。
+键是语言，值是字符串，使以该前缀开头的代码行被隐藏。</li>
 </ul>
 <h3 id="outputhtmlsearch"><a class="header" href="#outputhtmlsearch"><code>[output.html.search]</code></a></h3>
-<p>The <code>[output.html.search]</code> table provides options for controlling the built-in text <a href="#search">search</a>.
-mdBook must be compiled with the <code>search</code> feature enabled (on by default).</p>
+<p><code>[output.html.search]</code> 表提供用于控制内置文本<a href="#search">搜索</a>的选项。
+mdBook 必须使用启用了 <code>search</code> 功能（默认开启）编译。</p>
 <pre><code class="language-toml">[output.html.search]
 enable = true            # enables the search feature
 limit-results = 30       # maximum number of search results
@@ -1086,29 +1080,29 @@ heading-split-level = 3  # link results to heading levels
 copy-js = true           # include Javascript code for search
 </code></pre>
 <ul>
-<li><strong>enable:</strong> Enables the search feature. Defaults to <code>true</code>.</li>
-<li><strong>limit-results:</strong> The maximum number of search results. Defaults to <code>30</code>.</li>
-<li><strong>teaser-word-count:</strong> The number of words used for a search result teaser.
-Defaults to <code>30</code>.</li>
-<li><strong>use-boolean-and:</strong> Define the logical link between multiple search words. If
-true, all search words must appear in each result. Defaults to <code>false</code>.</li>
-<li><strong>boost-title:</strong> Boost factor for the search result score if a search word
-appears in the header. Defaults to <code>2</code>.</li>
-<li><strong>boost-hierarchy:</strong> Boost factor for the search result score if a search word
-appears in the hierarchy. The hierarchy contains all titles of the parent
-documents and all parent headings. Defaults to <code>1</code>.</li>
-<li><strong>boost-paragraph:</strong> Boost factor for the search result score if a search word
-appears in the text. Defaults to <code>1</code>.</li>
-<li><strong>expand:</strong> True if search should match longer results e.g. search <code>micro</code>
-should match <code>microwave</code>. Defaults to <code>true</code>.</li>
-<li><strong>heading-split-level:</strong> Search results will link to a section of the document
-which contains the result. Documents are split into sections by headings this
-level or less. Defaults to <code>3</code>. (<code>### This is a level 3 heading</code>)</li>
-<li><strong>copy-js:</strong> Copy JavaScript files for the search implementation to the output
-directory. Defaults to <code>true</code>.</li>
+<li><strong>enable:</strong> 启用搜索功能。默认为 <code>true</code>。</li>
+<li><strong>limit-results:</strong> 最大搜索结果数量。默认为 <code>30</code>。</li>
+<li><strong>teaser-word-count:</strong> 用于搜索结果摘要的词数。
+默认为 <code>30</code>。</li>
+<li><strong>use-boolean-and:</strong> 定义多个搜索词之间的逻辑关系。如果
+为 true，每个结果必须包含所有搜索词。默认为 <code>false</code>。</li>
+<li><strong>boost-title:</strong> 如果搜索词出现在标题中，则提升搜索结果的评分
+系数。默认为 <code>2</code>。</li>
+<li><strong>boost-hierarchy:</strong> 如果搜索词出现在层级结构中，则提升搜索结果的评分
+系数。层级结构包含所有父文档的标题和所有父级标题。默认为 <code>1</code>。</li>
+<li><strong>boost-paragraph:</strong> 如果搜索词出现在正文文本中，则提升搜索结果的评分
+系数。默认为 <code>1</code>。</li>
+<li><strong>expand:</strong> 如果为 true，搜索应匹配更长的结果。例如，搜索 <code>micro</code>
+应匹配 <code>microwave</code>。默认为 <code>true</code>。</li>
+<li><strong>heading-split-level:</strong> 搜索结果会链接到包含结果的文档部分。文档按级别小于或等于此级别的标题分割为部分。
+默认为 <code>3</code>。（<code>### This is a level 3 heading</code>）</li>
+<li><strong>copy-js:</strong> 将用于搜索实现的 JavaScript 文件复制到输出
+目录。默认为 <code>true</code>。</li>
 </ul>
 <h4 id="outputhtmlsearchchapter"><a class="header" href="#outputhtmlsearchchapter"><code>[output.html.search.chapter]</code></a></h4>
-<p>The <code>[output.html.search.chapter]</code> table provides the ability to modify search settings per chapter or directory. Each key is the path to the chapter source file or directory, and the value is a table of settings to apply to that path. This will merge recursively, with more specific paths taking precedence.</p>
+<p><code>[output.html.search.chapter]</code> 表提供按章节或目录修改搜索设置的能力。
+每个键是章节源文件或目录的路径，值是应用于该路径的设置表。
+这会递归合并，更具体的路径优先。</p>
 <pre><code class="language-toml">[output.html.search.chapter]
 # Disables search indexing for all chapters in the `appendix` directory.
 "appendix" = { enable = false }
@@ -1116,11 +1110,14 @@ directory. Defaults to <code>true</code>.</li>
 "appendix/glossary.md" = { enable = true }
 </code></pre>
 <ul>
-<li><strong>enable:</strong> Enables or disables search indexing for the given chapters. Defaults to <code>true</code>. This does not override the overall <code>output.html.search.enable</code> setting; that must be <code>true</code> for any search functionality to be enabled. Be cautious when disabling indexing for chapters because that can potentially lead to user confusion when they search for terms and expect them to be found. This should only be used in exceptional circumstances where keeping the chapter in the index will cause issues with the quality of the search results.</li>
+<li><strong>enable:</strong> 为给定章节启用或禁用搜索索引。默认为 <code>true</code>。
+这不会覆盖总体 <code>output.html.search.enable</code> 设置；任何搜索功能都必须将总体设置设为 <code>true</code>。
+禁用章节索引时需谨慎，因为这可能导致用户搜索术语时期望找到结果却找不到，从而产生困惑。
+只有在将章节保留在索引中会导致搜索结果质量下降的极少数情况下才应使用此选项。</li>
 </ul>
 <h3 id="outputhtmlredirect"><a class="header" href="#outputhtmlredirect"><code>[output.html.redirect]</code></a></h3>
-<p>The <code>[output.html.redirect]</code> table provides a way to add redirects.
-This is useful when you move, rename, or remove a page to ensure that links to the old URL will go to the new location.</p>
+<p><code>[output.html.redirect]</code> 表提供了一种添加重定向的方法。
+当移动、重命名或删除页面时，这很有用，可确保旧 URL 的链接会指向新位置。</p>
 <pre><code class="language-toml">[output.html.redirect]
 "/appendices/bibliography.html" = "https://rustc-dev-guide.rust-lang.org/appendix/bibliography.html"
 "/other-installation-methods.html" = "../infra/other-installation-methods.html"
@@ -1132,27 +1129,28 @@ This is useful when you move, rename, or remove a page to ensure that links to t
 "/old-page.html" = "new-page.html"
 "/old-page.html#old-fragment" = "new-page.html#new-fragment"
 </code></pre>
-<p>The table contains key-value pairs where the key is where the redirect file needs to be created, as an absolute path from the build directory, (e.g. <code>/appendices/bibliography.html</code>).
-The value can be any valid URI the browser should navigate to (e.g. <code>https://rust-lang.org/</code>, <code>/overview.html</code>, or <code>../bibliography.html</code>).</p>
-<p>This will generate an HTML page which will automatically redirect to the given location.</p>
-<p>When fragment redirects are specified, the page must use JavaScript to redirect to the correct location. This is useful if you rename or move a section header. Fragment redirects work with existing pages and deleted pages.</p>
-<h2 id="markdown-renderer"><a class="header" href="#markdown-renderer">Markdown renderer</a></h2>
-<p>The Markdown renderer will run preprocessors and then output the resulting
-Markdown. This is mostly useful for debugging preprocessors, especially in
-conjunction with <code>mdbook test</code> to see the Markdown that <code>mdbook</code> is passing
-to <code>rustdoc</code>.</p>
-<p>The Markdown renderer is included with <code>mdbook</code> but disabled by default.
-Enable it by adding an empty table to your <code>book.toml</code> as follows:</p>
+<p>该表包含键值对，其中键是需要创建重定向文件的位置，
+为从构建目录开始的绝对路径（例如 <code>/appendices/bibliography.html</code>）。
+值可以是浏览器应导航到的任何有效 URI（例如 <code>https://rust-lang.org/</code>、<code>/overview.html</code> 或 <code>../bibliography.html</code>）。</p>
+<p>这将生成一个 HTML 页面，该页面会自动重定向到给定位置。</p>
+<p>指定片段重定向时，页面必须使用 JavaScript 重定向到正确位置。
+如果你在重命名或移动节标题时，这很有用。片段重定向可与现有页面和已删除页面配合使用。</p>
+<h2 id="markdown-渲染器"><a class="header" href="#markdown-渲染器">Markdown 渲染器</a></h2>
+<p>Markdown 渲染器会运行预处理程序，然后输出所得的 Markdown。
+这主要用于调试预处理程序，尤其是与 <code>mdbook test</code> 结合使用以查看 <code>mdbook</code>
+传递给 <code>rustdoc</code> 的 Markdown。</p>
+<p>Markdown 渲染器随 <code>mdbook</code> 包含，但默认禁用。
+通过向 <code>book.toml</code> 添加空表来启用它，如下所示：</p>
 <pre><code class="language-toml">[output.markdown]
 </code></pre>
-<p>There are no configuration options for the Markdown renderer at this time;
-only whether it is enabled or disabled.</p>
-<p>See <a href="#配置预处理器">the preprocessors documentation</a> for how to
-specify which preprocessors should run before the Markdown renderer.</p>
+<p>目前 Markdown 渲染器没有配置选项；
+只有启用或禁用。</p>
+<p>参见<a href="#配置预处理器">预处理程序文档</a>，了解如何
+指定在 Markdown 渲染器之前运行哪些预处理程序。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="环境变量"><a class="header" href="#环境变量">环境变量</a></h1>
-<p>所有配置值都可以通过设置相应的环境变量从命令行覆盖。由于许多操作系统限制环境变量只能包含字母数字字符或 <code>_</code>，因此配置键需要稍微不同于正常的 <code>foo.bar.baz</code> 形式。</p>
-<p>以 <code>MDBOOK_</code> 开头的变量用于配置。通过移除 <code>MDBOOK_</code> 前缀并将结果字符串转换为 <code>kebab-case</code> 来创建键。双下划线 (<code>__</code>) 用于分隔嵌套键，而单下划线 (<code>_</code>) 则用破折号 (<code>-</code>) 替换。</p>
+<p>所有配置值都可以通过命令行设置对应的环境变量来覆盖。由于许多操作系统限制环境变量只能包含字母、数字或 <code>_</code>，配置键的格式需要与常见的 <code>foo.bar.baz</code> 形式略有不同。</p>
+<p>以 <code>MDBOOK_</code> 开头的变量用于配置。键通过将移除 <code>MDBOOK_</code> 前缀后得到的字符串转换为 <code>kebab-case</code> 来创建。双下划线（<code>__</code>）分隔嵌套键，而单个下划线（<code>_</code>）会被替换为短横线（<code>-</code>）。</p>
 <p>例如：</p>
 <ul>
 <li><code>MDBOOK_book</code> -&gt; <code>book</code></li>
@@ -1160,26 +1158,25 @@ specify which preprocessors should run before the Markdown renderer.</p>
 <li><code>MDBOOK_BOOK__TITLE</code> -&gt; <code>book.title</code></li>
 <li><code>MDBOOK_BOOK__TEXT_DIRECTION</code> -&gt; <code>book.text-direction</code></li>
 </ul>
-<p>因此，通过设置 <code>MDBOOK_BOOK__TITLE</code> 环境变量，您可以不修改 <code>book.toml</code> 文件的情况下覆盖书籍的标题。</p>
+<p>因此，通过设置 <code>MDBOOK_BOOK__TITLE</code> 环境变量，您可以覆盖书的标题，而无需修改您的 <code>book.toml</code>。</p>
 <blockquote>
-<p><strong>注意：</strong> 为了便于设置更复杂的配置项，环境变量的值首先被解析为 JSON，如果解析失败则回退为字符串。</p>
-<p>这意味着，如果您希望这样做，您可以在构建书籍时使用如下方式覆盖所有书籍元数据：</p>
+<p><strong>注意：</strong> 为了方便设置更复杂的配置项，环境变量的值会先解析为 JSON，如果解析失败，则回退为字符串。</p>
+<p>这意味着，如果您愿意，可以在构建书时使用如下内容覆盖所有书籍元数据</p>
 <pre><code class="language-shell">$ export MDBOOK_BOOK='{"title": "My Awesome Book", "authors": ["Michael-F-Bryan"]}'
 $ mdbook build
 </code></pre>
 </blockquote>
-<p>在 <code>mdbook</code> 从脚本或 CI 中调用且有时无法在构建前更新 <code>book.toml</code> 的情况下，后者可能会很有用。</p>
+<p>后者在 <code>mdbook</code> 从脚本或 CI 中调用、有时无法在构建前更新 <code>book.toml</code> 的情况下可能很有用。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="主题"><a class="header" href="#主题">主题</a></h1>
-<p>默认渲染器使用 <a href="https://handlebarsjs.com">handlebars</a> 模板来
-渲染您的 Markdown 文件，并包含在 mdBook 二进制文件中的默认主题。</p>
-<p>主题是完全可定制的，您可以通过在项目根目录中 <code>src</code> 文件夹旁边添加一个 <code>theme</code> 目录来选择性地替换主题中的每个文件。创建一个与您要覆盖的文件同名的新文件，现在该文件将取代默认文件。</p>
-<p>您可以覆盖以下文件：</p>
+<p>默认渲染器使用 <a href="https://handlebarsjs.com">handlebars</a> 模板来渲染你的 Markdown 文件，并且附带一个包含在 mdBook 二进制文件中的默认主题。</p>
+<p>主题完全可自定义，你可以通过在项目根目录中 <code>src</code> 文件夹旁边添加一个 <code>theme</code> 目录来选择性地用自己的文件替换主题中的每个文件。创建一个与要覆盖的文件同名的新文件，然后该文件就会代替默认文件被使用。</p>
+<p>以下是可以覆盖的文件：</p>
 <ul>
 <li><strong><em>index.hbs</em></strong> 是 handlebars 模板。</li>
-<li><strong><em>head.hbs</em></strong> 附加到 HTML <code>&lt;head&gt;</code> 部分。</li>
-<li><strong><em>header.hbs</em></strong> 内容附加到每本书的每一页顶部。</li>
-<li><strong><em>css/</em></strong> 包含用于样式化书籍的 CSS 文件。
+<li><strong><em>head.hbs</em></strong> 会附加到 HTML <code>&lt;head&gt;</code> 部分。</li>
+<li><strong><em>header.hbs</em></strong> 的内容会附加到每本书页的顶部。</li>
+<li><strong><em>css/</em></strong> 包含用于设置书籍样式的 CSS 文件。
 <ul>
 <li><strong><em>css/chrome.css</em></strong> 用于 UI 元素。</li>
 <li><strong><em>css/general.css</em></strong> 是基础样式。</li>
@@ -1187,93 +1184,117 @@ $ mdbook build
 <li><strong><em>css/variables.css</em></strong> 包含其他 CSS 文件中使用的变量。</li>
 </ul>
 </li>
-<li><strong><em>book.js</em></strong> 主要用于添加客户端功能，例如隐藏 / 显示侧边栏，更改主题，…</li>
-<li><strong><em>highlight.js</em></strong> 用于高亮代码片段的 JavaScript，通常不需要修改。</li>
-<li><strong><em>highlight.css</em></strong> 是代码高亮的主题。</li>
-<li><strong><em>favicon.svg</em></strong> 和 <strong><em>favicon.png</em></strong> 是用于显示的 favicon 图标。SVG 版本被 <a href="https://caniuse.com/#feat=link-icon-svg">较新的浏览器</a> 使用。</li>
-<li><strong>fonts/fonts.css</strong> 包含要加载的字体定义。
-自定义字体可以包含在 <code>fonts</code> 目录中。</li>
+<li><strong><em>book.js</em></strong> 主要用于添加客户端功能，例如隐藏/取消隐藏侧边栏、更改主题等。</li>
+<li><strong><em>highlight.js</em></strong> 是用于高亮显示代码片段的 JavaScript，你通常不需要修改它。</li>
+<li><strong><em>highlight.css</em></strong> 是用于代码高亮的主题。</li>
+<li><strong><em>favicon.svg</em></strong> 和 <strong><em>favicon.png</em></strong> 是将会使用的网站图标（favicon）。SVG 版本由<a href="https://caniuse.com/#feat=link-icon-svg">较新的浏览器</a>使用。</li>
+<li><strong>fonts/fonts.css</strong> 包含应加载哪些字体的定义。自定义字体可以放在 <code>fonts</code> 目录中。</li>
 </ul>
-<p>通常，当您想要调整主题时，不需要覆盖所有文件。如果您只需要更改样式表，就没有必要覆盖所有其他文件。因为自定义文件优先于内置文件，它们不会随着新修复 / 功能的更新而更新。</p>
-<p><strong>注意：</strong> 当您覆盖一个文件时，可能会破坏一些功能。因此，我建议使用默认主题中的文件作为模板，并仅添加 / 修改您需要的内容。您可以使用 <code>mdbook init --theme</code> 自动将默认主题复制到您的源目录中，只需删除您不想覆盖的文件。</p>
-<p><code>mdbook init --theme</code> 不会创建上面列出的所有文件。
-有些文件，例如 <code>head.hbs</code>，没有内置等效文件。
-如果您需要它们，只需创建这些文件。</p>
-<p>如果您完全替换了所有内置主题，请确保在配置中设置 <a href="#html-renderer-options"><code>output.html.preferred-dark-theme</code></a>，默认情况下为内置的 <code>navy</code> 主题。</p>
+<p>通常，当你想要调整主题时，不需要覆盖所有文件。如果你只需要更改样式表，就没有必要覆盖所有其他文件。因为自定义文件优先于内置文件，它们不会随新的修复/功能更新。</p>
+<p><strong>注意：</strong> 当你覆盖一个文件时，可能会破坏某些功能。因此我建议使用默认主题中的文件作为模板，只添加/修改你需要的部分。你可以使用 <code>mdbook init --theme</code> 自动将默认主题复制到你的源代码目录中，然后只删除你不想覆盖的文件。</p>
+<p><code>mdbook init --theme</code> 不会创建上面列出的每个文件。
+有些文件（例如 <code>head.hbs</code>）没有内置的等价文件。
+如果需要，请直接创建该文件。</p>
+<p>如果你完全替换所有内置主题，请确保同时在配置中设置
+<a href="#html-renderer-options"><code>output.html.preferred-dark-theme</code></a>，它默认为内置的 <code>navy</code> 主题。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="indexhbs"><a class="header" href="#indexhbs">index.hbs</a></h1>
-<p><code>index.hbs</code> 是用于渲染书籍的 Handlebars 模板。Markdown 文件会被处理成 HTML 并注入到该模板中。</p>
-<p>如果你想更改书籍的布局或样式，你可能需要稍微修改这个模板。以下是你需要了解的内容。</p>
+<p><code>index.hbs</code> 是用于渲染书籍的 handlebars 模板。Markdown 文件被处理为 HTML，
+然后注入到该模板中。</p>
+<p>如果你想更改书籍的布局或样式，你很可能需要稍微修改这个模板。以下是你需要了解的内容。</p>
 <h2 id="数据"><a class="header" href="#数据">数据</a></h2>
-<p>许多数据通过“上下文”暴露给 Handlebars 模板。在 Handlebars 模板中，你可以使用以下语法访问这些信息：</p>
+<p>许多数据通过“上下文”暴露给 handlebars 模板。在 handlebars 模板中，你可以使用</p>
 <pre><code class="language-handlebars">{{name_of_property}}
 </code></pre>
-<p>以下是暴露的属性列表：</p>
+<p>来访问这些信息。</p>
+<p>以下是暴露出的属性列表：</p>
 <ul>
-<li><em><strong>language</strong></em> 书籍的语言，形式为 <code>en</code>，在 <code>book.toml</code> 中指定（如果没有指定，默认为 <code>en</code>）。例如，可以在 <code>&lt;html lang="{{ language }}"&gt;</code> 中使用。</li>
-<li><em><strong>title</strong></em> 当前页面的标题。这与 <code>{{ chapter_title }} - {{ book_title }}</code> 相同，除非 <code>book_title</code> 在 <code>book.toml</code> 中未设置，此时默认为 <code>chapter_title</code>。</li>
-<li><em><strong>book_title</strong></em> 书籍的标题，从 <code>book.toml</code> 中指定。</li>
-<li><em><strong>chapter_title</strong></em> 当前章节的标题，从 <code>SUMMARY.md</code> 中列出。</li>
-<li><em><strong>path</strong></em> 从源目录到原始 Markdown 文件的相对路径。</li>
-<li><em><strong>content</strong></em> 渲染后的 Markdown 内容。</li>
-<li><em><strong>path_to_root</strong></em> 一个包含 <code>../</code> 的路径，从当前文件指向书籍的根目录。由于原始目录结构被保留，因此可以使用此 <code>path_to_root</code> 作为相对链接的前缀。</li>
-<li><em><strong>previous</strong></em> 和 <em><strong>next</strong></em> 这些对象用于链接到上一章和下一章。它们包含对应章节的 <code>title</code> 和 <code>link</code> 属性。</li>
-<li><em><strong>chapters</strong></em> 是一个字典数组，形式为
-<pre><code class="language-json">{"section": "1.2.1", "name": "章节名称", "path": "dir/markdown.md"}
+<li>
+<p><em><strong>language</strong></em> 书籍的语言，形式为 <code>en</code>，在 <code>book.toml</code> 中指定（如果未指定，则默认为 <code>en</code>）。例如可在 <code class="language-html">&lt;html lang="{{ language }}"&gt;</code> 中使用。</p>
+</li>
+<li>
+<p><em><strong>title</strong></em> 当前页面使用的标题。除非 <code>book_title</code> 未设置，否则它与 <code>{{ chapter_title }} - {{ book_title }}</code> 相同；在这种情况下，它仅默认为 <code>chapter_title</code>。</p>
+</li>
+<li>
+<p><em><strong>book_title</strong></em> 书籍标题，在 <code>book.toml</code> 中指定。</p>
+</li>
+<li>
+<p><em><strong>chapter_title</strong></em> 当前章节的标题，如 <code>SUMMARY.md</code> 中所列。</p>
+</li>
+<li>
+<p><em><strong>path</strong></em> 从源目录到原始 Markdown 文件的相对路径。</p>
+</li>
+<li>
+<p><em><strong>content</strong></em> 这是渲染后的 Markdown。</p>
+</li>
+<li>
+<p><em><strong>path_to_root</strong></em> 这是一条仅包含 <code>../</code> 的路径，从当前文件指向书籍根目录。由于原始目录结构会被保留，为相对链接添加该 <code>path_to_root</code> 前缀很有用。</p>
+</li>
+<li>
+<p><em><strong>previous</strong></em> 和 <em><strong>next</strong></em> 这是用于链接到上一章和下一章的对象。它们包含对应章节的 <code>title</code> 和 <code>link</code> 属性。</p>
+</li>
+<li>
+<p><em><strong>chapters</strong></em> 是一个字典数组，形式如下：</p>
+<pre><code class="language-json">{"section": "1.2.1", "name": "name of this chapter", "path": "dir/markdown.md"}
 </code></pre>
-包含所有章节的信息。例如，可以用于构建目录（侧边栏）。</li>
+<p>包含书籍的所有章节。例如，可用于构建目录（侧边栏）。</p>
+</li>
 </ul>
-<h2 id="handlebars-帮助函数"><a class="header" href="#handlebars-帮助函数">Handlebars 帮助函数</a></h2>
-<p>除了可以访问的属性，还有一些 Handlebars 帮助函数可供使用。</p>
+<h2 id="handlebars-辅助函数"><a class="header" href="#handlebars-辅助函数">Handlebars 辅助函数</a></h2>
+<p>除了可访问的属性之外，你还可以使用一些 handlebars 辅助函数。</p>
 <h3 id="toc"><a class="header" href="#toc">toc</a></h3>
-<p><code>toc</code> 帮助函数使用如下：</p>
+<p><code>toc</code> 辅助函数的用法如下：</p>
 <pre><code class="language-handlebars">{{#toc}}{{/toc}}
 </code></pre>
-<p>输出如下，具体形式取决于书籍的结构：</p>
+<p>它输出的内容大致如下，具体取决于书籍的结构：</p>
 <pre><code class="language-html">&lt;ul class="chapter"&gt;
-    &lt;li&gt;&lt;a href="link/to/file.html"&gt;某些章节&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="link/to/file.html"&gt;Some chapter&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;
         &lt;ul class="section"&gt;
-            &lt;li&gt;&lt;a href="link/to/other_file.html"&gt;其他章节&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="link/to/other_file.html"&gt;Some other Chapter&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
     &lt;/li&gt;
 &lt;/ul&gt;
 </code></pre>
-<p>如果你想生成具有不同结构的目录，可以访问包含所有数据的 <code>chapters</code> 属性。目前的限制是，你必须使用 JavaScript 而不是 Handlebars 帮助函数来完成此操作。</p>
+<p>如果你希望使用另一种结构生成目录，可以访问包含所有数据的 <code>chapters</code> 属性。目前唯一的限制是，你必须使用 JavaScript 而不是 handlebars 辅助函数来实现。</p>
 <pre><code class="language-html">&lt;script&gt;
 var chapters = {{chapters}};
-// 处理代码
+// Processing here
 &lt;/script&gt;
 </code></pre>
 <h3 id="resource"><a class="header" href="#resource">resource</a></h3>
 <p>静态文件的路径。
-它隐含包含 <code>path_to_root</code>，并且考虑了文件名中包含哈希的文件。</p>
+它隐含地包含 <code>path_to_root</code>，
+并会考虑文件名中带有哈希的重命名文件。</p>
 <pre><code class="language-handlebars">&lt;link rel="stylesheet" href="{{ resource "css/chrome.css" }}"&gt;
 </code></pre>
 <h3 id="fa"><a class="header" href="#fa">fa</a></h3>
-<p>mdBook 包含 <a href="https://fontawesome.com">Font Awesome Free</a> 的 MIT 许可证的 SVG 文件副本。它接受三个位置参数：</p>
+<p>mdBook 包含一份来自 <a href="https://fontawesome.com">Font Awesome Free 的</a> MIT 许可 SVG 文件的副本。它接受三个位置参数：</p>
 <ol>
-<li>类型：<code>solid</code>、<code>regular</code> 和 <code>brands</code>（light 和 duotone 目前不支持）</li>
-<li>图标：从 <a href="https://fontawesome.com/v6/search">免费图标集</a> 中选择</li>
-<li>ID（可选）：如果包含，则会在图标的 <code>&lt;span&gt;</code> 包围标签中添加一个 HTML <code>id</code> 属性</li>
+<li>类型：可选 “solid”、“regular” 或 “brands”（目前不支持
+light 和 duotone）</li>
+<li>图标：可从
+<a href="https://fontawesome.com/v6/search">免费图标集</a>中选择的任何图标</li>
+<li>ID（可选）：如果包含，则会在图标外层的 <code>&lt;span&gt;</code>
+标签上添加 HTML ID 属性。</li>
 </ol>
-<p>例如，以下 Handlebars 语法将生成如下 HTML：</p>
+<p>例如，此 handlebars 语法将变成此 HTML：</p>
 <pre><code class="language-handlebars">{{fa "solid" "print" "print-button"}}
 </code></pre>
-<pre><code class="language-html">&lt;span class="fa-svg" id="print-button"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt;&lt;path d="M448 192V77.25c0-8.49-3.37-16.62-9.37-22.63L393.37 9.37c-6-6-14.14-9.37-22.63-9.37H96C78.33 0 64 14.33 64 32v160c-35.35 0-64 28.65-64 64v112c0 8.84 7.16 16 16 16h48v96c0 17.67 14.33 32 32 32h320c17.67 0 32-14.33 32-32v-96h48c8.84 0 16-7.16 16-16V256c0-35.35-28.65-64-64-64zm-64 256H128v-96h256v96zm0-224H128V64h192v48c0 8.84 7.16 16 16 16h48v96zm48 72c-13.25 0-24-10.75-24-24 0-13.26 10.75-24 24-24s24 10.74 24 24c0 13.25-10.75 24-24 24z"/&gt;&lt;/svg&gt;&lt;/span&gt;
+<pre><code class="language-html">&lt;span class=fa-svg id="print-button"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt;&lt;path d="M448 192V77.25c0-8.49-3.37-16.62-9.37-22.63L393.37 9.37c-6-6-14.14-9.37-22.63-9.37H96C78.33 0 64 14.33 64 32v160c-35.35 0-64 28.65-64 64v112c0 8.84 7.16 16 16 16h48v96c0 17.67 14.33 32 32 32h320c17.67 0 32-14.33 32-32v-96h48c8.84 0 16-7.16 16-16V256c0-35.35-28.65-64-64-64zm-64 256H128v-96h256v96zm0-224H128V64h192v48c0 8.84 7.16 16 16 16h48v96zm48 72c-13.25 0-24-10.75-24-24 0-13.26 10.75-24 24-24s24 10.74 24 24c0 13.25-10.75 24-24 24z"/&gt;&lt;/svg&gt;&lt;/span&gt;
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="语法高亮"><a class="header" href="#语法高亮">语法高亮</a></h1>
-<p>mdBook 使用 <a href="https://highlightjs.org">Highlight.js</a> 和一个自定义主题进行语法高亮。</p>
-<p>自动语言检测已关闭，因此您可能需要像下面这样指定使用的编程语言：</p>
+<p>mdBook 使用带有自定义主题的 <a href="https://highlightjs.org">Highlight.js</a> 进行语法高亮。</p>
+<p>自动语言检测已关闭，因此你大概需要按如下方式指定所使用的编程语言：</p>
 <pre><code class="language-markdown">```rust
 fn main() {
-    // 一些代码
+    // Some code
 }
 ```
 </code></pre>
 <h2 id="支持的语言"><a class="header" href="#支持的语言">支持的语言</a></h2>
-<p>这些语言默认受支持，但您可以通过提供自己的 <code>highlight.js</code> 文件添加更多语言：</p>
+<p>默认支持以下语言，但你可以通过提供自己的 <code>highlight.js</code> 文件来添加更多语言：</p>
 <ul>
 <li>apache</li>
 <li>armasm</li>
@@ -1322,24 +1343,25 @@ fn main() {
 <li>yaml</li>
 </ul>
 <h2 id="自定义主题"><a class="header" href="#自定义主题">自定义主题</a></h2>
-<p>与其他主题文件一样，用于语法高亮的文件可以被自定义。</p>
+<p>与主题的其他部分一样，用于语法高亮的文件可以被你自己的文件覆盖。</p>
 <ul>
-<li><em><strong>highlight.js</strong></em> 通常情况下您不需要覆盖这个文件，除非您想使用更新的版本。</li>
-<li><em><strong>highlight.css</strong></em> Highlight.js 使用的语法高亮主题。</li>
+<li><em><strong>highlight.js</strong></em> 通常你不需要覆盖此文件，除非你想使用更新的版本。</li>
+<li><em><strong>highlight.css</strong></em> highlight.js 用于语法高亮的主题。</li>
 </ul>
-<p>如果您想使用另一个主题，可以从他们的网站下载或自己创建一个，将其重命名为 <code>highlight.css</code> 并放在您书籍的 <code>theme</code> 文件夹中。</p>
-<p>现在您的主题将取代默认主题。</p>
+<p>如果你想为 <code>highlight.js</code> 使用另一个主题，请从其网站下载，或自己制作，将其重命名为 <code>highlight.css</code>，并将其放在你的书的 <code>theme</code> 文件夹中。</p>
+<p>现在你的主题将被使用，而不是默认主题。</p>
 <h2 id="改进默认主题"><a class="header" href="#改进默认主题">改进默认主题</a></h2>
-<p>如果您认为默认主题对某些语言看起来不太合适，或者可以改进，请随时 <a href="https://github.com/rust-lang/mdBook/issues">提交一个新的问题</a> 说明您的想法，团队会查看它。</p>
-<p>您也可以创建一个包含提议改进的拉取请求。</p>
-<p>总体来说，主题应该简洁而低调，不要使用太多的炫目颜色。</p>
+<p>如果你认为默认主题对于特定语言看起来不太合适，或者可以改进，请随时<a href="https://github.com/rust-lang/mdBook/issues">提交新的
+问题</a> 说明你的想法，团队会查看。</p>
+<p>你也可以创建一个包含所提议改进的拉取请求。</p>
+<p>总体而言，主题应该浅色且素雅，没有太多花哨的颜色。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="编辑器"><a class="header" href="#编辑器">编辑器</a></h1>
-<p>除了提供可运行的代码沙盒外，mdBook 还可选地允许代码块进行编辑。为了启用可编辑代码块，需要在 <em><strong>book.toml</strong></em> 中添加以下内容：</p>
+<p>除了提供可运行的代码示例外，mdBook 还允许以可选的方式使其可编辑。若要启用可编辑代码块，需要在 <em><strong>book.toml</strong></em> 中添加以下内容：</p>
 <pre><code class="language-toml">[output.html.playground]
 editable = true
 </code></pre>
-<p>启用可编辑代码块后，必须在代码块中添加 <code>editable</code> 属性使其可编辑：</p>
+<p>启用可编辑代码块后，必须向代码块添加 <code>editable</code> 属性，才能使其可编辑：</p>
 <pre><code class="language-markdown">```rust,editable
 fn main() {
     let number = 5;
@@ -1347,64 +1369,65 @@ fn main() {
 }
 ```
 </code></pre>
-<p>这将生成一个可编辑的沙盒：</p>
+<p>上述代码将生成如下可编辑的示例：</p>
 <pre class="playground"><code class="language-rust editable edition2018">fn main() {
     let number = 5;
     print!("{}", number);
 }</code></pre>
-<p>请注意可编辑沙盒中的新 <code>撤销更改</code> 按钮。</p>
+<p>注意可编辑示例中新增的 <code>Undo Changes</code> 按钮。</p>
 <h2 id="自定义编辑器"><a class="header" href="#自定义编辑器">自定义编辑器</a></h2>
-<p>默认情况下，编辑器是 <a href="https://ace.c9.io/">Ace</a> 编辑器，但如需使用其他编辑器，可以通过提供不同的文件夹来覆盖默认编辑器：</p>
+<p>默认情况下，编辑器为 <a href="https://ace.c9.io/">Ace</a> 编辑器，但如果需要，可通过提供不同的文件夹来覆盖该功能：</p>
 <pre><code class="language-toml">[output.html.playground]
 editable = true
 editor = "/path/to/editor"
 </code></pre>
-<p>请注意，为了使编辑器更改正常工作，需要覆盖 <code>theme</code> 文件夹中的 <code>book.js</code> 文件，因为它与默认的 Ace 编辑器有耦合关系。</p>
+<p>请注意，要使编辑器更改正常工作，需要覆盖 <code>theme</code> 文件夹中的 <code>book.js</code>，因为它与默认的 Ace 编辑器存在一些耦合。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="自定义字体"><a class="header" href="#自定义字体">自定义字体</a></h1>
-<p>自 v0.5 起，字体被视为静态资源并进行指纹处理。
-<a href="https://github.com/rust-lang/mdBook/issues/2958">这带来了困惑</a> 关于如何从 CSS 文件中引用它们。
-这是一个示例，展示如何引用它们：</p>
-<p>提醒一下，所有位于 <code>./theme/fonts/</code> 目录下的字体将被视为静态资源并进行指纹处理。<br>此外，根据 <a href="#theme">主题文档</a>，可以在 <code>./theme/fonts/fonts.css</code> 中声明额外的字体，该文件同样被视为静态资源。</p>
-<p>这允许我们在 <code>/theme/fonts/fonts.css</code> 中利用 <a href="#resource"><code>resource</code> 辅助函数</a>：</p>
+<p>自 v0.5 起，字体被视为静态资源，因此会进行指纹处理。
+<a href="https://github.com/rust-lang/mdBook/issues/2958">这带来了一些困惑</a>，主要在于如何从 CSS 文件中引用这些字体。
+下面是一个示例，展示如何实现：</p>
+<p>提醒一下，所有位于 <code>./theme/fonts/</code> 下的字体都会被视为静态资源，并会进行指纹处理。<br>此外，根据<a href="#theme">主题文档</a>，也可以在 <code>./theme/fonts/fonts.css</code> 中声明额外的字体，该文件同样被视为静态资源。</p>
+<p>这使我们能够在 <code>/theme/fonts/fonts.css</code> 中使用 <a href="#resource"><code>resource</code> 辅助函数</a>：</p>
 <pre><code class="language-css">@font-face {
     font-family: 'custom-font';
     src: url('{{ resource "fonts/Roboto.ttf" }}') format('truetype');
 }
 </code></pre>
-<p><code>{{ resource "fonts/Roboto.ttf" }}</code> 将被替换为文件的指纹名称，现在任何带有 <code>font-family: custom-font</code> 的 HTML 块都将使用 Roboto 字体。</p>
-<p>在我的情况下：</p>
+<p><code>{{ resource "fonts/Roboto.ttf" }}</code> 会被替换为该文件的指纹名称，此后任何带有 <code>font-family: custom-font</code> 的 HTML 块都会使用 Roboto 字体。</p>
+<p>在我的示例中：</p>
 <pre><code class="language-bash">$ ls book/fonts/
 fonts-f9156add.css  Roboto-27bccdc7.ttf
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="mathjax-支持"><a class="header" href="#mathjax-支持">MathJax 支持</a></h1>
-<p>mdBook 可选支持通过<a href="https://www.mathjax.org/">MathJax</a>显示数学方程。</p>
-<p>要启用 MathJax 支持，需要在 <code>book.toml</code> 文件中的 <code>output.html</code> 部分添加 <code>mathjax-support</code> 键并设置为 <code>true</code>。</p>
+<p>mdBook 通过 <a href="https://www.mathjax.org/">MathJax</a> 提供对数学公式的可选支持。</p>
+<p>要启用 MathJax，你需要在 <code>book.toml</code> 的 <code>output.html</code> 部分下添加 <code>mathjax-support</code> 键。</p>
 <pre><code class="language-toml">[output.html]
 mathjax-support = true
 </code></pre>
 <blockquote>
-<p><strong>注意:</strong> MathJax 通常使用的分隔符尚未支持。目前不能使用 <code>$$ ... $$</code> 分隔符，而 <code>\[ ... \]</code> 分隔符需要额外的反斜杠才能工作。希望这一限制很快会被取消。</p>
+<p><strong>注意：</strong> MathJax 通常使用的定界符尚未支持。你目前无法将 <code>$$ ... $$</code> 用作定界符，并且 <code>\[ ... \]</code> 定界符需要额外的反斜杠才能工作。希望这一限制很快会被解除。</p>
 </blockquote>
 <blockquote>
-<p><strong>注意:</strong> 当你在 MathJax 块中使用双反斜杠（例如在 <code>\begin{cases} \frac 1 2 \\ \frac 3 4 \end{cases}</code> 命令中）时，需要添加 <em>两个额外的</em> 反斜杠（例如 <code>\begin{cases} \frac 1 2 \\\\ \frac 3 4 \end{cases}</code>）。</p>
+<p><strong>注意：</strong> 当你在 MathJax 块中使用双反斜杠时（例如在 <code>\begin{cases} \frac 1 2 \\ \frac 3 4 \end{cases}</code> 这样的命令中），你需要添加 <em>两个额外的</em> 反斜杠（例如，<code>\begin{cases} \frac 1 2 \\\\ \frac 3 4 \end{cases}</code>）。</p>
 </blockquote>
-<h3 id="行内方程"><a class="header" href="#行内方程">行内方程</a></h3>
-<p>行内方程使用 <code>\\(</code> 和 <code>\\)</code> 分隔。例如，要显示以下行内方程 \( \int x dx = \frac{x^2}{2} + C \)，你需要写：</p>
+<h3 id="内联公式"><a class="header" href="#内联公式">内联公式</a></h3>
+<p>内联公式由 <code>\\(</code> 和 <code>\\)</code> 分隔。因此，例如，要渲染以下内联公式 \( \int x dx = \frac{x^2}{2} + C \)，你需要写成如下形式：</p>
 <pre><code>\\( \int x dx = \frac{x^2}{2} + C \\)
 </code></pre>
-<h3 id="块方程"><a class="header" href="#块方程">块方程</a></h3>
-<p>块方程使用 <code>\\[</code> 和 <code>\\]</code> 分隔。要显示以下方程</p>
+<h3 id="块级公式"><a class="header" href="#块级公式">块级公式</a></h3>
+<p>块级公式由 <code>\\[</code> 和 <code>\\]</code> 分隔。要渲染以下公式</p>
 <p>\[ \mu = \frac{1}{N} \sum_{i=0} x_i \]</p>
-<p>你需要写：</p>
+<p>你需要写成：</p>
 <pre><code class="language-bash">\\[ \mu = \frac{1}{N} \sum_{i=0} x_i \\]
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="mdbook-特定功能"><a class="header" href="#mdbook-特定功能">mdBook 特定功能</a></h1>
+<h1 id="mdbook-特有功能"><a class="header" href="#mdbook-特有功能">mdBook 特有功能</a></h1>
 <h2 id="隐藏代码行"><a class="header" href="#隐藏代码行">隐藏代码行</a></h2>
-<p>mdBook 中有一个功能，可以让您通过在代码行前添加特定前缀来隐藏代码行。</p>
-<p>对于 Rust 语言，可以在行前添加 <code># </code>（<code>#</code> 后跟一个空格）来隐藏这些行 <a href="https://doc.rust-lang.org/stable/rustdoc/write-documentation/documentation-tests.html#hiding-portions-of-the-example">就像在 Rustdoc 中一样</a>。 使用 <code>##</code> 可以转义该前缀，防止以字符串 <code># </code> 开头的行被隐藏（详情参见 <a href="https://doc.rust-lang.org/stable/rustdoc/write-documentation/documentation-tests.html#hiding-portions-of-the-example">Rustdoc 的文档</a>）。</p>
+<p>mdBook 有一个功能，可以通过在代码行前添加特定前缀来隐藏这些行。</p>
+<p>对于 Rust 语言，你可以在行前添加 <code># </code>（<code>#</code> 后跟一个空格）来隐藏它们，<a href="https://doc.rust-lang.org/stable/rustdoc/write-documentation/documentation-tests.html#hiding-portions-of-the-example">如 Rustdoc 中那样</a>。
+可以使用 <code>##</code> 对该前缀进行转义，以防止隐藏本应以字面字符串 <code># </code> 开头的行（更多细节请参见 <a href="https://doc.rust-lang.org/stable/rustdoc/write-documentation/documentation-tests.html#hiding-portions-of-the-example">Rustdoc 文档</a>）。</p>
 <pre><code class="language-bash"># fn main() {
     let x = 5;
     let y = 6;
@@ -1412,19 +1435,20 @@ mathjax-support = true
     println!("{}", x + y);
 # }
 </code></pre>
-<p>这将会渲染成</p>
+<p>将会渲染为</p>
 <pre class="playground"><code class="language-rust edition2018"><span class="boring">fn main() {
 </span>    let x = 5;
     let y = 6;
 
     println!("{}", x + y);
 <span class="boring">}</span></code></pre>
-<p>当您点击或悬停在代码块上方时，会出现一个眼睛图标（<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 80C222.8 80 169.2 109.6 128.1 147.7 89.6 183.5 63 226 49.4 256 63 286 89.6 328.5 128.1 364.3 169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256 513 226 486.4 183.5 447.9 147.7 406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1 3.3 7.9 3.3 16.7 0 24.6-14.9 35.7-46.2 87.7-93 131.1-47.1 43.7-111.8 80.6-192.6 80.6S142.5 443.2 95.4 399.4c-46.8-43.5-78.1-95.4-93-131.1-3.3-7.9-3.3-16.7 0-24.6 14.9-35.7 46.2-87.7 93-131.1zM288 336c44.2 0 80-35.8 80-80 0-29.6-16.1-55.5-40-69.3-1.4 59.7-49.6 107.9-109.3 109.3 13.8 23.9 39.7 40 69.3 40zm-79.6-88.4c2.5 .3 5 .4 7.6 .4 35.3 0 64-28.7 64-64 0-2.6-.2-5.1-.4-7.6-37.4 3.9-67.2 33.7-71.1 71.1zm45.6-115c10.8-3 22.2-4.5 33.9-4.5 8.8 0 17.5 .9 25.8 2.6 .3 .1 .5 .1 .8 .2 57.9 12.2 101.4 63.7 101.4 125.2 0 70.7-57.3 128-128 128-61.6 0-113-43.5-125.2-101.4-1.8-8.6-2.8-17.5-2.8-26.6 0-11 1.4-21.8 4-32 .2-.7 .3-1.3 .5-1.9 11.9-43.4 46.1-77.6 89.5-89.5z"/></svg></span>），可以切换隐藏行的可见性。</p>
-<p>默认情况下，这仅适用于标记为 <code>rust</code> 的代码示例。不过，您可以通过在 <code>book.toml</code> 文件中定义新的行隐藏前缀来为其他语言定义自定义前缀：</p>
+<p>当你点按或将鼠标悬停在代码块上时，会出现一个眼睛图标 (<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M288 80C222.8 80 169.2 109.6 128.1 147.7 89.6 183.5 63 226 49.4 256 63 286 89.6 328.5 128.1 364.3 169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256 513 226 486.4 183.5 447.9 147.7 406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1 3.3 7.9 3.3 16.7 0 24.6-14.9 35.7-46.2 87.7-93 131.1-47.1 43.7-111.8 80.6-192.6 80.6S142.5 443.2 95.4 399.4c-46.8-43.5-78.1-95.4-93-131.1-3.3-7.9-3.3-16.7 0-24.6 14.9-35.7 46.2-87.7 93-131.1zM288 336c44.2 0 80-35.8 80-80 0-29.6-16.1-55.5-40-69.3-1.4 59.7-49.6 107.9-109.3 109.3 13.8 23.9 39.7 40 69.3 40zm-79.6-88.4c2.5 .3 5 .4 7.6 .4 35.3 0 64-28.7 64-64 0-2.6-.2-5.1-.4-7.6-37.4 3.9-67.2 33.7-71.1 71.1zm45.6-115c10.8-3 22.2-4.5 33.9-4.5 8.8 0 17.5 .9 25.8 2.6 .3 .1 .5 .1 .8 .2 57.9 12.2 101.4 63.7 101.4 125.2 0 70.7-57.3 128-128 128-61.6 0-113-43.5-125.2-101.4-1.8-8.6-2.8-17.5-2.8-26.6 0-11 1.4-21.8 4-32 .2-.7 .3-1.3 .5-1.9 11.9-43.4 46.1-77.6 89.5-89.5z"/></svg></span>)，用于切换隐藏行的可见性。</p>
+<p>默认情况下，此功能仅适用于带有 <code>rust</code> 标注的代码示例。
+不过，你可以在 <code>book.toml</code> 中通过语言名称和前缀字符定义新的行隐藏前缀，为其他语言添加自定义前缀：</p>
 <pre><code class="language-toml">[output.html.code.hidelines]
 python = "~"
 </code></pre>
-<p>此前缀会隐藏所有以该前缀开始的行。 使用上述的 Python 前缀，如下代码：</p>
+<p>该前缀将隐藏以给定前缀开头的所有行。以上显示了 python 前缀，下面这段内容：</p>
 <pre><code class="language-bash">~hidden()
 nothidden():
 ~    hidden()
@@ -1438,7 +1462,7 @@ nothidden():
 </span><span class="boring">    hidden()
 </span>    nothidden()
 </code></pre>
-<p>此行为可以通过使用不同的前缀在本地进行覆盖。 这与上述效果相同：</p>
+<p>可以使用不同的前缀在本地覆盖此行为。这与上面的效果相同：</p>
 <pre><code class="language-markdown">```python,hidelines=!!!
 !!!hidden()
 nothidden():
@@ -1447,94 +1471,229 @@ nothidden():
     nothidden()
 ```
 </code></pre>
-<h2 id="rust-玩耍区"><a class="header" href="#rust-玩耍区">Rust 玩耍区</a></h2>
-<p>Rust 代码块会自动带有播放按钮（<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></svg></span>），点击后会执行代码并在代码块下方显示输出结果。
-这通过将代码发送到 <a href="https://play.rust-lang.org/">Rust 玩耍区</a> 来实现。</p>
+<h2 id="rust-playground"><a class="header" href="#rust-playground">Rust playground</a></h2>
+<p>Rust 语言代码块会自动获得一个播放按钮 (<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></svg></span>)，用于执行代码并在代码块正下方显示输出结果。
+此功能通过将代码发送到 <a href="https://play.rust-lang.org/">Rust playground</a> 实现。</p>
 <pre class="playground"><code class="language-rust edition2018"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>println!("Hello, World!");
 <span class="boring">}</span></code></pre>
-<p>如果没有 <code>main</code> 函数，代码会自动包裹在一个 <code>main</code> 函数中。</p>
-<p>如果您希望禁用某个代码块的播放按钮，可以在代码块中包含 <code>noplayground</code> 选项，如下所示：</p>
+<p>如果没有 <code>main</code> 函数，代码会自动被包裹在 <code>main</code> 函数中。</p>
+<p>如果你希望禁用某个代码块的播放按钮，可以在代码块中包含 <code>noplayground</code> 选项，如下所示：</p>
 <pre><code class="language-markdown">```rust,noplayground
 let mut name = String::new();
 std::io::stdin().read_line(&amp;mut name).expect("failed to read line");
 println!("Hello {}!", name);
 ```
 </code></pre>
-<p>或者，如果您希望在整个书中禁用所有代码块的播放按钮，可以在 <code>book.toml</code> 中进行如下配置：</p>
+<p>或者，如果你希望禁用书中所有代码块的播放按钮，可以在 <code>book.toml</code> 中这样编写配置。</p>
 <pre><code class="language-toml">[output.html.playground]
 runnable = false
 </code></pre>
 <h2 id="rust-代码块属性"><a class="header" href="#rust-代码块属性">Rust 代码块属性</a></h2>
-<p>可以在 Rust 代码块中通过逗号、空格或制表符分隔的项在语言名称后附加额外的属性。例如：</p>
+<p>在 Rust 代码块中，可以在语言名称之后添加用逗号、空格或制表符分隔的额外属性。例如：</p>
 <pre><code class="language-markdown">```rust,ignore
-# 此示例不会被测试。
+# This example won't be tested.
 panic!("oops!");
 ```
 </code></pre>
-<p>这些属性在使用 [<code>mdbook test</code>] 测试 Rust 代码块时特别有用。有关更多详情，请参阅 <a href="#rust-code-block-attributes">Rust 代码块属性</a>。</p>
-<h2 id="控制页面标题"><a class="header" href="#控制页面标题">控制页面标题</a></h2>
-<p>章节可以通过在页面顶部包含一个 <code>{{#title ...}}</code> 来设置与目录条目不同的页面标题。</p>
+<p>使用 <a href="#test-命令">测试 <code>mdbook test</code></a> 测试 Rust 示例时，这些属性尤为重要。
+它们使用的属性与 <a href="https://doc.rust-lang.org/rustdoc/documentation-tests.html#attributes">Rustdoc 属性</a> 相同，但有少量新增：</p>
+<ul>
+<li><code>editable</code> —— 启用 <a href="#编辑器">编辑器</a>。</li>
+<li><code>noplayground</code> —— 移除播放按钮，但仍会测试。</li>
+<li><code>mdbook-runnable</code> —— 强制显示播放按钮。
+此属性意在用于与 <code>ignore</code> 属性组合：对于不应测试但希望读者可以运行的示例。</li>
+<li><code>ignore</code> —— 不会测试，也不显示播放按钮，但仍会按 Rust 语法高亮。</li>
+<li><code>should_panic</code> —— 执行时应当产生 panic。</li>
+<li><code>no_run</code> —— 测试时编译代码但不运行。
+也不显示播放按钮。</li>
+<li><code>compile_fail</code> —— 代码应编译失败。</li>
+<li><code>edition2015</code>、<code>edition2018</code>、<code>edition2021</code>、<code>edition2024</code> —— 强制使用特定 Rust 版本。
+参见 <a href="#rust-options">全局 <code>rust.edition</code></a> 以进行全局设置。</li>
+</ul>
+<h2 id="包含文件"><a class="header" href="#包含文件">包含文件</a></h2>
+<p>使用以下语法，你可以将文件包含到你的书中：</p>
+<pre><code class="language-hbs">{{#include file.rs}}
+</code></pre>
+<p>文件路径必须相对于当前源文件。</p>
+<p>如果文件名包含空格，请用双引号包裹路径：</p>
+<pre><code class="language-hbs">{{#include "file with spaces.rs"}}
+</code></pre>
+<p>范围和锚点语法同样放在闭合引号之后：</p>
+<pre><code class="language-hbs">{{#include "file with spaces.rs":2:10}}
+{{#include "file with spaces.rs":my_anchor}}
+</code></pre>
+<p>引号内仅将 <code>\"</code> 和 <code>\\</code> 视为转义序列；任何其他反斜杠都会作为字面路径字符保留（这对 Windows 风格路径很有用）。未闭合的引号会导致错误。带引号的路径也适用于 <code>rustdoc_include</code>。</p>
+<p>mdBook 会将包含的文件解释为 Markdown。由于 include 命令通常用于插入代码片段和示例，你通常会用 <code>```</code> 包裹该命令，以便在不解释内容的情况下显示文件内容。</p>
+<pre><code class="language-hbs">```
+{{#include file.rs}}
+```
+</code></pre>
+<h2 id="包含文件的一部分"><a class="header" href="#包含文件的一部分">包含文件的一部分</a></h2>
+<p>通常你只需要文件的特定部分，例如与示例相关的行。我们支持四种不同的部分包含模式：</p>
+<pre><code class="language-hbs">{{#include file.rs:2}}
+{{#include file.rs::10}}
+{{#include file.rs:2:}}
+{{#include file.rs:2:10}}
+</code></pre>
+<p>第一个命令只包含 <code>file.rs</code> 文件中的第二行。第二个命令包含第 10 行之前的所有行，也就是说从第 11 行直到文件末尾的行会被省略。第三个命令包含从第 2 行开始的所有行，也就是说第一行会被省略。最后一个命令包含由第 2 行到第 10 行组成的 <code>file.rs</code> 摘录。</p>
+<p>为避免在修改包含的文件时破坏你的书，你还可以使用锚点而不是行号来包含特定部分。锚点是成对的匹配行。开始锚点的行必须匹配正则表达式 <code>ANCHOR:\s*[\w_-]+</code>，同样结束行必须匹配正则表达式 <code>ANCHOR_END:\s*[\w_-]+</code>。这允许你在任何类型的注释行中放置锚点。</p>
+<p>考虑要包含的以下文件：</p>
+<pre><code class="language-rs">/* ANCHOR: all */
+
+// ANCHOR: component
+struct Paddle {
+    hello: f32,
+}
+// ANCHOR_END: component
+
+////////// ANCHOR: system
+impl System for MySystem { ... }
+////////// ANCHOR_END: system
+
+/* ANCHOR_END: all */
+</code></pre>
+<p>在书中，你只需要：</p>
+<pre><code class="language-hbs">Here is a component:
+```rust,no_run,noplayground
+{{#include file.rs:component}}
+```
+
+Here is a system:
+```rust,no_run,noplayground
+{{#include file.rs:system}}
+```
+
+This is the full file.
+```rust,no_run,noplayground
+{{#include file.rs:all}}
+```
+</code></pre>
+<p>包含在锚点内的行中若包含锚点模式，则这些行会被忽略。</p>
+<h2 id="包含文件但最初隐藏除指定行以外的所有内容"><a class="header" href="#包含文件但最初隐藏除指定行以外的所有内容">包含文件但最初隐藏除指定行以外的所有内容</a></h2>
+<p><code>rustdoc_include</code> 辅助命令用于包含来自外部 Rust 文件的代码，这些文件包含完整示例，但最初只显示用行号或锚点指定的特定行，方式与 <code>include</code> 相同。</p>
+<p>不在行号范围内或不在锚点之间的行仍会被包含，但它们前面会加上 <code>#</code>。这样，读者可以展开片段以查看完整示例，而当你运行 <code>mdbook test</code> 时，Rustdoc 会使用完整示例。</p>
+<p>例如，考虑一个名为 <code>file.rs</code> 的文件，其中包含此 Rust 程序：</p>
+<pre class="playground"><code class="language-rust edition2018">fn main() {
+    let x = add_one(2);
+    assert_eq!(x, 3);
+}
+
+fn add_one(num: i32) -&gt; i32 {
+    num + 1
+}</code></pre>
+<p>你可以使用以下语法包含一个最初只显示第 2 行的片段：</p>
+<pre><code class="language-hbs">To call the `add_one` function, we pass it an `i32` and bind the returned value to `x`:
+
+```rust
+{{#rustdoc_include file.rs:2}}
+```
+</code></pre>
+<p>这与我们手动插入代码并使用 <code>#</code> 隐藏除第 2 行以外所有内容的效果相同：</p>
+<pre><code class="language-hbs">To call the `add_one` function, we pass it an `i32` and bind the returned value to `x`:
+
+```rust
+# fn main() {
+    let x = add_one(2);
+#     assert_eq!(x, 3);
+# }
+#
+# fn add_one(num: i32) -&gt; i32 {
+#     num + 1
+# }
+```
+</code></pre>
+<p>也就是说，它看起来如下（点击“展开”图标即可查看文件其余部分）：</p>
+<pre class="playground"><code class="language-rust edition2018"><span class="boring">fn main() {
+</span>    let x = add_one(2);
+<span class="boring">    assert_eq!(x, 3);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn add_one(num: i32) -&gt; i32 {
+</span><span class="boring">    num + 1
+</span><span class="boring">}</span></code></pre>
+<h2 id="插入可运行的-rust-文件"><a class="header" href="#插入可运行的-rust-文件">插入可运行的 Rust 文件</a></h2>
+<p>使用以下语法，你可以将可运行的 Rust 文件插入书中：</p>
+<pre><code class="language-hbs">{{#playground file.rs}}
+</code></pre>
+<p>Rust 文件路径必须相对于当前源文件。</p>
+<p>当点击播放时，代码片段会被发送到 <a href="https://play.rust-lang.org/">Rust playground</a> 进行编译和运行。结果会被返回并直接显示在代码下方。</p>
+<p>渲染后的代码片段如下所示：</p>
+<pre class="playground"><code class="language-rust edition2018">fn main() {
+    println!("Hello World!");
+<span class="boring">
+</span><span class="boring">    // You can even hide lines! :D
+</span><span class="boring">    println!("I am hidden! Expand the code snippet to see me");
+</span>}</code></pre>
+<p>在文件名后传递的任何额外值都会作为代码块属性包含在内。
+例如，<code>{{#playground example.rs editable}}</code> 会创建如下代码块：</p>
+<pre><code class="language-markdown">```rust,editable
+# Contents of example.rs here.
+```
+</code></pre>
+<p>而 <code>editable</code> 属性会启用 <a href="#编辑器">编辑器</a>，如 <a href="#rust-code-block-attributes">Rust 代码块属性</a> 中所述。</p>
+<h2 id="控制页面-title"><a class="header" href="#控制页面-title">控制页面 &lt;title&gt;</a></h2>
+<p>一个章节可以通过在页面顶部附近包含 <code>{{#title ...}}</code> 来设置不同于其在目录（侧边栏）中条目的 &lt;title&gt;。</p>
 <pre><code class="language-hbs">{{#title My Title}}
 </code></pre>
 <h2 id="mdbook-提供的-html-类"><a class="header" href="#mdbook-提供的-html-类">mdBook 提供的 HTML 类</a></h2>
-<img class="right" src="format/images/rust-logo-blk.svg" alt="The Rust logo">
+<img class="right" src="format/images/rust-logo-blk.svg" alt="Rust 标志">
 <h3 id="classleft-和-right"><a class="header" href="#classleft-和-right"><code>class="left"</code> 和 <code>"right"</code></a></h3>
-<p>这些类默认提供，用于内联 HTML 来浮动图像。</p>
+<p>这些类默认提供，用于通过内联 HTML 使图片浮动。</p>
 <pre><code class="language-html">&lt;img class="right" src="images/rust-logo-blk.svg" alt="The Rust logo"&gt;
 </code></pre>
 <h3 id="classhidden"><a class="header" href="#classhidden"><code>class="hidden"</code></a></h3>
-<p>具有 <code>hidden</code> 类的 HTML 标签不会显示。</p>
-<pre><code class="language-html">&lt;div class="hidden"&gt;这将不会被看到。&lt;/div&gt;
+<p>带有 <code>hidden</code> 类的 HTML 标签不会显示。</p>
+<pre><code class="language-html">&lt;div class="hidden"&gt;This will not be seen.&lt;/div&gt;
 </code></pre>
-<div class="hidden">这将不会被看到。</div>
+<div class="hidden">这不会被看到。</div>
 
-<h2 id="font-awesome-图标"><a class="header" href="#font-awesome-图标">Font-Awesome 图标</a></h2>
-<p>mdBook 包含了 Font Awesome Free 的 MIT 许可的 SVG 文件版本。 它模仿了 <code>&lt;i&gt;</code> 语法，但将其结果转换为内联 SVG。只包括了常规、实心和品牌图标；未包括付费的轻量级图标。</p>
+<h2 id="font-awesome-图标"><a class="header" href="#font-awesome-图标">Font Awesome 图标</a></h2>
+<p>mdBook 包含 <a href="https://fontawesome.com">Font Awesome 免费版</a> 第 6 版 MIT 许可证的 SVG 文件副本。它模拟 <code>&lt;i&gt;</code> 语法，但将结果转换为内联 SVG。仅包含常规、实体和品牌图标；浅色图标等付费功能未包含。</p>
 <p>例如，给定以下 HTML 语法：</p>
-<pre><code class="language-hbs">结果看起来像这样: &lt;i class="fa-solid fa-print"&gt;&lt;/i&gt;
+<pre><code class="language-hbs">The result looks like this: &lt;i class="fa-solid fa-print"&gt;&lt;/i&gt;
 </code></pre>
-<p>结果看起来像这样: <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span></p>
-<p>更多可用图标可以在 <a href="https://fontawesome.com/v6/search">免费图标集</a> 中查看。</p>
+<p>结果如下所示：<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg></span></p>
+<p>可在<a href="https://fontawesome.com/v6/search">免费图标集</a>中查看可用图标。</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="markdown"><a class="header" href="#markdown">Markdown</a></h1>
-<p>mdBook 的 <a href="https://github.com/raphlinus/pulldown-cmark">解析器</a> 遵循 <a href="https://commonmark.org/">CommonMark</a> 规范，并包含一些扩展，如下所述。
-您可以快速浏览 <a href="https://commonmark.org/help/tutorial/">教程</a>，
-或 <a href="https://spec.commonmark.org/dingus/">尝试</a> 实时使用 CommonMark。本文档不涵盖 Markdown 的完整概述，但以下是一些基本内容的高层次概述。更深入的体验，请查看
+<p>mdBook 的<a href="https://github.com/raphlinus/pulldown-cmark">解析器</a>遵循 <a href="https://commonmark.org/">CommonMark</a> 规范，并包含下文描述的一些扩展。
+你可以快速查看<a href="https://commonmark.org/help/tutorial/">教程</a>，
+或实时<a href="https://spec.commonmark.org/dingus/">体验</a> CommonMark。完整的 Markdown 概述不属于本文档的范围，但下面是部分基础内容的高层概览。若想获得更深入的了解，请查看
 <a href="https://www.markdownguide.org">Markdown 指南</a>。</p>
-<h2 id="文本和段落"><a class="header" href="#文本和段落">文本和段落</a></h2>
-<p>文本的渲染相对可预测：</p>
+<h2 id="文本与段落"><a class="header" href="#文本与段落">文本与段落</a></h2>
+<p>文本渲染相对可预测：</p>
 <pre><code class="language-markdown">Here is a line of text.
 
 This is a new line.
 </code></pre>
-<p>看起来就像您期望的那样：</p>
-<p>这里是一行文本。</p>
-<p>这是一行新文本。</p>
+<p>看起来可能正如你所料：</p>
+<p>这里有一行文本。</p>
+<p>这是一个新行。</p>
 <h2 id="标题"><a class="header" href="#标题">标题</a></h2>
-<p>标题使用 <code>#</code> 符号，应单独放在一行中。更多 <code>#</code> 表示更小的标题：</p>
-<pre><code class="language-markdown">### 一个标题
+<p>标题使用 <code>#</code> 标记，并应单独成行。更多的 <code>#</code> 表示更小的标题：</p>
+<pre><code class="language-markdown">### A heading 
 
-一些文本。
+Some text.
 
-#### 一个更小的标题
+#### A smaller heading 
 
-更多文本。
+More text.
 </code></pre>
 <h3 id="一个标题"><a class="header" href="#一个标题">一个标题</a></h3>
 <p>一些文本。</p>
 <h4 id="一个更小的标题"><a class="header" href="#一个更小的标题">一个更小的标题</a></h4>
 <p>更多文本。</p>
 <h2 id="列表"><a class="header" href="#列表">列表</a></h2>
-<p>列表可以是无序的或有序的。有序列表会自动排序：</p>
-<pre><code class="language-markdown">* 牛奶
-* 鸡蛋
-* 黄油
+<p>列表可以是无序或有序。有序列表会自动编号：</p>
+<pre><code class="language-markdown">* milk
+* eggs
+* butter
 
-1. 胡萝卜
-1. 芹菜
-1. 萝卜
+1. carrots
+1. celery
+1. radishes
 </code></pre>
 <ul>
 <li>牛奶</li>
@@ -1548,149 +1707,167 @@ This is a new line.
 </ol>
 <h2 id="链接"><a class="header" href="#链接">链接</a></h2>
 <p>链接到 URL 或本地文件很简单：</p>
-<pre><code class="language-markdown">使用 [mdBook](https://github.com/rust-lang/mdBook)。
+<pre><code class="language-markdown">Use [mdBook](https://github.com/rust-lang/mdBook). 
 
-阅读 [mdBook](mdbook.md)。
+Read about [mdBook](mdbook.md).
 
-现在有一个 [mdBook 链接]，不像上面的链接，不是内联的。
+And now [an mdBook link] that is not inline, unlike the above.
 
-一个裸 URL: &lt;https://www.rust-lang.org&gt;。
+A bare url: &lt;https://www.rust-lang.org&gt;.
 
-[mdBook 链接]: https://github.com/rust-lang/mdBook
+[an mdBook link]: https://github.com/rust-lang/mdBook
 </code></pre>
 <p>使用 <a href="https://github.com/rust-lang/mdBook">mdBook</a>。</p>
-<p>阅读 <a href="#mdbook-特定功能">mdBook</a>。</p>
-<p>现在有一个 <a href="https://github.com/rust-lang/mdBook">mdBook 链接</a>，不像上面的链接，不是内联的。</p>
-<p>一个裸 URL: <a href="https://www.rust-lang.org">https://www.rust-lang.org</a>。</p>
+<p>阅读关于 <a href="#mdbook-特有功能">mdBook</a>。</p>
+<p>现在是 <a href="https://github.com/rust-lang/mdBook">mdBook 链接</a>，不像上面那样是内联链接。</p>
+<p>一个裸 URL：<a href="https://www.rust-lang.org">https://www.rust-lang.org</a>。</p>
 <hr>
-<p>相对链接以 <code>.md</code> 结尾的会被转换为 <code>.html</code> 扩展名。
+<p>以 <code>.md</code> 结尾的相对链接会被转换为 <code>.html</code> 扩展名。
 建议尽可能使用 <code>.md</code> 链接。
-这在不在 mdBook 外查看 Markdown 文件时很有用，例如在 GitHub 或 GitLab 中，它们会自动渲染 Markdown。</p>
-<p>链接到 <code>README.md</code> 的会被转换为 <code>index.html</code>。
-这是因为一些服务（如 GitHub）会自动渲染 README 文件，但 Web 服务器通常期望根文件名为 <code>index.html</code>。</p>
-<p>您可以使用 <code>#</code> 片段链接到单独的标题。
-例如，<code>mdbook.md#text-and-paragraphs</code> 会链接到上面的 <a href="#text-and-paragraphs">文本和段落</a> 部分。
-ID 是通过将标题转换为小写并将空格替换为破折号创建的。
-您可以点击任何标题并查看浏览器中的 URL 以查看片段的样子。</p>
-<h2 id="图像"><a class="header" href="#图像">图像</a></h2>
-<p>包含图像的方式与 <em>链接</em> 部分中所述类似。以下 Markdown
-包括在与该文件同一目录下的 <code>images</code> 目录中的 Rust 标志 SVG 图像：</p>
+这在 mdBook 外部查看 Markdown 文件时很有用，例如在 GitHub 或 GitLab 上，这些服务会自动渲染 Markdown。</p>
+<p>链接到 <code>README.md</code> 会被转换为 <code>index.html</code>。
+这样处理是因为 GitHub 等某些服务会自动渲染 README 文件，但 Web 服务器通常期望根文件名为 <code>index.html</code>。</p>
+<p>你可以使用 <code>#</code> 片段链接到单独的标题。
+例如，<code>mdbook.md#text-and-paragraphs</code> 会链接到上面的<a href="#text-and-paragraphs">文本与段落</a>节。
+该 ID 由标题文本转换生成，例如转换为小写并将空格替换为短横线。
+你可以点击任意标题，查看浏览器中的 URL，了解片段的样子。</p>
+<h2 id="图片"><a class="header" href="#图片">图片</a></h2>
+<p>在 Markdown 中包含图片只需要加入一个图片链接，类似于上面的_链接_节。下面的 Markdown
+包含位于本文件同级 <code>images</code> 目录中的 Rust 标志 SVG 图片：</p>
 <pre><code class="language-markdown">![The Rust Logo](images/rust-logo-blk.svg)
 </code></pre>
-<p>构建时会生成以下 HTML：</p>
+<p>使用 mdBook 构建时，这会生成以下 HTML：</p>
 <pre><code class="language-html">&lt;p&gt;&lt;img src="images/rust-logo-blk.svg" alt="The Rust Logo" /&gt;&lt;/p&gt;
 </code></pre>
-<p>当然，会显示如下图像：</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="format/images/rust-logo-blk.svg" alt="The Rust Logo"><span class="img-wrapper"><img src="format/images/rust-logo-blk.svg" alt="The Rust Logo"></span></label></p>
+<p>当然，这也会像下面这样显示图片：</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="format/images/rust-logo-blk.svg" alt="Rust 标志"><span class="img-wrapper"><img src="format/images/rust-logo-blk.svg" alt="Rust 标志"></span></label></p>
 <h2 id="扩展"><a class="header" href="#扩展">扩展</a></h2>
-<p>mdBook 有几个超出标准 CommonMark 规范的扩展。</p>
+<p>mdBook 在标准 CommonMark 规范之外还有若干扩展。</p>
 <h3 id="删除线"><a class="header" href="#删除线">删除线</a></h3>
-<p>通过在文本周围包裹一个或两个波浪线字符，可以将文本渲染成带有水平删除线的形式：</p>
-<pre><code class="language-text">这是一个 ~~删除线文本~~ 的例子。
+<p>可以通过在文本每侧添加一个或两个波浪线字符，使文本渲染时中间带有水平删除线：</p>
+<pre><code class="language-text">An example of ~~strikethrough text~~.
 </code></pre>
-<p>此示例将渲染为：</p>
+<p>此示例渲染为：</p>
 <blockquote>
-<p>这是一个 <del>删除线文本</del> 的例子。</p>
+<p>一个 <del>删除线文本</del> 的示例。</p>
 </blockquote>
-<p>这遵循 [GitHub 删除线扩展][strikethrough]。</p>
+<p>这遵循 <a href="https://github.github.com/gfm/#strikethrough-extension-">GitHub 删除线扩展</a>。</p>
 <h3 id="脚注"><a class="header" href="#脚注">脚注</a></h3>
-<p>脚注会生成一个小的编号链接，点击该链接会将读者带到脚注文本在项目底部的位置。脚注标签的写法类似于链接引用，前面有 ^ 符号。脚注文本的写法类似于链接引用定义，标签后面的文本即为内容。示例：</p>
-<pre><code class="language-text">这是一个脚注[^note]的例子。
+<p>脚注会在文本中生成一个小型编号链接，点击后会将读者跳转到该条目底部的脚注文本。脚注
+标签的书写方式类似链接引用，只是在前面加一个脱字符。脚注文本的书写方式类似链接引用定义，
+标签后跟文本。示例：</p>
+<pre><code class="language-text">This is an example of a footnote[^note].
 
-[^note]: 这是脚注的内容，会在底部渲染出来。
+[^note]: This text is the contents of the footnote, which will be rendered
+    towards the bottom.
 </code></pre>
-<p>此示例将渲染为：</p>
+<p>此示例渲染为：</p>
 <blockquote>
-<p>这是一个脚注<sup class="footnote-reference" id="fr-note-1"><a href="#footnote-note">1</a></sup>的例子。</p>
+<p>这是一个脚注<sup class="footnote-reference" id="fr-note-1"><a href="#footnote-note">1</a></sup>的示例。</p>
 </blockquote>
-<p>脚注会根据写入的顺序自动编号。</p>
+<p>脚注会根据书写顺序自动编号。</p>
 <h3 id="表格"><a class="header" href="#表格">表格</a></h3>
-<p>可以使用竖线和破折号绘制表格的行和列，这些会被转换为 HTML 表格以匹配形状。示例：</p>
-<pre><code class="language-text">| 头1 | 头2 |
-|-----|-----|
-| abc | def |
+<p>表格可以使用竖线和短横线来绘制行和列。这些内容会被转换为形状匹配的 HTML 表格。示例：</p>
+<pre><code class="language-text">| Header1 | Header2 |
+|---------|---------|
+| abc     | def     |
 </code></pre>
-<p>此示例将渲染为：</p>
+<p>此示例渲染效果类似：</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>头1</th><th>头2</th></tr>
+<tr><th>标题1</th><th>标题2</th></tr>
 </thead>
 <tbody>
-<tr><td>abc</td><td>def</td></tr>
+<tr><td>甲</td><td>乙</td></tr>
 </tbody>
 </table>
 </div>
-<p>请参阅 [GitHub 表格扩展][tables] 的规范，了解更多确切支持的语法。</p>
+<p>更多确切语法细节，请参阅 <a href="https://github.github.com/gfm/#tables-extension-">GitHub 表格扩展</a> 规范。</p>
 <h3 id="任务列表"><a class="header" href="#任务列表">任务列表</a></h3>
-<p>任务列表可以作为已完成事项的清单使用。示例：</p>
-<pre><code class="language-md">- [x] 完成任务
-- [ ] 未完成任务
+<p>任务列表可用作已完成事项的清单。示例：</p>
+<pre><code class="language-md">- [x] Complete task
+- [ ] Incomplete task
 </code></pre>
 <p>这将渲染为：</p>
 <blockquote>
 <ul>
-<li><input disabled="" type="checkbox" aria-hidden="true" checked=""> 完成任务</li>
+<li><input disabled="" type="checkbox" aria-hidden="true" checked=""> 已完成任务</li>
 <li><input disabled="" type="checkbox" aria-hidden="true"> 未完成任务</li>
 </ul>
 </blockquote>
-<p>请参阅 [任务列表扩展] 规范，了解更多详情。</p>
+<p>更多细节，请参阅<a href="https://github.github.com/gfm/#task-list-items-extension-">任务列表扩展</a>规范。</p>
 <h3 id="智能标点"><a class="header" href="#智能标点">智能标点</a></h3>
-<p>某些 ASCII 标点序列会自动转换为智能标点：</p>
-<pre><code class="language-text">这是“智能标点”的例子。
-</code></pre>
-<p>此示例将渲染为：</p>
-<p>这是“智能标点”的例子。</p>
+<p>某些 ASCII 标点序列会自动转换为精致的 Unicode 字符：</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>ASCII 序列</th><th>Unicode</th></tr>
+</thead>
+<tbody>
+<tr><td><code>--</code></td><td>–</td></tr>
+<tr><td><code>---</code></td><td>—</td></tr>
+<tr><td><code>...</code></td><td>…</td></tr>
+<tr><td><code>"</code></td><td>“ 或 ”，取决于上下文</td></tr>
+<tr><td><code>'</code></td><td>‘ 或 ’，取决于上下文</td></tr>
+</tbody>
+</table>
+</div>
+<p>因此，无需手动输入这些 Unicode 字符！</p>
+<p>此功能默认启用。
+若要禁用它，请参阅 <a href="#html-renderer-options"><code>output.html.smart-punctuation</code></a> 配置选项。</p>
 <h3 id="标题属性"><a class="header" href="#标题属性">标题属性</a></h3>
-<p>标题可以有自定义的 HTML ID 和类。这可以让您在更改标题文本时保留相同的 ID，还可以让您向标题添加多个类。</p>
+<p>标题可以具有自定义 HTML ID 和类。这使你在更改标题文本时仍可以保持同一 ID，也允许你在标题中添加多个类。</p>
 <p>示例：</p>
-<pre><code class="language-md"># 示例标题 { #first .class1 .class2 }
+<pre><code class="language-md"># Example heading { #first .class1 .class2 }
 </code></pre>
-<p>这会生成一个含有 <code>Example heading</code> 内容、ID <code>first</code> 和类 <code>class1</code> 和 <code>class2</code> 的一级标题。注意属性应该用空格分隔。</p>
-<p>更多信息请参阅 <a href="https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt">标题属性规范页面</a>。</p>
+<p>这会使标题级别为 1，内容为 <code>Example heading</code>，ID 为 <code>first</code>，类为 <code>class1</code> 和 <code>class2</code>。请注意，属性之间应使用空格分隔。</p>
+<p>更多信息可以在<a href="https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt">标题属性规范页面</a>中找到。</p>
 <h3 id="定义列表"><a class="header" href="#定义列表">定义列表</a></h3>
-<p>定义列表可用于如词典条目等用途。词典条目单独列出，后跟一个或多个定义。每个定义必须以 <code>:</code> 开头（0-2 个空格后）。</p>
+<p>定义列表可用于术语表条目。术语单独成行，随后是一个或多个定义。每个定义必须以 <code>:</code> 开头（前面可有 0-2 个空格）。</p>
 <p>示例：</p>
-<pre><code class="language-md">术语 A
-  : 这是术语 A 的定义。文本可以跨越多行。
+<pre><code class="language-md">term A
+  : This is a definition of term A. Text
+    can span multiple lines.
 
-术语 B
-  : 这是术语 B 的定义。
-  : 这有一个以上的定义。
+term B
+  : This is a definition of term B.
+  : This has more than one definition.
 </code></pre>
 <p>这将渲染为：</p>
 <dl>
 <dt id="术语-a"><a class="header" href="#术语-a">术语 A</a></dt>
-<dd>这是术语 A 的定义。文本可以跨越多行。</dd>
+<dd>这是术语 A 的定义。文本可以
+跨多行。</dd>
 <dt id="术语-b"><a class="header" href="#术语-b">术语 B</a></dt>
 <dd>这是术语 B 的定义。</dd>
-<dd>这有一个以上的定义。</dd>
+<dd>它有多个定义。</dd>
 </dl>
-<p>术语和标题一样可以点击，点击会将浏览器的 URL 指向该术语。</p>
-<p>更多信息请参阅 <a href="https://github.com/pulldown-cmark/pulldown-cmark/blob/HEAD/pulldown-cmark/specs/definition_lists.txt">定义列表规范</a> 和 <a href="https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Glossaries#General_guidelines_for_writing_glossaries">维基百科词典编写指南</a>。</p>
+<p>术语就像标题一样可点击，这会将浏览器 URL 直接指向该术语。</p>
+<p>更多关于语法细节的信息，请参阅<a href="https://github.com/pulldown-cmark/pulldown-cmark/blob/HEAD/pulldown-cmark/specs/definition_lists.txt">定义列表规范</a>。关于编写术语表的指南，请参阅<a href="https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Glossaries#General_guidelines_for_writing_glossaries">维基百科术语表指南</a>。</p>
 <p>此功能默认启用。
-要禁用，请参阅 <a href="#html-renderer-options">配置选项</a>。</p>
-<h3 id="提示"><a class="header" href="#提示">提示</a></h3>
-<p>提示是一种用于高亮重要信息的特殊类型的通知块。它写成一个带特殊标签的引用块。</p>
+若要禁用它，请参阅 <a href="#html-renderer-options"><code>output.html.definition-lists</code></a> 配置选项。</p>
+<h3 id="提示块"><a class="header" href="#提示块">提示块</a></h3>
+<p>提示块是一种特殊类型的标注或通知块，用于突出重要信息。它写成块引用，并在第一行带有特殊标记。</p>
 <pre><code class="language-md">&gt; [!NOTE]
-&gt; 通用信息或附加上下文。
+&gt; General information or additional context.
 
 &gt; [!TIP]
-&gt; 有用的建议或最佳实践。
+&gt; A helpful suggestion or best practice.
 
 &gt; [!IMPORTANT]
-&gt; 不可错过的关键信息。
+&gt; Key information that shouldn't be missed.
 
 &gt; [!WARNING]
-&gt; 突出潜在风险的关键信息。
+&gt; Critical information that highlights a potential risk.
 
 &gt; [!CAUTION]
-&gt; 需要谨慎处理的潜在问题的信息。
+&gt; Information about potential issues that require caution.
 </code></pre>
-<p>这将渲染为：</p>
+<p>这些将渲染为：</p>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>通用信息或附加上下文。</p>
+<p>一般信息或附加上下文。</p>
 </blockquote>
 <blockquote class="blockquote-tag blockquote-tag-tip">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
@@ -1698,128 +1875,153 @@ ID 是通过将标题转换为小写并将空格替换为破折号创建的。
 </blockquote>
 <blockquote class="blockquote-tag blockquote-tag-important">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
-<p>不可错过的关键信息。</p>
+<p>不应错过的关键信息。</p>
 </blockquote>
 <blockquote class="blockquote-tag blockquote-tag-warning">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
-<p>突出潜在风险的关键信息。</p>
+<p>突出潜在风险的重要信息。</p>
 </blockquote>
 <blockquote class="blockquote-tag blockquote-tag-caution">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p>
-<p>需要谨慎处理的潜在问题的信息。</p>
+<p>需要注意的潜在问题信息。</p>
 </blockquote>
 <p>此功能默认启用。
-要禁用，请参阅 <a href="#html-renderer-options">配置选项</a>。</p>
+若要禁用它，请参阅 <a href="#html-renderer-options"><code>output.html.admonitions</code></a> 配置选项。</p>
 <h2 id="放大"><a class="header" href="#放大">放大</a></h2>
-<p>章节中的所有图片都有一个“放大”功能：点击它可以变大，再次点击可以变回原尺寸。您还可以使用键盘聚焦图片，并按下空格键来放大和缩小。</p>
+<p>所有章节内容中的图片都具有“放大”功能：你可以点击图片使其变大，再次点击即可缩小。你也可以使用键盘聚焦图片，并按空格键放大或缩小。</p>
 <hr>
 <ol class="footnote-definition">
 <li id="footnote-note">
-<p>这是脚注的内容，会在底部渲染出来。 <a href="#fr-note-1">↩</a></p>
+<p>这段文本是脚注的内容，它会渲染到
+页面底部。 <a href="#fr-note-1">↩</a></p>
 </li>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="在持续集成中运行-mdbook"><a class="header" href="#在持续集成中运行-mdbook">在持续集成中运行 <code>mdBook</code></a></h1>
-<p>有许多服务，如 <a href="https://docs.github.com/en/actions">GitHub Actions</a> 或 <a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a>，可以用来自动测试和部署您的书籍。</p>
-<p>以下提供了一些关于如何配置服务以运行 mdBook 的一般性指南。具体的解决方案可以在 <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">自动部署</a> 维基页面找到。</p>
+<h1 id="在持续集成中运行-mdbook"><a class="header" href="#在持续集成中运行-mdbook">在持续集成中运行 <code>mdbook</code></a></h1>
+<p>有许多服务可用于自动测试和部署你的书籍，例如 <a href="https://docs.github.com/en/actions">GitHub Actions</a> 或 <a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a>。</p>
+<p>下文提供了关于如何配置你的服务以运行 mdBook 的一些通用指南。
+具体方法可在 <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">自动部署</a> wiki 页面中找到。</p>
 <h2 id="安装-mdbook"><a class="header" href="#安装-mdbook">安装 mdBook</a></h2>
-<p>安装 mdBook 有几种不同的策略。具体方法取决于您的需求和偏好。</p>
-<h3 id="预编译二进制文件"><a class="header" href="#预编译二进制文件">预编译二进制文件</a></h3>
-<p>使用在 <a href="https://github.com/rust-lang/mdBook/releases">GitHub 发布页面</a> 上找到的预编译二进制文件可能是最简单的方法。一个简单的办法是使用流行的 <code>curl</code> 命令行工具下载可执行文件：</p>
+<p>有几种不同的安装 mdBook 策略。
+具体方法取决于你的需求和偏好。</p>
+<h3 id="预编译二进制文件-1"><a class="header" href="#预编译二进制文件-1">预编译二进制文件</a></h3>
+<p>也许最简单的方法是使用 <a href="https://github.com/rust-lang/mdBook/releases">GitHub 发布页面</a> 上的预编译二进制文件。
+一种简单的方法是使用常用的 <code>curl</code> 命令行工具下载可执行文件：</p>
 <pre><code class="language-sh">mkdir bin
 curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
 bin/mdbook build
 </code></pre>
-<p>这种方法的一些考虑因素：</p>
+<p>这种方式的几点考虑：</p>
 <ul>
-<li>这种方法相对快速，并且不一定需要处理缓存。</li>
-<li>这种方法不需要安装 Rust。</li>
-<li>指定特定 URL 意味着您需要手动更新脚本来获取新版本。如果您希望锁定特定版本，这可能是一个好处。然而，一些用户更喜欢在新版本发布时自动获取。</li>
-<li>您依赖于 GitHub CDN 可用。</li>
+<li>这种方式相对较快，并且不一定需要处理缓存。</li>
+<li>这种方式不需要安装 Rust。</li>
+<li>指定特定 URL 意味着你必须手动更新脚本才能获取新版本。
+如果你想锁定到特定版本，这可能是一种优势。
+然而，有些用户更希望在发布新版本时自动获取新版本。</li>
+<li>你依赖于 GitHub CDN 可用。</li>
 </ul>
 <h3 id="从源代码构建"><a class="header" href="#从源代码构建">从源代码构建</a></h3>
-<p>从源代码构建需要安装 Rust。一些服务已经预装了 Rust，但如果您的服务没有，您需要添加一个安装步骤。</p>
-<p>安装 Rust 之后，可以使用 <code>cargo install</code> 命令构建和安装 mdBook。我们建议使用 SemVer 版本指定符，以确保获取最新的 <strong>非破坏性</strong> 版本的 mdBook。例如：</p>
+<p>从源代码构建需要安装 Rust。
+一些服务已经预装了 Rust，但如果你的服务没有预装，你将需要添加一个安装步骤。</p>
+<p>安装 Rust 后，可以使用 <code>cargo install</code> 来构建并安装 mdBook。
+我们建议使用 SemVer 版本说明符，这样你就能获得最新的 <strong>非破坏性</strong> 版本 mdBook。
+例如：</p>
 <pre><code class="language-sh">cargo install mdbook --no-default-features --features search --vers "^0.5.4" --locked
 </code></pre>
-<p>这包括几个推荐的选项：</p>
+<p>这包含了几项推荐选项：</p>
 <ul>
-<li><code>--no-default-features</code> — 禁用如 <code>mdbook serve</code> 使用的 HTTP 服务器之类的默认功能，这些功能在 CI 中可能不需要。这将显著加快构建时间。</li>
-<li><code>--features search</code> — 禁用默认功能后，您需要手动启用所需的特性，如内置的 <a href="#search">搜索</a> 功能。</li>
-<li><code>--vers "^0.5.4"</code> — 这将安装 <code>0.5</code> 版本系列的最新版本。然而，后续的不兼容版本如 <code>0.6.0</code> 将不会安装，因为它们可能会破坏您的构建。Cargo 将自动升级 mdBook，如果您已经安装了一个较旧的版本。如果您希望锁定特定版本的 mdBook，可以将 <code>^</code> 替换为 <code>=</code>。</li>
-<li><code>--locked</code> — 这将使用 mdBook 发布时使用的依赖项。如果没有 <code>--locked</code>，它将使用所有依赖项的最新版本，这可能包括自上次发布以来的一些修复，但也可能（很少）导致构建问题。</li>
+<li><code>--no-default-features</code> — 禁用诸如 <code>mdbook serve</code> 使用的 HTTP 服务器等功能，这些功能在 CI 上很可能不需要。
+这会显著加快构建速度。</li>
+<li><code>--features search</code> — 禁用默认功能意味着你应该随后手动启用你需要的功能，例如内置的 <a href="#search">搜索</a> 功能。</li>
+<li><code>--vers "^0.5.4"</code> — 这将安装 <code>0.5</code> 版本系列中的最新版本。
+但是，像 <code>0.6.0</code> 这样的语义版本不兼容版本不会被安装，因为它们可能会破坏你的构建。
+如果你已经安装了旧版本，Cargo 会自动升级 mdBook。
+如果你想坚持使用特定版本的 mdBook，请将 <code>^</code> 替换为 <code>=</code>。</li>
+<li><code>--locked</code> — 这将使用 mdBook 发布时所使用的依赖项。
+如果不使用 <code>--locked</code>，它将使用所有依赖项的最新版本，这些版本可能包含自上次发布以来的一些修复，但（很少）也可能导致构建问题。</li>
 </ul>
-<p>您可能需要调查缓存选项，因为构建 mdBook 可能会比较慢。</p>
+<p>你可能需要调查缓存选项，因为构建 mdBook 可能有点慢。</p>
 <h2 id="运行测试"><a class="header" href="#运行测试">运行测试</a></h2>
-<p>您可能希望每次推送更改或创建拉取请求时都运行 <code>mdbook test</code> 测试。这可以用来验证书籍中的 Rust 代码示例。</p>
-<p>这需要安装 Rust。一些服务已经预装了 Rust，但如果您的服务没有，则需要添加一个安装步骤。</p>
-<p>除了确保安装了适当版本的 Rust 之外，其余只需要运行 <code>mdbook test</code> 命令即可。</p>
-<p>您可能还希望考虑运行其他类型的测试，如 <a href="https://github.com/marxin/mdbook-linkcheck2#continuous-integration">mdbook-linkcheck2</a>，这将检查断开的链接。或者，如果您有自定义的样式检查、拼写检查或其他测试，可以在 CI 中运行它们。</p>
+<p>你可能希望每次推送更改或创建拉取请求时都使用 <a href="#test-命令"><code>mdbook test</code></a> 运行测试。
+这可用于验证书中 Rust 代码示例。</p>
+<p>这需要安装 Rust。
+一些服务已经预装了 Rust，但如果你的服务没有预装，你将需要添加一个安装步骤。</p>
+<p>除了确保安装了适当的 Rust 版本外，基本上只需在书籍目录中运行 <code>mdbook test</code>。</p>
+<p>你可能还会考虑运行其他类型的测试，例如 <a href="https://github.com/marxin/mdbook-linkcheck2#continuous-integration">mdbook-linkcheck2</a>，它会检查失效链接。
+或者，如果你有自己风格检查、拼写检查器或任何其他测试，最好在 CI 中运行它们。</p>
 <h2 id="部署"><a class="header" href="#部署">部署</a></h2>
-<p>您可能希望自动部署您的书籍。一些人希望每次推送更改时都部署，而另一些人则只在特定版本发布时部署。</p>
-<p>您还需要了解如何将更改推送到您的网络服务的细节。例如，<a href="https://docs.github.com/en/pages">GitHub Pages</a> 只需要在特定的 git 分支上提交输出即可。其他服务可能需要使用如 SSH 这样的工具连接到远程服务器。</p>
-<p>基本步骤是运行 <code>mdbook build</code> 生成输出，然后将文件（位于 <code>book</code> 目录中）传输到正确的位置。</p>
-<p>您可能还需要考虑是否需要清除 Web 服务上的缓存。</p>
-<p>请参阅 <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">自动部署</a> 维基页面以获取各种不同服务的示例。</p>
+<p>你可能希望自动部署你的书籍。
+有些人可能希望每次推送更改时都这样做，而其他人可能希望仅在标记特定发布版本时部署。</p>
+<p>你还需要了解如何将更改推送到你的 Web 服务的具体方式。
+例如，<a href="https://docs.github.com/en/pages">GitHub Pages</a> 只需要将输出提交到特定的 git 分支。
+其他服务可能需要使用 SSH 之类的技术连接到远程服务器。</p>
+<p>基本步骤是，你需要运行 <code>mdbook build</code> 来生成输出，然后将文件（位于 <code>book</code> 目录中）传输到正确位置。</p>
+<p>然后你可能需要考虑是否需要在 Web 服务上失效任何缓存。</p>
+<p>有关各种服务的示例，请参阅 <a href="https://github.com/rust-lang/mdBook/wiki/Automated-Deployment">自动部署</a> wiki 页面。</p>
 <h3 id="404-处理"><a class="header" href="#404-处理">404 处理</a></h3>
-<p>mdBook 自动生成一个 404 页面用于断开链接。默认输出是一个名为 <code>404.html</code> 的文件，位于书籍的根目录。一些服务如 <a href="https://docs.github.com/en/pages">GitHub Pages</a> 会自动使用该页面处理断开链接。对于其他服务，您可能希望配置 Web 服务器使用该页面，以提供导航，帮助读者返回书籍。</p>
-<p>如果您的书籍不在域名的根目录下，您应该设置 <a href="#html-renderer-options"><code>output.html.site-url</code></a> 选项，以确保 404 页面正常工作。它需要知道书籍部署的位置，以便正确加载静态文件（如 CSS）。例如，本指南部署在 <a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>，<code>site-url</code> 选项设置如下：</p>
+<p>mdBook 会自动生成一个 404 页面，用于处理失效链接。
+默认输出是一个位于书籍根目录、名为 <code>404.html</code> 的文件。
+一些服务（例如 <a href="https://docs.github.com/en/pages">GitHub Pages</a>）会自动将此页面用于失效链接。
+对于其他服务，你可能希望考虑配置 Web 服务器使用此页面，因为它会为读者提供导航，使其能够返回书籍。</p>
+<p>如果你的书籍没有部署在域名根目录，则应设置 <a href="#html-renderer-options"><code>output.html.site-url</code></a> 设置，以便 404 页面正常工作。
+它需要知道书籍部署在哪里，才能正确加载静态文件（如 CSS）。
+例如，本指南部署在 <a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>，并且 <code>site-url</code> 设置配置如下：</p>
 <pre><code class="language-toml"># book.toml
 [output.html]
 site-url = "/mdBook/"
 </code></pre>
-<p>您可以通过创建一个名为 <code>src/404.md</code> 的文件来自定义 404 页面的外观。如果您想使用不同的文件名，可以设置 <a href="#html-renderer-options"><code>output.html.input-404</code></a> 选项。</p>
+<p>你可以通过在书中创建名为 <code>src/404.md</code> 的文件来自定义 404 页面的外观。
+如果你想使用不同的文件名，可以将 <a href="#html-renderer-options"><code>output.html.input-404</code></a> 设置为不同的文件名。</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="为开发者准备"><a class="header" href="#为开发者准备">为开发者准备</a></h1>
-<p>虽然 <code>mdbook</code> 主要作为命令行工具使用，您也可以直接导入其底层库，并使用这些库来管理书籍。它还具有相当灵活的插件机制，允许您创建自定义工具和消费者（通常称为 <em>后端</em>），如果您需要对书籍进行分析或以不同格式呈现的话。</p>
-<p><em>为开发者</em> 章节展示了 <code>mdbook</code> 的更高级用法。</p>
-<p>开发者可以通过两种主要方式与书籍的构建过程挂钩：</p>
+<h1 id="面向开发者"><a class="header" href="#面向开发者">面向开发者</a></h1>
+<p>虽然 <code>mdbook</code> 主要作为命令行工具使用，但你也可以直接导入底层库并使用它们来管理一本书。它还拥有相当灵活的插件机制，允许你创建自己的自定义工具和消费者（通常称为<em>后端</em>），以便对书籍进行分析或以不同的格式渲染。</p>
+<p><em>面向开发者</em> 章节旨在向你展示 <code>mdbook</code> 的更高级用法。</p>
+<p>开发者可以介入书籍构建流程的两种主要方式是：</p>
 <ul>
-<li><a href="#前置处理器">预处理器</a></li>
+<li><a href="#预处理程序">预处理器</a></li>
 <li><a href="#替代后端">替代后端</a></li>
 </ul>
-<h2 id="构建过程"><a class="header" href="#构建过程">构建过程</a></h2>
-<p>渲染书籍项目的流程会经历多个步骤。</p>
+<h2 id="构建流程"><a class="header" href="#构建流程">构建流程</a></h2>
+<p>渲染一个书籍项目会经过几个步骤。</p>
 <ol>
 <li>加载书籍
 <ul>
-<li>解析 <code>book.toml</code>，如果不存在则使用默认 <code>Config</code></li>
-<li>加载书籍章节到内存中</li>
-<li>发现需要使用的预处理器/后端</li>
+<li>解析 <code>book.toml</code>，如果它不存在，则回退到默认的 <code>Config</code></li>
+<li>将书籍章节加载到内存中</li>
+<li>发现应该使用哪些预处理器/后端</li>
 </ul>
 </li>
 <li>对于每个后端：
 <ol>
 <li>运行所有预处理器。</li>
-<li>调用后端来渲染处理后的结果。</li>
+<li>调用后端以渲染处理后的结果。</li>
 </ol>
 </li>
 </ol>
-<h2 id="作为库使用-mdbook"><a class="header" href="#作为库使用-mdbook">作为库使用 <code>mdbook</code></a></h2>
-<p><code>mdbook</code> 二进制文件只是围绕底层 mdBook crate 的一个包装，将它们的功能暴露为命令行程序。如果您想编程地驱动 mdBook，可以使用 <a href="https://crates.io/crates/mdbook-driver"><code>mdbook-driver</code></a> crate。这可以用来添加您自己的功能或调整构建过程。</p>
-<p>了解如何使用 <code>mdbook-driver</code> crate 的最简单方式是查看 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/">API 文档</a>。顶级文档解释了如何使用 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/struct.MDBook.html"><code>MDBook</code></a> 类型来加载和构建书籍，而 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/config/index.html">配置</a> 模块则提供了对配置系统的良好解释。</p>
+<h2 id="将-mdbook-作为库使用"><a class="header" href="#将-mdbook-作为库使用">将 <code>mdbook</code> 作为库使用</a></h2>
+<p><code>mdbook</code> 二进制文件只是对底层 mdBook 库的封装，将它们的功能作为命令行程序暴露出来。如果你想以编程方式驱动 mdBook，可以使用 <a href="https://crates.io/crates/mdbook-driver"><code>mdbook-driver</code></a> 库。这可用于添加你自己的功能或调整构建流程。</p>
+<p>了解如何使用 <code>mdbook-driver</code> 库的最简单方法是查看 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/">API 文档</a>。顶层文档解释了如何使用 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/struct.MDBook.html"><code>MDBook</code></a> 类型来加载和构建一本书，而 <a href="https://docs.rs/mdbook-driver/latest/mdbook_driver/config/index.html">配置</a> 模块则对配置系统给出了很好的说明。</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="前置处理器"><a class="header" href="#前置处理器">前置处理器</a></h1>
-<p>前置处理器只是一个在加载书籍后和渲染前运行的代码片段，可以更新和修改书籍内容。可能的用途包括：</p>
+<h1 id="预处理程序"><a class="header" href="#预处理程序">预处理程序</a></h1>
+<p><em>预处理程序</em> 只是一段在书籍加载之后、渲染之前立即运行的代码，允许你更新和修改这本书。可能的使用场景包括：</p>
 <ul>
-<li>创建自定义助手，如 <code>{{#include /path/to/file.md}}</code></li>
-<li>将 LaTeX 风格的表达式（如 <code>$$ \frac{1}{3} $$</code>）替换为其 MathJax 等价形式</li>
+<li>创建自定义辅助语法，如 <code>{{#include /path/to/file.md}}</code></li>
+<li>用 MathJax 等效表达式替换 LaTeX 风格表达式（<code>$$ \frac{1}{3} $$</code>）</li>
 </ul>
-<p>有关使用前置处理器的更多信息，请参见 <a href="#配置预处理器">配置前置处理器</a>。</p>
-<h2 id="集成-mdbook"><a class="header" href="#集成-mdbook">集成 MDBook</a></h2>
-<p>MDBook 使用一个简单的机制来发现第三方插件。
-在 <code>book.toml</code> 中添加一个新的表（例如 <code>[preprocessor.foo]</code> 用于 <code>foo</code> 前置处理器），然后 <code>mdbook</code> 会在构建过程中尝试调用 <code>mdbook-foo</code> 程序。</p>
-<p>一旦定义了前置处理器并且构建过程开始后，mdBook 会执行 <code>preprocessor.foo.command</code> 键定义的命令两次。
-第一次运行前置处理器以确定它是否支持给定的渲染器。
-mdBook 会向进程传递两个参数：第一个参数是字符串 <code>supports</code>，第二个参数是渲染器名称。
-如果前置处理器支持给定的渲染器，则应退出状态码为 0，否则返回非零退出码。</p>
-<p>如果前置处理器支持渲染器，mdBook 会第二次运行它，通过标准输入传递 JSON 数据。
-JSON 数据由 <code>[context, book]</code> 数组组成，其中 <code>context</code> 是序列化的对象 <code>[PreprocessorContext]</code>，<code>book</code> 是包含书籍内容的 <code>[Book]</code> 对象。</p>
-<p>前置处理器应通过标准输出返回 <code>[Book]</code> 对象的 JSON 格式，包含任何所需的修改。</p>
-<p>最简单的方法是通过实现 <code>Preprocessor</code> 特性（例如在 <code>lib.rs</code> 中）创建自己的实现，然后创建一个 shell 二进制文件将输入转换为正确的 <code>Preprocessor</code> 方法。
-为了方便，<code>examples/</code> 目录中有一个 [示例空操作前置处理器] 可以轻松地用于其他前置处理器。</p>
+<p>如需了解如何使用预处理程序，请参见<a href="#配置预处理器">配置预处理程序</a>。</p>
+<h2 id="接入-mdbook"><a class="header" href="#接入-mdbook">接入 MDBook</a></h2>
+<p>MDBook 使用一个相当简单的机制来发现第三方插件。
+系统会在 <code>book.toml</code> 中添加一个新表（例如，为 <code>foo</code> 预处理程序添加 <code>[preprocessor.foo]</code>），然后 <code>mdbook</code> 会尝试在构建过程中调用 <code>mdbook-foo</code> 程序。</p>
+<p>一旦定义了预处理程序并开始构建过程，mdBook 会执行 <code>preprocessor.foo.command</code> 键中定义的命令两次。
+第一次运行预处理程序，以确定它是否支持给定的渲染器。
+mdBook 向该进程传递两个参数：第一个参数是字符串 <code>supports</code>，第二个参数是渲染器名称。
+如果预处理程序支持给定的渲染器，则应以状态码 0 退出；如果不支持，则应返回非零退出码。</p>
+<p>如果预处理程序支持该渲染器，mdbook 会第二次运行它，并将 JSON 数据传入 stdin。
+JSON 是一个数组 <code>[context, book]</code>，其中 <code>context</code> 是序列化后的 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/struct.PreprocessorContext.html"><code>PreprocessorContext</code></a> 对象，<code>book</code> 是包含书籍内容的 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html"><code>Book</code></a> 对象。</p>
+<p>预处理程序应将 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html"><code>Book</code></a> 对象的 JSON 格式输出到 stdout，并附带它希望执行的任何修改。</p>
+<p>最简单的入门方式是自己实现 <code>Preprocessor</code> trait（例如在 <code>lib.rs</code> 中实现），然后创建一个 shell 二进制文件，将输入转换为正确的 <code>Preprocessor</code> 方法。为方便起见，<code>examples/</code> 目录中有<a href="https://github.com/rust-lang/mdBook/blob/main/examples/nop-preprocessor.rs">一个空操作预处理程序示例</a>，它可以很容易地改编为其他预处理程序。</p>
 <details>
-<summary>示例空操作前置处理器</summary>
+<summary>示例空操作预处理程序</summary>
 <pre class="playground"><code class="language-rust edition2018">// nop-preprocessors.rs
 
 //! A basic example of a preprocessor that does nothing.
@@ -1987,15 +2189,12 @@ mod nop_lib {
     }
 }</code></pre>
 </details>
-<h2 id="实现前置处理器的提示"><a class="header" href="#实现前置处理器的提示">实现前置处理器的提示</a></h2>
-<p>通过将 <code>mdbook-preprocessor</code> 作为库引入，前置处理器可以访问现有的处理书籍的基础设施。</p>
-<p>例如，自定义前置处理器可以使用
-<a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/fn.parse_input.html"><code>parse_input()</code></a> 函数将 JSON 数据反序列化为从标准输入读取的数据。
-然后可以通过 <code>Book::for_each_mut()</code> 方法逐章修改 <code>Book</code> 的内容，并使用 <code>serde_json</code> 库将修改后的内容输出到标准输出。</p>
-<p>可以通过直接递归遍历章节或使用 <code>Book::for_each_mut()</code> 方法来访问章节。</p>
-<p>章节的内容是一个字符串，正好是 Markdown。虽然可以使用正则表达式或手动查找替换，但你可能更希望将输入转换为更便于计算机处理的格式。
-<code>mdbook-markdown</code> 库暴露了 <code>mdBook</code> 使用的 <code>pulldown-cmark</code> 库，用于解析 Markdown。<code>pulldown-cmark-to-cmark</code> 库可以将事件转换回 Markdown 文本。</p>
-<p>以下代码块展示了如何移除 Markdown 中的所有斜体标记，而不影响文档结构。</p>
+<h2 id="实现预处理程序的提示"><a class="header" href="#实现预处理程序的提示">实现预处理程序的提示</a></h2>
+<p>通过将 <code>mdbook-preprocessor</code> 作为库引入，预处理程序可以访问现有的处理书籍的基础设施。</p>
+<p>例如，自定义预处理程序可以使用 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/fn.parse_input.html"><code>parse_input()</code></a> 函数来反序列化写入 <code>stdin</code> 的 JSON。然后可以通过 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html#method.for_each_mut"><code>Book::for_each_mut()</code></a> 就地修改 <code>Book</code> 的每个章节，并使用 <code>serde_json</code> crate 将其写入 <code>stdout</code>。</p>
+<p>章节可以直接访问（递归遍历各个章节），也可以通过 <code>Book::for_each_mut()</code> 便捷方法访问。</p>
+<p><code>chapter.content</code> 只是一个恰好是 Markdown 的字符串。虽然完全可以使用正则表达式或手动查找和替换，但你可能更希望将输入处理成更适合计算机处理的形式。<a href="https://docs.rs/mdbook-markdown/latest/mdbook_markdown/"><code>mdbook-markdown</code></a> crate 公开了 mdBook 用于解析 Markdown 的 <a href="https://crates.io/crates/pulldown-cmark"><code>pulldown-cmark</code></a> crate。<a href="https://crates.io/crates/pulldown-cmark-to-cmark"><code>pulldown-cmark-to-cmark</code></a> crate 可用于将事件转换回 Markdown 文本。</p>
+<p>下面的代码块展示了如何从 Markdown 中移除所有强调标记，同时不会意外破坏文档。</p>
 <pre class="playground"><code class="language-rust edition2018"><span class="boring">//! This is a demonstration of an mdBook preprocessor which parses markdown
 </span><span class="boring">//! and removes any instances of emphasis.
 </span><span class="boring">
@@ -2067,30 +2266,30 @@ mod nop_lib {
 </span><span class="boring">
 </span><span class="boring">    Ok(())
 </span><span class="boring">}</span></code></pre>
-<p>更多详细信息请参见 <a href="https://github.com/rust-lang/mdBook/tree/main/examples/remove-emphasis/">完整示例源码</a>。</p>
-<h2 id="使用其他语言实现前置处理器"><a class="header" href="#使用其他语言实现前置处理器">使用其他语言实现前置处理器</a></h2>
-<p>MDBook 通过标准输入和标准输出与前置处理器通信，这使得使用其他语言实现前置处理器变得容易。
-以下代码展示了如何用 Python 实现一个简单的前置处理器，它将修改书籍的第一个章节的内容。
-下面的例子遵循上面的配置，其中 <code>preprocessor.foo.command</code> 实际指向一个 Python 脚本。</p>
+<p>如需了解更多细节，请查看<a href="https://github.com/rust-lang/mdBook/tree/main/examples/remove-emphasis/">完整示例源码</a>。</p>
+<h2 id="使用其他语言实现预处理程序"><a class="header" href="#使用其他语言实现预处理程序">使用其他语言实现预处理程序</a></h2>
+<p>由于 mdBook 利用 stdin 和 stdout 与预处理程序通信，因此使用 Rust 以外的语言实现预处理程序也很简单。
+下面的代码展示了如何用 Python 实现一个简单的预处理程序，它会修改第一章的内容。
+下面的示例遵循上文所示的配置，其中 <code>preprocessor.foo.command</code> 实际指向一个 Python 脚本。</p>
 <pre><code class="language-python">import json
 import sys
 
 
 if __name__ == '__main__':
-    if len(sys.argv) &gt; 1: # 我们检查是否接收到任何参数
+    if len(sys.argv) &gt; 1: # we check if we received any argument
         if sys.argv[1] == "supports": 
-            # 如果我们支持，则返回退出状态码 0，因为其他参数将是渲染器的名称
+            # then we are good to return an exit status code of 0, since the other argument will just be the renderer's name
             sys.exit(0)
 
-    # 从标准输入加载上下文和书籍表示
+    # load both the context and the book representations from stdin
     context, book = json.load(sys.stdin)
-    # 现在，我们可以直接修改第一个章节的内容
+    # and now, we can just modify the content of the first chapter
     book['items'][0]['Chapter']['content'] = '# Hello'
-    # 我们完成对书籍的修改，可以直接将其输出到标准输出
+    # we are done with the book's modification, we can just print it to stdout, 
     print(json.dumps(book))
 </code></pre>
 <h2 id="日志记录"><a class="header" href="#日志记录">日志记录</a></h2>
-<p>你可以将前置处理器的输出连接到 MdBook 的日志记录器，如 [log-preprocessor 示例] 所示：</p>
+<p>你可以像<a href="https://github.com/rust-lang/mdBook/tree/main/examples/log-preprocessor/">日志预处理程序示例</a>所示的那样，将预处理程序输出接入 MDBook 的日志记录器：</p>
 <pre><code class="language-rust ignore">fn run(&amp;self, _ctx: &amp;PreprocessorContext, book: Book) -&gt; Result&lt;Book&gt; {
     init_logger();
     info!("It works");
@@ -2099,19 +2298,18 @@ if __name__ == '__main__':
 }</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="替代后端"><a class="header" href="#替代后端">替代后端</a></h1>
-<p>一个“后端”实际上只是一个程序，该程序会在 <code>mdbook</code> 渲染书籍过程中被调用。这个程序通过标准输入接收书籍的 JSON 表示形式和配置信息。一旦后端接收到这些信息，它可以自由地进行任何操作。</p>
-<p>有关使用后端的更多信息，请参阅 <a href="#configuring-renderers">配置渲染器</a>。</p>
-<p>社区已经开发了多个后端。
-请参阅 <a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> 页面以获取可用后端列表。</p>
+<p>“后端”只是在书籍渲染过程中由 <code>mdbook</code> 调用的一个程序。该程序会通过 <code>stdin</code> 接收书籍和配置信息的 JSON 表示形式。后端收到这些信息后，可以自由决定如何处理它们。</p>
+<p>有关如何使用后端，请参见<a href="#配置渲染器">配置渲染器</a>。</p>
+<p>社区已经开发了若干后端。参见<a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> wiki 页面获取可用后端列表。</p>
 <h2 id="设置"><a class="header" href="#设置">设置</a></h2>
-<p>本页将引导您创建一个简单的单词计数程序作为替代后端。尽管它将用 Rust 编写，但也可以使用像 Python 或 Ruby 这样的语言来完成。</p>
-<p>首先，您需要创建一个新的二进制程序并将 <code>mdbook-renderer</code> 添加为依赖项。</p>
+<p>本页将引导你创建一个自己的替代后端，形式是一个简单的单词计数程序。虽然它将使用 Rust 编写，但同样可以使用 Python 或 Ruby 等语言实现。</p>
+<p>首先，你要创建一个新的二进制程序，并将 <code>mdbook-renderer</code> 作为依赖项。</p>
 <pre><code class="language-shell">$ cargo new --bin mdbook-wordcount
 $ cd mdbook-wordcount
 $ cargo add mdbook-renderer
 </code></pre>
-<p>当我们的 <code>mdbook-wordcount</code> 插件被调用时，<code>mdbook</code> 会通过插件的标准输入向其发送一个表示 <code>RenderContext</code> 的 JSON 版本。为了方便，有一个 <code>RenderContext::from_json()</code> 构造函数可以从标准输入加载 <code>RenderContext</code>。</p>
-<p>这是我们的后端加载书籍所需的全部样板代码。</p>
+<p>当我们的 <code>mdbook-wordcount</code> 插件被调用时，<code>mdbook</code> 会通过插件的 <code>stdin</code> 发送 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html"><code>RenderContext</code></a> 的 JSON 版本。为了方便起见，有一个 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html#method.from_json"><code>RenderContext::from_json()</code></a> 构造函数，可以加载一个 <code>RenderContext</code>。</p>
+<p>这已包含后端加载书籍所需的全部样板代码。</p>
 <pre class="playground"><code class="language-rust edition2018">// src/main.rs
 use std::io;
 use mdbook_renderer::RenderContext;
@@ -2121,12 +2319,12 @@ fn main() {
     let ctx = RenderContext::from_json(&amp;mut stdin).unwrap();
 }</code></pre>
 <blockquote>
-<p><strong>注意：</strong> <code>RenderContext</code> 包含一个 <code>version</code> 字段。这使得后端可以确定它们是否与调用它的 <code>mdbook</code> 版本兼容。这个 <code>version</code> 直接来自于 <code>mdbook</code> 的 <code>Cargo.toml</code> 文件中的相应字段。</p>
-<p>建议后端使用 <code>semver</code> 库来检查这个字段，并在可能存在兼容性问题时发出警告。</p>
+<p><strong>注意：</strong> <code>RenderContext</code> 包含一个 <code>version</code> 字段。这让后端能够判断自己是否与调用它的 <code>mdbook</code> 版本兼容。这个 <code>version</code> 直接来自 <code>mdbook</code> 对应 <code>Cargo.toml</code> 中的同名字段。</p>
+<p>建议后端使用 <a href="https://crates.io/crates/semver"><code>semver</code></a> 库检查此字段，并在可能存在兼容性问题时发出警告。</p>
 </blockquote>
 <h2 id="检查书籍"><a class="header" href="#检查书籍">检查书籍</a></h2>
-<p>现在我们的后端有了书籍的副本，让我们来统计每个章节的单词数量！</p>
-<p>因为 <code>RenderContext</code> 包含一个 <code>Book</code> 字段（<code>book</code>），并且 <code>Book</code> 有一个 <code>iter()</code> 方法用于遍历 <code>Book</code> 中的所有项目，所以这一步与第一步一样简单。</p>
+<p>现在后端已经有了书籍的一份副本，让我们统计每一章有多少个单词！</p>
+<p>由于 <code>RenderContext</code> 包含一个 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html"><code>Book</code></a> 字段（<code>book</code>），而 <code>Book</code> 具有 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html#method.iter"><code>Book::iter()</code></a> 方法，可遍历 <code>Book</code> 中的所有项目，因此这一步也和第一步一样简单。</p>
 <pre class="playground"><code class="language-rust edition2018">
 fn main() {
     let mut stdin = io::stdin();
@@ -2144,29 +2342,176 @@ fn count_words(ch: &amp;Chapter) -&gt; usize {
     ch.content.split_whitespace().count()
 }</code></pre>
 <h2 id="启用后端"><a class="header" href="#启用后端">启用后端</a></h2>
-<p>要启用后端，需要重新安装它并构建书籍。</p>
-<pre><code class="language-shell">$ cargo install --path . --force
-$ mdbook build /path/to/book
+<p>现在基础功能已经运行起来，我们想真正使用它。首先，安装程序。</p>
+<pre><code class="language-shell">$ cargo install --path .
+</code></pre>
+<p>然后 <code>cd</code> 到你想要统计单词数的特定书籍目录，并更新其 <code>book.toml</code> 文件。</p>
+<pre><code class="language-diff">  [book]
+  title = "mdBook Documentation"
+  description = "Create book from markdown files. Like Gitbook but implemented in Rust"
+  authors = ["Mathieu David", "Michael-F-Bryan"]
+
++ [output.html]
+
++ [output.wordcount]
+</code></pre>
+<p>当 <code>mdbook</code> 将书籍加载到内存时，它会检查你的 <code>book.toml</code> 文件，通过查找所有 <code>output.*</code> 表来尝试确定要使用哪些后端。如果没有提供，则会回退到使用默认的 HTML 渲染器。</p>
+<p>值得注意的是，这意味着如果你想添加自己的自定义后端，还需要确保添加 HTML 后端，即使其表保持为空。</p>
+<p>现在你只需像平常一样构建书籍，一切应该 <em>开箱即用</em>。</p>
+<pre><code class="language-shell">$ mdbook build
 ...
-2018-01-16 21:21:39 [INFO] (mdbook::renderer): 调用 "wordcount" 后端
+2018-01-16 07:31:15 [INFO] (mdbook::renderer): Invoking the "mdbook-wordcount" renderer
 mdBook: 126
 Command Line Tool: 224
 init: 283
-init 有奇数个单词！
-2018-01-16 21:21:39 [ERROR] (mdbook::renderer): 后端退出时返回非零状态码。
-2018-01-16 21:21:39 [ERROR] (mdbook::utils): 错误：渲染失败
-2018-01-16 21:21:39 [ERROR] (mdbook::utils):    原因： "mdbook-wordcount" 后端失败
+build: 145
+watch: 146
+serve: 292
+test: 139
+Format: 30
+SUMMARY.md: 259
+Configuration: 784
+Theme: 304
+index.hbs: 447
+Syntax highlighting: 314
+MathJax Support: 153
+Rust code specific features: 148
+For Developers: 788
+Alternative Backends: 710
+Contributors: 85
 </code></pre>
-<p>如您所见，插件的子进程输出会被立即传递给用户。建议插件遵循“静默规则”，仅在必要时生成输出（例如生成时的错误或警告）。</p>
-<p>所有环境变量都会传递给后端，允许您使用常见的 <code>MDBOOK_LOG</code> 来控制日志详细程度。</p>
+<p>我们之所以不需要指定 <code>wordcount</code> 后端的完整名称/路径，是因为 <code>mdbook</code> 会根据约定<em>推断</em>程序名称。<code>foo</code> 后端的可执行文件通常称为 <code>mdbook-foo</code>，并在 <code>book.toml</code> 中具有关联的 <code>[output.foo]</code> 条目。要显式告诉 <code>mdbook</code> 调用哪个命令（它可能需要命令行参数，或者是一个解释型脚本），你可以使用 <code>command</code> 字段。</p>
+<pre><code class="language-diff">  [book]
+  title = "mdBook Documentation"
+  description = "Create book from markdown files. Like Gitbook but implemented in Rust"
+  authors = ["Mathieu David", "Michael-F-Bryan"]
+
+  [output.html]
+
+  [output.wordcount]
++ command = "python /path/to/wordcount.py"
+</code></pre>
+<h2 id="配置-1"><a class="header" href="#配置-1">配置</a></h2>
+<p>现在假设你不想统计某一章节的单词数（它可能是生成的文本/代码等）。标准做法是通过通常的 <code>book.toml</code> 配置文件，向你的 <code>[output.foo]</code> 表添加条目。</p>
+<p><code>Config</code> 大致可视为一个嵌套的哈希映射，允许你调用 <code>get()</code> 等方法访问配置内容，并有一个 <code>get_deserialized()</code> 便捷方法，用于检索值并自动反序列化到任意类型 <code>T</code>。</p>
+<p>为了实现这一点，我们将创建自己的可序列化 <code>WordcountConfig</code> 结构体，用于封装该后端的所有配置。</p>
+<p>首先将 <code>serde</code> 和 <code>serde_derive</code> 添加到你的 <code>Cargo.toml</code>，</p>
+<pre><code>$ cargo add serde serde_derive
+</code></pre>
+<p>然后你可以创建配置结构体，</p>
+<pre class="playground"><code class="language-rust edition2018"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use serde_derive::{Serialize, Deserialize};
+
+...
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "kebab-case")]
+pub struct WordcountConfig {
+  pub ignores: Vec&lt;String&gt;,
+}
+<span class="boring">}</span></code></pre>
+<p>现在我们需要从 <code>RenderContext</code> 中反序列化出 <code>WordcountConfig</code>，然后添加一个检查，以确保我们跳过被忽略的章节。</p>
+<pre><code class="language-diff">  fn main() {
+      let mut stdin = io::stdin();
+      let ctx = RenderContext::from_json(&amp;mut stdin).unwrap();
++     let cfg: WordcountConfig = ctx.config
++         .get_deserialized("output.wordcount")
++         .unwrap_or_default();
+
+      for item in ctx.book.iter() {
+          if let BookItem::Chapter(ref ch) = *item {
++             if cfg.ignores.contains(&amp;ch.name) {
++                 continue;
++             }
++
+              let num_words = count_words(ch);
+              println!("{}: {}", ch.name, num_words);
+          }
+      }
+  }
+</code></pre>
+<h2 id="输出与报告失败"><a class="header" href="#输出与报告失败">输出与报告失败</a></h2>
+<p>虽然在构建书籍时将单词计数打印到终端很方便，将它们输出到某个文件也可能是个好主意。<code>mdbook</code> 通过 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html"><code>RenderContext</code></a> 中的 <code>destination</code> 字段告诉后端应将任何生成的输出放置在哪里。</p>
+<pre><code class="language-diff">+ use std::fs::{self, File};
++ use std::io::{self, Write};
+- use std::io;
+  use mdbook::renderer::RenderContext;
+  use mdbook::book::{BookItem, Chapter};
+
+  fn main() {
+    ...
+
++     let _ = fs::create_dir_all(&amp;ctx.destination);
++     let mut f = File::create(ctx.destination.join("wordcounts.txt")).unwrap();
++
+      for item in ctx.book.iter() {
+          if let BookItem::Chapter(ref ch) = *item {
+              ...
+
+              let num_words = count_words(ch);
+              println!("{}: {}", ch.name, num_words);
++             writeln!(f, "{}: {}", ch.name, num_words).unwrap();
+          }
+      }
+  }
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong> 不保证目标目录一定存在或为空（<code>mdbook</code> 可能保留之前的内容，以便后端进行缓存），因此始终最好使用 <code>fs::create_dir_all()</code> 创建它。</p>
+<p>如果目标目录已存在，不要假设它会是空的。为了让后端缓存之前运行的结果，<code>mdbook</code> 可能会在目录中留下旧内容。</p>
+</blockquote>
+<p>在处理书籍时总是可能发生错误（只需看看我们已经写过的所有 <code>unwrap()</code>），因此 <code>mdbook</code> 会将非零退出代码解释为渲染失败。</p>
+<p>例如，如果我们想确保所有章节都有<em>偶数</em>个单词，遇到奇数时则报错退出，那么你可以这样做：</p>
+<pre><code class="language-diff">+ use std::process;
+  ...
+
+  fn main() {
+      ...
+
+      for item in ctx.book.iter() {
+          if let BookItem::Chapter(ref ch) = *item {
+              ...
+
+              let num_words = count_words(ch);
+              println!("{}: {}", ch.name, num_words);
+              writeln!(f, "{}: {}", ch.name, num_words).unwrap();
+
++             if cfg.deny_odds &amp;&amp; num_words % 2 == 1 {
++               eprintln!("{} has an odd number of words!", ch.name);
++               process::exit(1);
++             }
+          }
+      }
+  }
+
+  #[derive(Debug, Default, Serialize, Deserialize)]
+  #[serde(default, rename_all = "kebab-case")]
+  pub struct WordcountConfig {
+      pub ignores: Vec&lt;String&gt;,
++     pub deny_odds: bool,
+  }
+</code></pre>
+<p>现在，如果我们重新安装后端并构建书籍，</p>
+<pre><code class="language-shell">$ cargo install --path . --force
+$ mdbook build /path/to/book
+...
+2018-01-16 21:21:39 [INFO] (mdbook::renderer): Invoking the "wordcount" renderer
+mdBook: 126
+Command Line Tool: 224
+init: 283
+init has an odd number of words!
+2018-01-16 21:21:39 [ERROR] (mdbook::renderer): Renderer exited with non-zero return code.
+2018-01-16 21:21:39 [ERROR] (mdbook::utils): Error: Rendering failed
+2018-01-16 21:21:39 [ERROR] (mdbook::utils):    Caused By: The "mdbook-wordcount" renderer failed
+</code></pre>
+<p>正如你可能已经注意到的，插件子进程的输出会立即传递给用户。鼓励插件遵循“沉默规则”，只在必要时生成输出（例如生成过程中的错误或警告）。</p>
+<p>所有环境变量都会传递给后端，允许你使用通常的 <code>MDBOOK_LOG</code> 来控制日志详细级别。</p>
 <h2 id="总结"><a class="header" href="#总结">总结</a></h2>
-<p>尽管这个示例有些牵强，但它应该足以展示如何为 <code>mdbook</code> 创建一个替代后端。如果您觉得缺少某些内容，请随时在 <a href="https://github.com/rust-lang/mdBook/issues">问题跟踪器</a> 中创建一个问题，以便我们可以改进用户指南。</p>
-<p>前面提到的现有后端应该作为实际应用的很好示例，因此您可以查阅源代码或提出问题。</p>
-<p><a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html"><code>RenderContext</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html#method.from_json"><code>RenderContext::from_json()</code></a><br><a href="https://crates.io/crates/semver"><code>semver</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html"><code>Book</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html#method.iter"><code>Book::iter()</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/config/struct.Config.html"><code>Config</code></a><br><a href="https://github.com/rust-lang/mdBook/issues">问题跟踪器</a></p>
+<p>尽管这个示例有些刻意，但希望它足以展示如何为 <code>mdbook</code> 创建替代后端。如果你觉得还缺少什么，不要犹豫，在<a href="https://github.com/rust-lang/mdBook/issues">问题跟踪器</a>中提交一个问题，以便我们改进用户指南。</p>
+<p>本章开头提到的现有后端应该能很好地展示实际项目中如何实现，因此欢迎快速浏览源代码或提问。</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="contributors"><a class="header" href="#contributors">Contributors</a></h1>
-<p>Here is a list of the contributors who have helped improving mdBook. Big
-shout-out to them!</p>
+<h1 id="贡献者"><a class="header" href="#贡献者">贡献者</a></h1>
+<p>以下是帮助改进 mdBook 的贡献者列表。向他们表示衷心的感谢！</p>
 <ul>
 <li><a href="https://github.com/mdinger">mdinger</a></li>
 <li>Kevin (<a href="https://github.com/kbknapp">kbknapp</a>)</li>
@@ -2186,7 +2531,7 @@ shout-out to them!</p>
 <li>Eric Huss (<a href="https://github.com/ehuss">ehuss</a>)</li>
 <li>Josh Rotenberg (<a href="https://github.com/joshrotenberg">joshrotenberg</a>)</li>
 </ul>
-<p>If you feel you’re missing from this list, feel free to add yourself in a PR.</p>
+<p>如果你觉得自己没有出现在这份列表中，欢迎通过拉取请求（PR）添加自己。</p>
 
                     </main>
 

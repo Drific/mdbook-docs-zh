@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>替代后端 - mdBook Documentation</title>
+        <title>备选后端 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-e249dc82.js";
+            window.path_to_searchindex_js = "../searchindex-deb4cddf.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-eb7029a3.js"></script>
+        <script src="../toc-19fd5237.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,19 +184,18 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="替代后端"><a class="header" href="#替代后端">替代后端</a></h1>
-<p>一个“后端”实际上只是一个程序，该程序会在 <code>mdbook</code> 渲染书籍过程中被调用。这个程序通过标准输入接收书籍的 JSON 表示形式和配置信息。一旦后端接收到这些信息，它可以自由地进行任何操作。</p>
-<p>有关使用后端的更多信息，请参阅 <a href="../format/configuration/renderers.html">配置渲染器</a>。</p>
-<p>社区已经开发了多个后端。
-请参阅 <a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> 页面以获取可用后端列表。</p>
+<p>“后端”只是在书籍渲染过程中由 <code>mdbook</code> 调用的一个程序。该程序会通过 <code>stdin</code> 接收书籍和配置信息的 JSON 表示形式。后端收到这些信息后，可以自由决定如何处理它们。</p>
+<p>有关如何使用后端，请参见<a href="../format/configuration/renderers.html">配置渲染器</a>。</p>
+<p>社区已经开发了若干后端。参见<a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a> wiki 页面获取可用后端列表。</p>
 <h2 id="设置"><a class="header" href="#设置">设置</a></h2>
-<p>本页将引导您创建一个简单的单词计数程序作为替代后端。尽管它将用 Rust 编写，但也可以使用像 Python 或 Ruby 这样的语言来完成。</p>
-<p>首先，您需要创建一个新的二进制程序并将 <code>mdbook-renderer</code> 添加为依赖项。</p>
+<p>本页将引导你创建一个自己的替代后端，形式是一个简单的单词计数程序。虽然它将使用 Rust 编写，但同样可以使用 Python 或 Ruby 等语言实现。</p>
+<p>首先，你要创建一个新的二进制程序，并将 <code>mdbook-renderer</code> 作为依赖项。</p>
 <pre><code class="language-shell">$ cargo new --bin mdbook-wordcount
 $ cd mdbook-wordcount
 $ cargo add mdbook-renderer
 </code></pre>
-<p>当我们的 <code>mdbook-wordcount</code> 插件被调用时，<code>mdbook</code> 会通过插件的标准输入向其发送一个表示 <code>RenderContext</code> 的 JSON 版本。为了方便，有一个 <code>RenderContext::from_json()</code> 构造函数可以从标准输入加载 <code>RenderContext</code>。</p>
-<p>这是我们的后端加载书籍所需的全部样板代码。</p>
+<p>当我们的 <code>mdbook-wordcount</code> 插件被调用时，<code>mdbook</code> 会通过插件的 <code>stdin</code> 发送 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html"><code>RenderContext</code></a> 的 JSON 版本。为了方便起见，有一个 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html#method.from_json"><code>RenderContext::from_json()</code></a> 构造函数，可以加载一个 <code>RenderContext</code>。</p>
+<p>这已包含后端加载书籍所需的全部样板代码。</p>
 <pre class="playground"><code class="language-rust edition2018">// src/main.rs
 use std::io;
 use mdbook_renderer::RenderContext;
@@ -206,12 +205,12 @@ fn main() {
     let ctx = RenderContext::from_json(&amp;mut stdin).unwrap();
 }</code></pre>
 <blockquote>
-<p><strong>注意：</strong> <code>RenderContext</code> 包含一个 <code>version</code> 字段。这使得后端可以确定它们是否与调用它的 <code>mdbook</code> 版本兼容。这个 <code>version</code> 直接来自于 <code>mdbook</code> 的 <code>Cargo.toml</code> 文件中的相应字段。</p>
-<p>建议后端使用 <code>semver</code> 库来检查这个字段，并在可能存在兼容性问题时发出警告。</p>
+<p><strong>注意：</strong> <code>RenderContext</code> 包含一个 <code>version</code> 字段。这让后端能够判断自己是否与调用它的 <code>mdbook</code> 版本兼容。这个 <code>version</code> 直接来自 <code>mdbook</code> 对应 <code>Cargo.toml</code> 中的同名字段。</p>
+<p>建议后端使用 <a href="https://crates.io/crates/semver"><code>semver</code></a> 库检查此字段，并在可能存在兼容性问题时发出警告。</p>
 </blockquote>
 <h2 id="检查书籍"><a class="header" href="#检查书籍">检查书籍</a></h2>
-<p>现在我们的后端有了书籍的副本，让我们来统计每个章节的单词数量！</p>
-<p>因为 <code>RenderContext</code> 包含一个 <code>Book</code> 字段（<code>book</code>），并且 <code>Book</code> 有一个 <code>iter()</code> 方法用于遍历 <code>Book</code> 中的所有项目，所以这一步与第一步一样简单。</p>
+<p>现在后端已经有了书籍的一份副本，让我们统计每一章有多少个单词！</p>
+<p>由于 <code>RenderContext</code> 包含一个 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html"><code>Book</code></a> 字段（<code>book</code>），而 <code>Book</code> 具有 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html#method.iter"><code>Book::iter()</code></a> 方法，可遍历 <code>Book</code> 中的所有项目，因此这一步也和第一步一样简单。</p>
 <pre class="playground"><code class="language-rust edition2018">
 fn main() {
     let mut stdin = io::stdin();
@@ -229,25 +228,173 @@ fn count_words(ch: &amp;Chapter) -&gt; usize {
     ch.content.split_whitespace().count()
 }</code></pre>
 <h2 id="启用后端"><a class="header" href="#启用后端">启用后端</a></h2>
-<p>要启用后端，需要重新安装它并构建书籍。</p>
-<pre><code class="language-shell">$ cargo install --path . --force
-$ mdbook build /path/to/book
+<p>现在基础功能已经运行起来，我们想真正使用它。首先，安装程序。</p>
+<pre><code class="language-shell">$ cargo install --path .
+</code></pre>
+<p>然后 <code>cd</code> 到你想要统计单词数的特定书籍目录，并更新其 <code>book.toml</code> 文件。</p>
+<pre><code class="language-diff">  [book]
+  title = "mdBook Documentation"
+  description = "Create book from markdown files. Like Gitbook but implemented in Rust"
+  authors = ["Mathieu David", "Michael-F-Bryan"]
+
++ [output.html]
+
++ [output.wordcount]
+</code></pre>
+<p>当 <code>mdbook</code> 将书籍加载到内存时，它会检查你的 <code>book.toml</code> 文件，通过查找所有 <code>output.*</code> 表来尝试确定要使用哪些后端。如果没有提供，则会回退到使用默认的 HTML 渲染器。</p>
+<p>值得注意的是，这意味着如果你想添加自己的自定义后端，还需要确保添加 HTML 后端，即使其表保持为空。</p>
+<p>现在你只需像平常一样构建书籍，一切应该 <em>开箱即用</em>。</p>
+<pre><code class="language-shell">$ mdbook build
 ...
-2018-01-16 21:21:39 [INFO] (mdbook::renderer): 调用 "wordcount" 后端
+2018-01-16 07:31:15 [INFO] (mdbook::renderer): Invoking the "mdbook-wordcount" renderer
 mdBook: 126
 Command Line Tool: 224
 init: 283
-init 有奇数个单词！
-2018-01-16 21:21:39 [ERROR] (mdbook::renderer): 后端退出时返回非零状态码。
-2018-01-16 21:21:39 [ERROR] (mdbook::utils): 错误：渲染失败
-2018-01-16 21:21:39 [ERROR] (mdbook::utils):    原因： "mdbook-wordcount" 后端失败
+build: 145
+watch: 146
+serve: 292
+test: 139
+Format: 30
+SUMMARY.md: 259
+Configuration: 784
+Theme: 304
+index.hbs: 447
+Syntax highlighting: 314
+MathJax Support: 153
+Rust code specific features: 148
+For Developers: 788
+Alternative Backends: 710
+Contributors: 85
 </code></pre>
-<p>如您所见，插件的子进程输出会被立即传递给用户。建议插件遵循“静默规则”，仅在必要时生成输出（例如生成时的错误或警告）。</p>
-<p>所有环境变量都会传递给后端，允许您使用常见的 <code>MDBOOK_LOG</code> 来控制日志详细程度。</p>
+<p>我们之所以不需要指定 <code>wordcount</code> 后端的完整名称/路径，是因为 <code>mdbook</code> 会根据约定<em>推断</em>程序名称。<code>foo</code> 后端的可执行文件通常称为 <code>mdbook-foo</code>，并在 <code>book.toml</code> 中具有关联的 <code>[output.foo]</code> 条目。要显式告诉 <code>mdbook</code> 调用哪个命令（它可能需要命令行参数，或者是一个解释型脚本），你可以使用 <code>command</code> 字段。</p>
+<pre><code class="language-diff">  [book]
+  title = "mdBook Documentation"
+  description = "Create book from markdown files. Like Gitbook but implemented in Rust"
+  authors = ["Mathieu David", "Michael-F-Bryan"]
+
+  [output.html]
+
+  [output.wordcount]
++ command = "python /path/to/wordcount.py"
+</code></pre>
+<h2 id="配置"><a class="header" href="#配置">配置</a></h2>
+<p>现在假设你不想统计某一章节的单词数（它可能是生成的文本/代码等）。标准做法是通过通常的 <code>book.toml</code> 配置文件，向你的 <code>[output.foo]</code> 表添加条目。</p>
+<p><code>Config</code> 大致可视为一个嵌套的哈希映射，允许你调用 <code>get()</code> 等方法访问配置内容，并有一个 <code>get_deserialized()</code> 便捷方法，用于检索值并自动反序列化到任意类型 <code>T</code>。</p>
+<p>为了实现这一点，我们将创建自己的可序列化 <code>WordcountConfig</code> 结构体，用于封装该后端的所有配置。</p>
+<p>首先将 <code>serde</code> 和 <code>serde_derive</code> 添加到你的 <code>Cargo.toml</code>，</p>
+<pre><code>$ cargo add serde serde_derive
+</code></pre>
+<p>然后你可以创建配置结构体，</p>
+<pre class="playground"><code class="language-rust edition2018"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use serde_derive::{Serialize, Deserialize};
+
+...
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "kebab-case")]
+pub struct WordcountConfig {
+  pub ignores: Vec&lt;String&gt;,
+}
+<span class="boring">}</span></code></pre>
+<p>现在我们需要从 <code>RenderContext</code> 中反序列化出 <code>WordcountConfig</code>，然后添加一个检查，以确保我们跳过被忽略的章节。</p>
+<pre><code class="language-diff">  fn main() {
+      let mut stdin = io::stdin();
+      let ctx = RenderContext::from_json(&amp;mut stdin).unwrap();
++     let cfg: WordcountConfig = ctx.config
++         .get_deserialized("output.wordcount")
++         .unwrap_or_default();
+
+      for item in ctx.book.iter() {
+          if let BookItem::Chapter(ref ch) = *item {
++             if cfg.ignores.contains(&amp;ch.name) {
++                 continue;
++             }
++
+              let num_words = count_words(ch);
+              println!("{}: {}", ch.name, num_words);
+          }
+      }
+  }
+</code></pre>
+<h2 id="输出与报告失败"><a class="header" href="#输出与报告失败">输出与报告失败</a></h2>
+<p>虽然在构建书籍时将单词计数打印到终端很方便，将它们输出到某个文件也可能是个好主意。<code>mdbook</code> 通过 <a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html"><code>RenderContext</code></a> 中的 <code>destination</code> 字段告诉后端应将任何生成的输出放置在哪里。</p>
+<pre><code class="language-diff">+ use std::fs::{self, File};
++ use std::io::{self, Write};
+- use std::io;
+  use mdbook::renderer::RenderContext;
+  use mdbook::book::{BookItem, Chapter};
+
+  fn main() {
+    ...
+
++     let _ = fs::create_dir_all(&amp;ctx.destination);
++     let mut f = File::create(ctx.destination.join("wordcounts.txt")).unwrap();
++
+      for item in ctx.book.iter() {
+          if let BookItem::Chapter(ref ch) = *item {
+              ...
+
+              let num_words = count_words(ch);
+              println!("{}: {}", ch.name, num_words);
++             writeln!(f, "{}: {}", ch.name, num_words).unwrap();
+          }
+      }
+  }
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong> 不保证目标目录一定存在或为空（<code>mdbook</code> 可能保留之前的内容，以便后端进行缓存），因此始终最好使用 <code>fs::create_dir_all()</code> 创建它。</p>
+<p>如果目标目录已存在，不要假设它会是空的。为了让后端缓存之前运行的结果，<code>mdbook</code> 可能会在目录中留下旧内容。</p>
+</blockquote>
+<p>在处理书籍时总是可能发生错误（只需看看我们已经写过的所有 <code>unwrap()</code>），因此 <code>mdbook</code> 会将非零退出代码解释为渲染失败。</p>
+<p>例如，如果我们想确保所有章节都有<em>偶数</em>个单词，遇到奇数时则报错退出，那么你可以这样做：</p>
+<pre><code class="language-diff">+ use std::process;
+  ...
+
+  fn main() {
+      ...
+
+      for item in ctx.book.iter() {
+          if let BookItem::Chapter(ref ch) = *item {
+              ...
+
+              let num_words = count_words(ch);
+              println!("{}: {}", ch.name, num_words);
+              writeln!(f, "{}: {}", ch.name, num_words).unwrap();
+
++             if cfg.deny_odds &amp;&amp; num_words % 2 == 1 {
++               eprintln!("{} has an odd number of words!", ch.name);
++               process::exit(1);
++             }
+          }
+      }
+  }
+
+  #[derive(Debug, Default, Serialize, Deserialize)]
+  #[serde(default, rename_all = "kebab-case")]
+  pub struct WordcountConfig {
+      pub ignores: Vec&lt;String&gt;,
++     pub deny_odds: bool,
+  }
+</code></pre>
+<p>现在，如果我们重新安装后端并构建书籍，</p>
+<pre><code class="language-shell">$ cargo install --path . --force
+$ mdbook build /path/to/book
+...
+2018-01-16 21:21:39 [INFO] (mdbook::renderer): Invoking the "wordcount" renderer
+mdBook: 126
+Command Line Tool: 224
+init: 283
+init has an odd number of words!
+2018-01-16 21:21:39 [ERROR] (mdbook::renderer): Renderer exited with non-zero return code.
+2018-01-16 21:21:39 [ERROR] (mdbook::utils): Error: Rendering failed
+2018-01-16 21:21:39 [ERROR] (mdbook::utils):    Caused By: The "mdbook-wordcount" renderer failed
+</code></pre>
+<p>正如你可能已经注意到的，插件子进程的输出会立即传递给用户。鼓励插件遵循“沉默规则”，只在必要时生成输出（例如生成过程中的错误或警告）。</p>
+<p>所有环境变量都会传递给后端，允许你使用通常的 <code>MDBOOK_LOG</code> 来控制日志详细级别。</p>
 <h2 id="总结"><a class="header" href="#总结">总结</a></h2>
-<p>尽管这个示例有些牵强，但它应该足以展示如何为 <code>mdbook</code> 创建一个替代后端。如果您觉得缺少某些内容，请随时在 <a href="https://github.com/rust-lang/mdBook/issues">问题跟踪器</a> 中创建一个问题，以便我们可以改进用户指南。</p>
-<p>前面提到的现有后端应该作为实际应用的很好示例，因此您可以查阅源代码或提出问题。</p>
-<p><a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html"><code>RenderContext</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/struct.RenderContext.html#method.from_json"><code>RenderContext::from_json()</code></a><br><a href="https://crates.io/crates/semver"><code>semver</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html"><code>Book</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/book/struct.Book.html#method.iter"><code>Book::iter()</code></a><br><a href="https://docs.rs/mdbook-renderer/latest/mdbook_renderer/config/struct.Config.html"><code>Config</code></a><br><a href="https://github.com/rust-lang/mdBook/issues">问题跟踪器</a></p>
+<p>尽管这个示例有些刻意，但希望它足以展示如何为 <code>mdbook</code> 创建替代后端。如果你觉得还缺少什么，不要犹豫，在<a href="https://github.com/rust-lang/mdBook/issues">问题跟踪器</a>中提交一个问题，以便我们改进用户指南。</p>
+<p>本章开头提到的现有后端应该能很好地展示实际项目中如何实现，因此欢迎快速浏览源代码或提问。</p>
 
                     </main>
 

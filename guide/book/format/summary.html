@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-e249dc82.js";
+            window.path_to_searchindex_js = "../searchindex-deb4cddf.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-eb7029a3.js"></script>
+        <script src="../toc-19fd5237.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,73 +184,81 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="summarymd"><a class="header" href="#summarymd">SUMMARY.md</a></h1>
-<p>摘要文件由 mdBook 使用，以确定要包含哪些章节、章节的顺序、层次结构以及源文件的位置。没有这个文件，就无法生成书籍。</p>
-<p>此 Markdown 文件必须命名为 <code>SUMMARY.md</code>。其格式非常严格，必须遵循以下结构，以便于解析。任何未在下面指定的元素（无论是格式还是文本），可能会被忽略，或者在尝试构建书籍时可能会导致错误。</p>
+<p>摘要文件用于让 mdBook 知道应包含哪些章节、它们应按什么顺序出现、层级结构如何，以及源文件位于何处。没有此文件，就不会生成书籍。</p>
+<p>此 Markdown 文件必须命名为 <code>SUMMARY.md</code>。它的格式非常严格，并且必须遵循以下列出的结构，以便易于解析。以下未指定的任何元素，无论是格式还是文本，很可能最多被忽略，或者在尝试构建书籍时可能导致错误。</p>
 <h3 id="结构"><a class="header" href="#结构">结构</a></h3>
 <ol>
 <li>
-<p><em><strong>标题</strong></em> - 尽管是可选的，但通常会在文件开头加上一个标题，通常为 <code class="language-markdown"># Summary</code>。不过，解析器会忽略这个标题，因此可以省略。</p>
+<p><em><strong>标题</strong></em> - 虽然可选，但常见做法是以标题开头，通常使用 <code class="language-markdown"># Summary</code>。不过解析器会忽略这一点，因此可以省略。</p>
 <pre><code class="language-markdown"># Summary
 </code></pre>
 </li>
 <li>
-<p><em><strong>前缀章节</strong></em> - 在主要编号章节之前，可以添加前缀章节，这些章节不会编号。这在编写序言、介绍等部分时非常有用。不过，前缀章节有一些约束：前缀章节不能嵌套，所有前缀章节都应位于根级别；一旦添加了编号章节，就不能再添加前缀章节。</p>
-<pre><code class="language-markdown">[一个前缀章节](relative/path/to/markdown.md)
+<p><em><strong>前缀章节</strong></em> - 在主要的编号章节之前，可以添加不会被编号的前缀章节。这对于前言、引言等很有用。不过，存在一些约束：前缀章节不能嵌套；它们都应位于根层级。一旦添加了编号章节，就不能再添加前缀章节。</p>
+<pre><code class="language-markdown">[A Prefix Chapter](relative/path/to/markdown.md)
 
-- [第一章](relative/path/to/markdown2.md)
+- [First Chapter](relative/path/to/markdown2.md)
 </code></pre>
 </li>
 <li>
 <p><em><strong>部分标题</strong></em> -
-一级标题可以作为后续编号章节的标题。这可以用于逻辑上分离书籍的不同部分。部分标题是可选的，编号章节可以分为任意多的部分。部分标题必须是 h1 标题（一个 <code>#</code>），其他级别的标题会被忽略。</p>
-<pre><code class="language-markdown"># 我的部分标题
+一级标题可用作随后编号章节的标题。这可用于在逻辑上分隔书的不同部分。
+标题渲染为不可点击文本。
+标题是可选的，编号章节可以按需要拆分为任意数量的部分。
+部分标题必须是 h1 标题（一个 <code>#</code>），其他标题层级会被忽略。</p>
+<pre><code class="language-markdown"># My Part Title
 
-- [第一章](relative/path/to/markdown.md)
+- [First Chapter](relative/path/to/markdown.md)
 </code></pre>
 </li>
 <li>
-<p><em><strong>编号章节</strong></em> - 编号章节是书籍的主要内容，并且可以嵌套，形成层次结构（章节、子章节等）。</p>
-<pre><code class="language-markdown"># 部分标题
+<p><em><strong>编号章节</strong></em> - 编号章节概述书的主要内容，并且可以嵌套，从而形成良好的层级结构
+（章节、子章节等）。</p>
+<pre><code class="language-markdown"># Title of Part
 
-- [第一章](relative/path/to/markdown.md)
-- [第二章](relative/path/to/markdown2.md)
-   - [子章节](relative/path/to/markdown3.md)
+- [First Chapter](relative/path/to/markdown.md)
+- [Second Chapter](relative/path/to/markdown2.md)
+   - [Sub Chapter](relative/path/to/markdown3.md)
 
-# 另一部分标题
+# Title of Another Part
 
-- [另一章](relative/path/to/markdown4.md)
+- [Another Chapter](relative/path/to/markdown4.md)
 </code></pre>
 <p>编号章节可以用 <code>-</code> 或 <code>*</code> 表示（不要混用分隔符）。</p>
 </li>
 <li>
-<p><em><strong>后缀章节</strong></em> - 和前缀章节类似，后缀章节是未编号的，但它们出现在编号章节之后。</p>
-<pre><code class="language-markdown">- [最后一章](relative/path/to/markdown.md)
+<p><em><strong>后缀章节</strong></em> - 与前缀章节类似，后缀章节不编号，但位于编号章节之后。</p>
+<pre><code class="language-markdown">- [Last Chapter](relative/path/to/markdown.md)
 
-[后缀章节标题](relative/path/to/markdown2.md)
+[Title of Suffix Chapter](relative/path/to/markdown2.md)
 </code></pre>
 </li>
 <li>
-<p><em><strong>草稿章节</strong></em> - 草稿章节是没有文件和内容的章节。草稿章节的目的是标示尚未编写的内容。或者，在书籍结构尚未确定时，避免创建文件。草稿章节在 HTML 渲染器中会显示为禁用的链接，在目录中显示为不可点击的链接。草稿章节的编写方式与普通章节相同，但不需要写文件路径。</p>
-<pre><code class="language-markdown">- [草稿章节]()
+<p><em><strong>草稿章节</strong></em> - 草稿章节是没有文件因而没有内容的章节。
+草稿章节的目的是标示将来仍要编写的章节。
+或者，当仍在规划书的结构、频繁调整书的结构时，可用于避免创建文件。
+在 HTML 渲染器中，草稿章节会在目录中渲染为禁用链接，正如你在左侧目录中看到的下一章。
+草稿章节的书写方式与普通章节相同，但不写文件路径。</p>
+<pre><code class="language-markdown">- [Draft Chapter]()
 </code></pre>
 </li>
 <li>
-<p><em><strong>分隔符</strong></em> - 分隔符可以在任何其他元素之前、之间或之后添加。它们会在生成的目录中生成一条 HTML 格式的线。分隔符是一行仅包含至少三个连字符的线：<code>---</code>。</p>
-<pre><code class="language-markdown"># 我的部分标题
+<p><em><strong>分隔符</strong></em> - 分隔符可以添加在任何其他元素之前、之间或之后。它们会在生成的目录中形成一条由 HTML 渲染出的行。分隔符是一行仅包含连字符且至少有三个连字符的行：<code>---</code>。</p>
+<pre><code class="language-markdown"># My Part Title
 
-[一个前缀章节](relative/path/to/markdown.md)
+[A Prefix Chapter](relative/path/to/markdown.md)
 
 ---
 
-- [第一章](relative/path/to/markdown2.md)
+- [First Chapter](relative/path/to/markdown2.md)
 </code></pre>
 </li>
 </ol>
 <h3 id="示例"><a class="header" href="#示例">示例</a></h3>
-<p>以下是此指南的 <code>SUMMARY.md</code> 文件的 Markdown 源代码，右侧显示了生成的目录。</p>
-<pre><code class="language-markdown"># 概览
+<p>下面是本指南 <code>SUMMARY.md</code> 的 Markdown 源文件，以及渲染到左侧的目录。</p>
+<pre><code class="language-markdown"># 摘要
 
-[Introduction](README.md)
+[简介](README.md)
 
 # 用户指南
 
@@ -272,8 +280,8 @@
     - [SUMMARY.md](format/summary.md)
         - [草稿章节]()
     - [配置](format/configuration/README.md)
-        - [通用](format/configuration/general.md)
-        - [预处理器](format/configuration/preprocessors.md)
+        - [常规](format/configuration/general.md)
+        - [预处理程序](format/configuration/preprocessors.md)
         - [渲染器](format/configuration/renderers.md)
         - [环境变量](format/configuration/environment-variables.md)
     - [主题](format/theme/README.md)
@@ -282,12 +290,12 @@
         - [编辑器](format/theme/editor.md)
         - [自定义字体](format/theme/fonts.md)
     - [MathJax 支持](format/mathjax.md)
-    - [mdBook 特定功能](format/mdbook.md)
+    - [mdBook 特有功能](format/mdbook.md)
     - [Markdown](format/markdown.md)
 - [持续集成](continuous-integration.md)
-- [开发者文档](for_developers/README.md)
-    - [预处理器](for_developers/preprocessors.md)
-    - [替代后端](for_developers/backends.md)
+- [开发者指南](for_developers/README.md)
+    - [预处理程序](for_developers/preprocessors.md)
+    - [备选后端](for_developers/backends.md)
 
 -----------
 

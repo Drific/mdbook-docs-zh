@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>预处理器 - mdBook Documentation</title>
+        <title>预处理程序 - mdBook Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -37,10 +37,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-e249dc82.js";
+            window.path_to_searchindex_js = "../searchindex-deb4cddf.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-eb7029a3.js"></script>
+        <script src="../toc-19fd5237.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -183,27 +183,26 @@
 
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
-                        <h1 id="前置处理器"><a class="header" href="#前置处理器">前置处理器</a></h1>
-<p>前置处理器只是一个在加载书籍后和渲染前运行的代码片段，可以更新和修改书籍内容。可能的用途包括：</p>
+                        <h1 id="预处理程序"><a class="header" href="#预处理程序">预处理程序</a></h1>
+<p><em>预处理程序</em> 只是一段在书籍加载之后、渲染之前立即运行的代码，允许你更新和修改这本书。可能的使用场景包括：</p>
 <ul>
-<li>创建自定义助手，如 <code>{{#include /path/to/file.md}}</code></li>
-<li>将 LaTeX 风格的表达式（如 <code>$$ \frac{1}{3} $$</code>）替换为其 MathJax 等价形式</li>
+<li>创建自定义辅助语法，如 <code>{{#include /path/to/file.md}}</code></li>
+<li>用 MathJax 等效表达式替换 LaTeX 风格表达式（<code>$$ \frac{1}{3} $$</code>）</li>
 </ul>
-<p>有关使用前置处理器的更多信息，请参见 <a href="../format/configuration/preprocessors.html">配置前置处理器</a>。</p>
-<h2 id="集成-mdbook"><a class="header" href="#集成-mdbook">集成 MDBook</a></h2>
-<p>MDBook 使用一个简单的机制来发现第三方插件。
-在 <code>book.toml</code> 中添加一个新的表（例如 <code>[preprocessor.foo]</code> 用于 <code>foo</code> 前置处理器），然后 <code>mdbook</code> 会在构建过程中尝试调用 <code>mdbook-foo</code> 程序。</p>
-<p>一旦定义了前置处理器并且构建过程开始后，mdBook 会执行 <code>preprocessor.foo.command</code> 键定义的命令两次。
-第一次运行前置处理器以确定它是否支持给定的渲染器。
-mdBook 会向进程传递两个参数：第一个参数是字符串 <code>supports</code>，第二个参数是渲染器名称。
-如果前置处理器支持给定的渲染器，则应退出状态码为 0，否则返回非零退出码。</p>
-<p>如果前置处理器支持渲染器，mdBook 会第二次运行它，通过标准输入传递 JSON 数据。
-JSON 数据由 <code>[context, book]</code> 数组组成，其中 <code>context</code> 是序列化的对象 <code>[PreprocessorContext]</code>，<code>book</code> 是包含书籍内容的 <code>[Book]</code> 对象。</p>
-<p>前置处理器应通过标准输出返回 <code>[Book]</code> 对象的 JSON 格式，包含任何所需的修改。</p>
-<p>最简单的方法是通过实现 <code>Preprocessor</code> 特性（例如在 <code>lib.rs</code> 中）创建自己的实现，然后创建一个 shell 二进制文件将输入转换为正确的 <code>Preprocessor</code> 方法。
-为了方便，<code>examples/</code> 目录中有一个 [示例空操作前置处理器] 可以轻松地用于其他前置处理器。</p>
+<p>如需了解如何使用预处理程序，请参见<a href="../format/configuration/preprocessors.html">配置预处理程序</a>。</p>
+<h2 id="接入-mdbook"><a class="header" href="#接入-mdbook">接入 MDBook</a></h2>
+<p>MDBook 使用一个相当简单的机制来发现第三方插件。
+系统会在 <code>book.toml</code> 中添加一个新表（例如，为 <code>foo</code> 预处理程序添加 <code>[preprocessor.foo]</code>），然后 <code>mdbook</code> 会尝试在构建过程中调用 <code>mdbook-foo</code> 程序。</p>
+<p>一旦定义了预处理程序并开始构建过程，mdBook 会执行 <code>preprocessor.foo.command</code> 键中定义的命令两次。
+第一次运行预处理程序，以确定它是否支持给定的渲染器。
+mdBook 向该进程传递两个参数：第一个参数是字符串 <code>supports</code>，第二个参数是渲染器名称。
+如果预处理程序支持给定的渲染器，则应以状态码 0 退出；如果不支持，则应返回非零退出码。</p>
+<p>如果预处理程序支持该渲染器，mdbook 会第二次运行它，并将 JSON 数据传入 stdin。
+JSON 是一个数组 <code>[context, book]</code>，其中 <code>context</code> 是序列化后的 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/struct.PreprocessorContext.html"><code>PreprocessorContext</code></a> 对象，<code>book</code> 是包含书籍内容的 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html"><code>Book</code></a> 对象。</p>
+<p>预处理程序应将 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html"><code>Book</code></a> 对象的 JSON 格式输出到 stdout，并附带它希望执行的任何修改。</p>
+<p>最简单的入门方式是自己实现 <code>Preprocessor</code> trait（例如在 <code>lib.rs</code> 中实现），然后创建一个 shell 二进制文件，将输入转换为正确的 <code>Preprocessor</code> 方法。为方便起见，<code>examples/</code> 目录中有<a href="https://github.com/rust-lang/mdBook/blob/main/examples/nop-preprocessor.rs">一个空操作预处理程序示例</a>，它可以很容易地改编为其他预处理程序。</p>
 <details>
-<summary>示例空操作前置处理器</summary>
+<summary>示例空操作预处理程序</summary>
 <pre class="playground"><code class="language-rust edition2018">// nop-preprocessors.rs
 
 //! A basic example of a preprocessor that does nothing.
@@ -371,15 +370,12 @@ mod nop_lib {
     }
 }</code></pre>
 </details>
-<h2 id="实现前置处理器的提示"><a class="header" href="#实现前置处理器的提示">实现前置处理器的提示</a></h2>
-<p>通过将 <code>mdbook-preprocessor</code> 作为库引入，前置处理器可以访问现有的处理书籍的基础设施。</p>
-<p>例如，自定义前置处理器可以使用
-<a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/fn.parse_input.html"><code>parse_input()</code></a> 函数将 JSON 数据反序列化为从标准输入读取的数据。
-然后可以通过 <code>Book::for_each_mut()</code> 方法逐章修改 <code>Book</code> 的内容，并使用 <code>serde_json</code> 库将修改后的内容输出到标准输出。</p>
-<p>可以通过直接递归遍历章节或使用 <code>Book::for_each_mut()</code> 方法来访问章节。</p>
-<p>章节的内容是一个字符串，正好是 Markdown。虽然可以使用正则表达式或手动查找替换，但你可能更希望将输入转换为更便于计算机处理的格式。
-<code>mdbook-markdown</code> 库暴露了 <code>mdBook</code> 使用的 <code>pulldown-cmark</code> 库，用于解析 Markdown。<code>pulldown-cmark-to-cmark</code> 库可以将事件转换回 Markdown 文本。</p>
-<p>以下代码块展示了如何移除 Markdown 中的所有斜体标记，而不影响文档结构。</p>
+<h2 id="实现预处理程序的提示"><a class="header" href="#实现预处理程序的提示">实现预处理程序的提示</a></h2>
+<p>通过将 <code>mdbook-preprocessor</code> 作为库引入，预处理程序可以访问现有的处理书籍的基础设施。</p>
+<p>例如，自定义预处理程序可以使用 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/fn.parse_input.html"><code>parse_input()</code></a> 函数来反序列化写入 <code>stdin</code> 的 JSON。然后可以通过 <a href="https://docs.rs/mdbook-preprocessor/latest/mdbook_preprocessor/book/struct.Book.html#method.for_each_mut"><code>Book::for_each_mut()</code></a> 就地修改 <code>Book</code> 的每个章节，并使用 <code>serde_json</code> crate 将其写入 <code>stdout</code>。</p>
+<p>章节可以直接访问（递归遍历各个章节），也可以通过 <code>Book::for_each_mut()</code> 便捷方法访问。</p>
+<p><code>chapter.content</code> 只是一个恰好是 Markdown 的字符串。虽然完全可以使用正则表达式或手动查找和替换，但你可能更希望将输入处理成更适合计算机处理的形式。<a href="https://docs.rs/mdbook-markdown/latest/mdbook_markdown/"><code>mdbook-markdown</code></a> crate 公开了 mdBook 用于解析 Markdown 的 <a href="https://crates.io/crates/pulldown-cmark"><code>pulldown-cmark</code></a> crate。<a href="https://crates.io/crates/pulldown-cmark-to-cmark"><code>pulldown-cmark-to-cmark</code></a> crate 可用于将事件转换回 Markdown 文本。</p>
+<p>下面的代码块展示了如何从 Markdown 中移除所有强调标记，同时不会意外破坏文档。</p>
 <pre class="playground"><code class="language-rust edition2018"><span class="boring">//! This is a demonstration of an mdBook preprocessor which parses markdown
 </span><span class="boring">//! and removes any instances of emphasis.
 </span><span class="boring">
@@ -451,30 +447,30 @@ mod nop_lib {
 </span><span class="boring">
 </span><span class="boring">    Ok(())
 </span><span class="boring">}</span></code></pre>
-<p>更多详细信息请参见 <a href="https://github.com/rust-lang/mdBook/tree/main/examples/remove-emphasis/">完整示例源码</a>。</p>
-<h2 id="使用其他语言实现前置处理器"><a class="header" href="#使用其他语言实现前置处理器">使用其他语言实现前置处理器</a></h2>
-<p>MDBook 通过标准输入和标准输出与前置处理器通信，这使得使用其他语言实现前置处理器变得容易。
-以下代码展示了如何用 Python 实现一个简单的前置处理器，它将修改书籍的第一个章节的内容。
-下面的例子遵循上面的配置，其中 <code>preprocessor.foo.command</code> 实际指向一个 Python 脚本。</p>
+<p>如需了解更多细节，请查看<a href="https://github.com/rust-lang/mdBook/tree/main/examples/remove-emphasis/">完整示例源码</a>。</p>
+<h2 id="使用其他语言实现预处理程序"><a class="header" href="#使用其他语言实现预处理程序">使用其他语言实现预处理程序</a></h2>
+<p>由于 mdBook 利用 stdin 和 stdout 与预处理程序通信，因此使用 Rust 以外的语言实现预处理程序也很简单。
+下面的代码展示了如何用 Python 实现一个简单的预处理程序，它会修改第一章的内容。
+下面的示例遵循上文所示的配置，其中 <code>preprocessor.foo.command</code> 实际指向一个 Python 脚本。</p>
 <pre><code class="language-python">import json
 import sys
 
 
 if __name__ == '__main__':
-    if len(sys.argv) &gt; 1: # 我们检查是否接收到任何参数
+    if len(sys.argv) &gt; 1: # we check if we received any argument
         if sys.argv[1] == "supports": 
-            # 如果我们支持，则返回退出状态码 0，因为其他参数将是渲染器的名称
+            # then we are good to return an exit status code of 0, since the other argument will just be the renderer's name
             sys.exit(0)
 
-    # 从标准输入加载上下文和书籍表示
+    # load both the context and the book representations from stdin
     context, book = json.load(sys.stdin)
-    # 现在，我们可以直接修改第一个章节的内容
+    # and now, we can just modify the content of the first chapter
     book['items'][0]['Chapter']['content'] = '# Hello'
-    # 我们完成对书籍的修改，可以直接将其输出到标准输出
+    # we are done with the book's modification, we can just print it to stdout, 
     print(json.dumps(book))
 </code></pre>
 <h2 id="日志记录"><a class="header" href="#日志记录">日志记录</a></h2>
-<p>你可以将前置处理器的输出连接到 MdBook 的日志记录器，如 [log-preprocessor 示例] 所示：</p>
+<p>你可以像<a href="https://github.com/rust-lang/mdBook/tree/main/examples/log-preprocessor/">日志预处理程序示例</a>所示的那样，将预处理程序输出接入 MDBook 的日志记录器：</p>
 <pre><code class="language-rust ignore">fn run(&amp;self, _ctx: &amp;PreprocessorContext, book: Book) -&gt; Result&lt;Book&gt; {
     init_logger();
     info!("It works");

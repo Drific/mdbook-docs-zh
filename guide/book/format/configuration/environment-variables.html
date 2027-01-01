@@ -37,10 +37,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-e249dc82.js";
+            window.path_to_searchindex_js = "../../searchindex-deb4cddf.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-eb7029a3.js"></script>
+        <script src="../../toc-19fd5237.js"></script>
     </head>
     <body>
     <a id="bypass-block" href="#mdbook-content">Skip to content</a>
@@ -184,8 +184,8 @@
                 <div id="mdbook-content" class="content" tabindex="-1">
                     <main>
                         <h1 id="环境变量"><a class="header" href="#环境变量">环境变量</a></h1>
-<p>所有配置值都可以通过设置相应的环境变量从命令行覆盖。由于许多操作系统限制环境变量只能包含字母数字字符或 <code>_</code>，因此配置键需要稍微不同于正常的 <code>foo.bar.baz</code> 形式。</p>
-<p>以 <code>MDBOOK_</code> 开头的变量用于配置。通过移除 <code>MDBOOK_</code> 前缀并将结果字符串转换为 <code>kebab-case</code> 来创建键。双下划线 (<code>__</code>) 用于分隔嵌套键，而单下划线 (<code>_</code>) 则用破折号 (<code>-</code>) 替换。</p>
+<p>所有配置值都可以通过命令行设置对应的环境变量来覆盖。由于许多操作系统限制环境变量只能包含字母、数字或 <code>_</code>，配置键的格式需要与常见的 <code>foo.bar.baz</code> 形式略有不同。</p>
+<p>以 <code>MDBOOK_</code> 开头的变量用于配置。键通过将移除 <code>MDBOOK_</code> 前缀后得到的字符串转换为 <code>kebab-case</code> 来创建。双下划线（<code>__</code>）分隔嵌套键，而单个下划线（<code>_</code>）会被替换为短横线（<code>-</code>）。</p>
 <p>例如：</p>
 <ul>
 <li><code>MDBOOK_book</code> -&gt; <code>book</code></li>
@@ -193,15 +193,15 @@
 <li><code>MDBOOK_BOOK__TITLE</code> -&gt; <code>book.title</code></li>
 <li><code>MDBOOK_BOOK__TEXT_DIRECTION</code> -&gt; <code>book.text-direction</code></li>
 </ul>
-<p>因此，通过设置 <code>MDBOOK_BOOK__TITLE</code> 环境变量，您可以不修改 <code>book.toml</code> 文件的情况下覆盖书籍的标题。</p>
+<p>因此，通过设置 <code>MDBOOK_BOOK__TITLE</code> 环境变量，您可以覆盖书的标题，而无需修改您的 <code>book.toml</code>。</p>
 <blockquote>
-<p><strong>注意：</strong> 为了便于设置更复杂的配置项，环境变量的值首先被解析为 JSON，如果解析失败则回退为字符串。</p>
-<p>这意味着，如果您希望这样做，您可以在构建书籍时使用如下方式覆盖所有书籍元数据：</p>
+<p><strong>注意：</strong> 为了方便设置更复杂的配置项，环境变量的值会先解析为 JSON，如果解析失败，则回退为字符串。</p>
+<p>这意味着，如果您愿意，可以在构建书时使用如下内容覆盖所有书籍元数据</p>
 <pre><code class="language-shell">$ export MDBOOK_BOOK='{"title": "My Awesome Book", "authors": ["Michael-F-Bryan"]}'
 $ mdbook build
 </code></pre>
 </blockquote>
-<p>在 <code>mdbook</code> 从脚本或 CI 中调用且有时无法在构建前更新 <code>book.toml</code> 的情况下，后者可能会很有用。</p>
+<p>后者在 <code>mdbook</code> 从脚本或 CI 中调用、有时无法在构建前更新 <code>book.toml</code> 的情况下可能很有用。</p>
 
                     </main>
 
