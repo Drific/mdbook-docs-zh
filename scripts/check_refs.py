@@ -8,12 +8,32 @@ import tomllib
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\([^)]*\)")
 REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s*(\S+)", re.M)
-CODE_FENCE_RE = re.compile(r"```[\s\S]*?```|~~~[\s\S]*?~~~")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 FOOTNOTE_RE = re.compile(r"^\[\^")
 
 DEFAULT_IGNORE_FILE = ".dr_ignore"
 
+def strip_code_blocks(content):
+    lines = content.split("\n")
+    out = []
+    fence_char = None
+    fence_len = 0
+    for line in lines:
+        if fence_char is not None:
+            if line.strip() == fence_char * fence_len:
+                fence_char = None
+                out.append("")
+            else:
+                out.append("")
+            continue
+        m = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if m:
+            fence_char = m.group(1)[0]
+            fence_len = len(m.group(1))
+            out.append("")
+        else:
+            out.append(line)
+    return "\n".join(out)
 
 def load_ignore(path):
     if not path or not os.path.exists(path):
@@ -44,7 +64,7 @@ def find_dangling_in_file(md_path, src_root, ignore):
     result = []
     with open(md_path, encoding="utf-8") as f:
         content = f.read()
-    content = CODE_FENCE_RE.sub("", content)
+    content = strip_code_blocks(content)
     content = INLINE_CODE_RE.sub("", content)
 
     defs = set()
