@@ -38,7 +38,9 @@ jobs:
         continue-on-error: true
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --offline --format markdown --output-path lychee-report.md guide/src
+          format: markdown
+          output: lychee-report.md
+          args: --no-progress --offline guide/src
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
