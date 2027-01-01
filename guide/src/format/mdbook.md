@@ -71,10 +71,10 @@ nothidden():
 ```
 ~~~
 
-## Rust 在线游乐场
+## Rust playground
 
 Rust 语言代码块会自动获得一个播放按钮 (<i class="fas fa-play"></i>)，用于执行代码并在代码块正下方显示输出结果。
-此功能通过将代码发送到 [Rust 在线游乐场] 实现。
+此功能通过将代码发送到 [Rust playground] 实现。
 
 ```rust
 println!("Hello, World!");
@@ -283,7 +283,7 @@ To call the `add_one` function, we pass it an `i32` and bind the returned value 
 
 Rust 文件路径必须相对于当前源文件。
 
-当点击播放时，代码片段会被发送到 [Rust 在线游乐场] 进行编译和运行。结果会被返回并直接显示在代码下方。
+当点击播放时，代码片段会被发送到 [Rust playground] 进行编译和运行。结果会被返回并直接显示在代码下方。
 
 渲染后的代码片段如下所示：
 
@@ -300,7 +300,7 @@ Rust 文件路径必须相对于当前源文件。
 
 而 `editable` 属性会启用 [编辑器]，如 [Rust 代码块属性](#rust-code-block-attributes) 中所述。
 
-[Rust 在线游乐场]: https://play.rust-lang.org/
+[Rust playground]: https://play.rust-lang.org/
 
 ## 控制页面 \<title\>
 
