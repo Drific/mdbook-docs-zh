@@ -9,7 +9,7 @@
 [mdBook] 文档的社区中文翻译版。CI 自动同步 [上游][mdBook] `guide/` 目录的更新，增量翻译后重新构建站点。
 
 - 源仓库：[Drific/mdbook-docs-zh](https://github.com/Drific/mdbook-docs-zh)
-- 上游仓库：[rust-lang/mdBook](https://github.com/rust-lang/mdBook)
+- 上游仓库：[rust-lang/mdBook][mdBook]
 - 翻译模型：`Qwen/Qwen3.8-Flash-Next`（通过 ModelScope API-Inference）
 
 ## 翻译如何工作
@@ -39,7 +39,7 @@ build-guide 阶段 ── linkcheck → mdbook build → 部署
 
 ## 报告翻译问题
 
-在 [Issues](https://github.com/Drific/mdbook-docs-zh/issues) 里提，附上：
+在本仓库 [Issues](https://github.com/Drific/mdbook-docs-zh/issues) 里提，而不是去官方仓库提 Issue，附上：
 
 - 页面 URL
 - 对应的英文原句（或官方文档链接）
@@ -88,7 +88,7 @@ guide/src/format/configuration/renderers.md,guide/src/README.md
 
 - 构建工作流：[`build-guide.yml`](https://github.com/Drific/mdbook-docs-zh/blob/master/.github/workflows/build-guide.yml)
 - 同步翻译工作流：[`sync-and-translate.yml`](https://github.com/Drific/mdbook-docs-zh/blob/master/.github/workflows/sync-and-translate.yml)
-- 上游：[rust-lang/mdBook](https://github.com/rust-lang/mdBook)
+- 上游：[rust-lang/mdBook][mdBook]
 - mdBook 官方文档：[rust-lang.github.io/mdBook](https://rust-lang.github.io/mdBook)
 
 ## 许可证
