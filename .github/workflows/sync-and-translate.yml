@@ -78,6 +78,9 @@ jobs:
           rm -f .changed_md_files
           touch .changed_md_files
 
+      - name: Patch book.toml
+        run: bash scripts/patch_book_toml.sh guide/book.toml
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
