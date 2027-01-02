@@ -1,5 +1,6 @@
 # mdbook-docs-zh
 
+> [!notice]
 > **非官方中文翻译（个人维护）**。这是 [mdBook] 文档的非官方中文版，与 `rust-lang/mdBook` 官方无关。翻译可能存在偏差，以 [官方英文文档][mdBook] 为准。
 
 在线阅读：[drific-mdbook-docs.pages.dev](https://drific-mdbook-docs.pages.dev)
