@@ -1,8 +1,8 @@
 [book]
-title = "mdBook Documentation"
+title = "mdBook 文档"
 description = "Create book from markdown files. Like Gitbook but implemented in Rust"
 authors = ["Mathieu David", "Michael-F-Bryan"]
-language = "en"
+language = "zh-CN"
 logo = "images/logo.svg"
 
 [rust]
@@ -11,9 +11,9 @@ edition = "2018"
 [output.html]
 smart-punctuation = true
 mathjax-support = true
-site-url = "/mdBook/"
-git-repository-url = "https://github.com/rust-lang/mdBook/tree/main/guide"
-edit-url-template = "https://github.com/rust-lang/mdBook/edit/main/guide/{path}"
+site-url = "/"
+git-repository-url = "https://github.com/Drific/mdbook-docs-zh"
+edit-url-template = "https://github.com/Drific/mdbook-docs-zh/edit/master/guide/{path}"
 hash-files = true
 
 [output.html.playground]
