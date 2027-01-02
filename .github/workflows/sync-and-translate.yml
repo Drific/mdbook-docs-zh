@@ -35,14 +35,14 @@ jobs:
       - name: Sync guide from upstream
         run: python scripts/sync_translate.py --mode sync
 
-      - name: Override changed files (force)
+      - name: Prepare force list
         if: inputs.force_files != ''
         run: |
           echo "${{ inputs.force_files }}" | tr ',' '\n' \
             | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' \
-            | sed '/^$/d' > .changed_md_files
+            | sed '/^$/d' > .force_md_files
           echo "Forcing re-translation of:"
-          cat .changed_md_files
+          cat .force_md_files
           echo "---"
           while IFS= read -r f; do
             [ -z "$f" ] && continue
@@ -53,35 +53,49 @@ jobs:
             else
               echo "WARN: $f not in upstream"
             fi
-          done < .changed_md_files
+          done < .force_md_files
 
       - name: Translate all
+        id: translate
         env:
           API_URL: ${{ secrets.TRANSLATE_API_URL }}
           API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           MODEL_NAME: ${{ secrets.TRANSLATE_MODEL_NAME }}
         run: |
           python -u scripts/sync_translate.py --mode translate \
-            --report-file translate-report.json
+            --report-file translate-report.md
 
       - name: Upload translate report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: translate-report
-          path: translate-report.json
+          path: translate-report.md
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Clear changed_md_files
-        run: |
-          rm -f .changed_md_files
-          touch .changed_md_files
+      - name: Upload guide snapshot on failure
+        if: steps.translate.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-snapshot
+          path: |
+            guide/
+            .changed_md_files
+            .latest_build_source_commit
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Clean force list
+        if: always() && !cancelled()
+        run: rm -f .force_md_files
 
       - name: Patch book.toml
+        if: always() && !cancelled()
         run: bash scripts/patch_book_toml.sh guide/book.toml
 
       - name: Commit changes
+        if: always() && !cancelled()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
