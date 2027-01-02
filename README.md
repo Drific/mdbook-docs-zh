@@ -1,6 +1,6 @@
 # mdbook-docs-zh
 
-> [!notice]
+> [!important]
 > **非官方中文翻译（个人维护）**。这是 [mdBook] 文档的非官方中文版，与 `rust-lang/mdBook` 官方无关。翻译可能存在偏差，以 [官方英文文档][mdBook] 为准。
 
 在线阅读：[drific-mdbook-docs.pages.dev](https://drific-mdbook-docs.pages.dev)
@@ -19,7 +19,7 @@
 上游 guide/ 更新
     │
     ▼
-sync 阶段 ── 对比 .latest_build_source_commit，找出 guide/ 下的变更文件
+sync 阶段 ── 对比 .latest_build_source_commit，找出 guide/ 下的变更文件并替换
     │
     ▼
 translate 阶段 ── 仅翻译变更的 .md，保留代码块 / HTML / 模板 / 链接 URL
@@ -28,7 +28,7 @@ translate 阶段 ── 仅翻译变更的 .md，保留代码块 / HTML / 模板
 commit 变更到本仓库 master 分支
     │
     ▼
-build-guide 阶段 ── linkcheck → mdbook build → 部署
+build-guide 阶段 ── linkcheck → mdbook build → CloudFlare Pages 自动部署
 ```
 
 **关键约束**：
@@ -79,10 +79,10 @@ dangling ref 检查是警告级别，不会阻断构建。如果某个文件出�
 Actions → Sync and Translate Guide → Run workflow
 ```
 
-`force_files` 留空 = 正常增量同步。填入逗号分隔的路径可强制重翻指定文件：
+`force_files` 留空 = 正常增量同步。填入英文逗号分隔的路径可强制重翻指定文件，如：
 
 ```
-guide/src/format/configuration/renderers.md,guide/src/README.md
+guide/src/format/configuration,renderers.md,guide/src/README.md
 ```
 
 ## 相关链接
