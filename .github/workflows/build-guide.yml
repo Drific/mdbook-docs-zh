@@ -71,9 +71,8 @@ jobs:
 
       - name: Fetch upstream at pinned commit
         run: |
-          git remote add upstream https://github.com/rust-lang/mdBook.git || true
           COMMIT=$(cat .latest_build_source_commit)
-          git fetch upstream "$COMMIT"
+          git fetch --depth 1 https://github.com/rust-lang/mdBook.git "$COMMIT"
           echo "BUILD_COMMIT=$COMMIT" >> $GITHUB_ENV
 
       - name: Prepare build environment
