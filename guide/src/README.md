@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> 这是[mdBook] 文档的非官方中文翻译版站点，个人维护，与[官方][mdBook]无关。CI 自动同步 [上游][mdBook] `guide/` 目录的更新，增量翻译（AI）后重新构建站点。
+
+[mdBook]: https://github.com/rust-lang/mdBook
+
 # 简介
 
 <style>
