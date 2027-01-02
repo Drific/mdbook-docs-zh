@@ -1,12 +1,12 @@
 # mdbook-docs-zh
 
-> **非官方中文翻译**。这是社区维护的 [mdBook] 文档中文版，与 `rust-lang/mdBook` 官方无关。翻译可能存在偏差，以 [官方英文文档][mdBook] 为准。
+> **非官方中文翻译（个人维护）**。这是 [mdBook] 文档的非官方中文版，与 `rust-lang/mdBook` 官方无关。翻译可能存在偏差，以 [官方英文文档][mdBook] 为准。
 
 在线阅读：[drific-mdbook-docs.pages.dev](https://drific-mdbook-docs.pages.dev)
 
 ## 简介
 
-[mdBook] 文档的社区中文翻译版。CI 自动同步 [上游][mdBook] `guide/` 目录的更新，增量翻译后重新构建站点。
+[mdBook] 文档的非官方中文翻译版，个人维护。CI 自动同步 [上游][mdBook] `guide/` 目录的更新，增量翻译后重新构建站点。
 
 - 源仓库：[Drific/mdbook-docs-zh](https://github.com/Drific/mdbook-docs-zh)
 - 上游仓库：[rust-lang/mdBook][mdBook]
